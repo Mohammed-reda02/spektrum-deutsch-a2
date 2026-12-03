@@ -66,9 +66,18 @@
       font-display: swap;
     }
 
+    /* Main Page Background */
     body {
       font-family: 'Inter', 'Cairo', sans-serif;
       background-color: #faf7f6;
+      color: #1e293b;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Dark Mode Background */
+    .dark body {
+      background-color: #0f172a;
+      color: #e2e8f0;
     }
 
     .book-page {
@@ -441,11 +450,11 @@
           class="flex items-center gap-2.5 cursor-pointer hover:opacity-90 transition">
           <div id="siteLogo"
             class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
-            A2+</div>
+            A1+</div>
           <div>
             <div class="flex items-center gap-2">
               <span id="siteTitle" style="font-family: 'Agrozza Demo', 'Inter', sans-serif;"
-                class="font-extrabold text-base sm:text-lg tracking-wide de-text">SPEKTRUM DEUTSCH A2+</span>
+                class="font-extrabold text-base sm:text-lg tracking-wide de-text">SPEKTRUM DEUTSCH A1+</span>
               <span id="siteBadge"
                 class="hidden sm:inline-block text-xs bg-teal-600 text-white px-2 py-0.5 rounded-full font-semibold">Integriertes
                 Kurs- &amp; Arbeitsbuch</span>
@@ -486,7 +495,7 @@
         </button>
 
         <div class="relative" id="adminMenuContainer">
-          <button type="button" onclick="A2_ADMIN_MENU.handlePenClick(event)" id="penAdminBtn"
+          <button type="button" onclick="A1_ADMIN_MENU.handlePenClick(event)" id="penAdminBtn"
             class="w-10 h-10 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold flex items-center justify-center shadow transition"
             title="Admin-Menü">
             <i class="fa-solid fa-pen"></i>
@@ -496,15 +505,15 @@
             class="absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 p-4 z-50 text-slate-800 dark:text-slate-100 text-xs space-y-3 hidden">
             <div class="font-extrabold text-sm flex items-center justify-between">
               <span><i class="fa-solid fa-lock text-amber-500 mr-1"></i> Admin-Menü öffnen</span>
-              <button type="button" onclick="A2_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i
+              <button type="button" onclick="A1_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i
                   class="fa-solid fa-xmark"></i></button>
             </div>
             <input id="adminPassInput" type="password" dir="ltr" placeholder="Passwort / Admin Key"
-              onkeydown="if(event.key==='Enter') A2_ADMIN_MENU.verifyPass()"
+              onkeydown="if(event.key==='Enter') A1_ADMIN_MENU.verifyPass()"
               class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400">
             <div id="adminPassError" class="hidden text-red-600 dark:text-red-400 font-bold text-[11px]">Falsches
               Passwort ❌</div>
-            <button type="button" onclick="A2_ADMIN_MENU.verifyPass()"
+            <button type="button" onclick="A1_ADMIN_MENU.verifyPass()"
               class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition">
               Anmelden &amp; Menü aktivieren
             </button>
@@ -513,7 +522,7 @@
           <div id="adminDropdownMenu" onclick="event.stopPropagation()"
             class="absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-50 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold divide-y divide-slate-100 dark:divide-slate-700/60 hidden">
             <div class="p-1.5">
-              <button type="button" onclick="toggleEditMode(); A2_ADMIN_MENU.closeAll();" id="editModeBtn"
+              <button type="button" onclick="toggleEditMode(); A1_ADMIN_MENU.closeAll();" id="editModeBtn"
                 class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                 <i class="fa-solid fa-pen-to-square text-amber-500 text-base w-5 text-center"></i>
                 <div>
@@ -524,7 +533,7 @@
             </div>
 
             <div class="p-1.5">
-              <button type="button" onclick="openAddLessonModal(); A2_ADMIN_MENU.closeAll();"
+              <button type="button" onclick="openAddLessonModal(); A1_ADMIN_MENU.closeAll();"
                 class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                 <i class="fa-solid fa-folder-plus text-emerald-600 text-base w-5 text-center"></i>
                 <div>
@@ -536,7 +545,7 @@
             </div>
 
             <div class="p-1.5">
-              <button type="button" onclick="openDeleteChapterModal(); A2_ADMIN_MENU.closeAll();"
+              <button type="button" onclick="openDeleteChapterModal(); A1_ADMIN_MENU.closeAll();"
                 class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                 <i class="fa-solid fa-trash-can text-red-600 text-base w-5 text-center"></i>
                 <div>
@@ -548,7 +557,7 @@
             </div>
 
             <div class="p-1.5 bg-emerald-50/80 dark:bg-emerald-950/30">
-              <button type="button" onclick="GH_SYNC.pushChanges(); A2_ADMIN_MENU.closeAll();"
+              <button type="button" onclick="GH_SYNC.pushChanges(); A1_ADMIN_MENU.closeAll();"
                 class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition">
                 <i class="fa-brands fa-github text-base w-5 text-center"></i>
                 <div>
@@ -559,7 +568,7 @@
             </div>
 
             <div class="p-1.5">
-              <button type="button" onclick="A2_ADMIN_MENU.lockMenu();"
+              <button type="button" onclick="A1_ADMIN_MENU.lockMenu();"
                 class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition">
                 <i class="fa-solid fa-lock text-sm w-5 text-center"></i>
                 <span>Admin-Modus sperren</span>
@@ -1234,7 +1243,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
 
     const GH_CONFIG = {
       OWNER: 'Mohammed-reda02',
-      REPO: 'spektrum-deutsch-A2.',
+      REPO: 'spektrum-deutsch-a1.',
       BRANCH: 'main'
     };
 
@@ -2323,7 +2332,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
         <section class="space-y-5">
           <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A2+</h2>
+              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A1+</h2>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Wählen Sie ein Kapitel aus, um die Grammatikregeln, Dialoge, Redemittel und Übungen anzuzeigen.</p>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">
@@ -2423,6 +2432,43 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
       `;
     }
 
+    // Convert Latin/German runs inside Arabic HTML into isolated LTR runs.
+    // This fixes mixed-direction text without changing the stored lesson data.
+    function renderMixedDirection(rawHtml) {
+      const template = document.createElement('template');
+      template.innerHTML = String(rawHtml ?? '');
+      const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      const latinRun = /\(?[\p{Script=Latin}\p{N}]+(?:[ \t]+[\p{Script=Latin}\p{N}]+)*(?:[.,;:!?\/+-][\p{Script=Latin}\p{N}]+)*(?:\+)?\)?/gu;
+      textNodes.forEach(node => {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('bdi, .de-text, code, pre, script, style')) return;
+        const value = node.nodeValue;
+        latinRun.lastIndex = 0;
+        let match;
+        let lastIndex = 0;
+        const fragment = document.createDocumentFragment();
+        let changed = false;
+        while ((match = latinRun.exec(value)) !== null) {
+          if (match.index > lastIndex) fragment.appendChild(document.createTextNode(value.slice(lastIndex, match.index)));
+          const bdi = document.createElement('bdi');
+          bdi.setAttribute('dir', 'ltr');
+          bdi.className = 'mixed-ltr';
+          bdi.textContent = match[0];
+          fragment.appendChild(bdi);
+          lastIndex = match.index + match[0].length;
+          changed = true;
+        }
+        if (changed) {
+          if (lastIndex < value.length) fragment.appendChild(document.createTextNode(value.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        }
+      });
+      return template.innerHTML;
+    }
+
     // ==================== CHAPTER RENDERER ====================
     function buildChapterHTML(ch, includePageBreak = false) {
       if (customChapterHTML[ch.id] && !includePageBreak) {
@@ -2478,7 +2524,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
 
             <div class="mixed-content text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line" dir="rtl" lang="ar">
               <strong class="text-teal-700 dark:text-teal-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong>
-              ${rule.arExplanation}
+              ${renderMixedDirection(rule.arExplanation)}
             </div>
 
             ${rule.satzbau ? (() => {
@@ -2536,7 +2582,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                   <span>Shortcut / Merktipp (Merkhilfe für Prüfungen):</span>
                 </div>
-                <div class="mixed-content text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${rule.shortcut}</div>
+                <div class="mixed-content text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(rule.shortcut)}</div>
               </div>
             ` : ''}
 
@@ -2618,10 +2664,10 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
               </div>
             </div>
             <h1 class="de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
-            <h2 class="text-lg sm:text-xl font-bold text-amber-300 mt-1">${ch.titleAr}</h2>
-            <p class="text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed">${ch.introAr}</p>
-            <div class="mt-4 pt-3 border-t border-white/15 de-text text-xs text-blue-200">
-              <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics}
+            <h2 class="ar-text text-lg sm:text-xl font-bold text-amber-300 mt-1" lang="ar" dir="rtl">${ch.titleAr || ''}</h2>
+            <p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || '')}</p>
+            <div class="mt-4 pt-3 border-t border-white/15 de-text text-xs text-blue-200" lang="de" dir="ltr">
+              <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics || ''}
             </div>
           </div>
 
@@ -2909,8 +2955,8 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   ${isEditMode && (isGeneral || sc.deletable) ? `<button onclick="deleteShortcutItem('${targetBucket}', ${targetIdx}, this)" class="text-slate-400 hover:text-red-600 text-xs px-1.5" title="Löschen"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                 </div>
               </div>
-              <p class="mixed-content text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="rtl" lang="ar">${sc.body}</p>
-              ${sc.ex ? `<div class="mixed-content text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1" dir="rtl" lang="ar">${sc.ex}</div>` : ''}
+              <p class="mixed-content text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(sc.body)}</p>
+              ${sc.ex ? `<div class="mixed-content text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1" dir="rtl" lang="ar">${renderMixedDirection(sc.ex)}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -3122,14 +3168,14 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
               <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold mb-2">
                   <i class="fa-solid fa-graduation-cap"></i>
-                  <span>Interaktiver Übungs- und Fragenbereich (A2+ Grammatik & Strukturen)</span>
+                  <span>Interaktiver Übungs- und Fragenbereich (A1+ Grammatik & Strukturen)</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold">${currentHeaderTitle}</h2>
                 <p class="text-blue-100 text-xs sm:text-sm mt-1">Wählen Sie ein Kapitel oder einen Modelltest (1–5), oder geben Sie Ihre eigenen Fragen per Text oder JSON ein.</p>
               </div>
 
               <div class="relative" id="quizAdminMenuContainer">
-                <button type="button" onclick="A2_ADMIN_MENU.handleQuizMenuClick(event)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition">
+                <button type="button" onclick="A1_ADMIN_MENU.handleQuizMenuClick(event)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition">
                   <i class="fa-solid fa-pen"></i>
                   <span>Fragen verwalten</span>
                   <i class="fa-solid fa-chevron-down text-[10px] mr-0.5"></i>
@@ -3138,18 +3184,18 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                 <div id="quizPasscodeBox" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 p-4 z-50 text-slate-800 dark:text-slate-100 text-xs space-y-3">
                   <div class="font-extrabold text-sm flex items-center justify-between">
                     <span><i class="fa-solid fa-lock text-amber-500 mr-1"></i> Fragenverwaltung freischalten</span>
-                    <button type="button" onclick="A2_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" onclick="A1_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
                   </div>
-                  <input id="quizPassInput" type="password" dir="ltr" placeholder="Passwort / Admin Key" onkeydown="if(event.key==='Enter') A2_ADMIN_MENU.verifyQuizPass()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <input id="quizPassInput" type="password" dir="ltr" placeholder="Passwort / Admin Key" onkeydown="if(event.key==='Enter') A1_ADMIN_MENU.verifyQuizPass()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400">
                   <div id="quizPassError" class="hidden text-red-600 dark:text-red-400 font-bold text-[11px]">Falsches Passwort ❌</div>
-                  <button type="button" onclick="A2_ADMIN_MENU.verifyQuizPass()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition">
+                  <button type="button" onclick="A1_ADMIN_MENU.verifyQuizPass()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition">
                     Zugang aktivieren
                   </button>
                 </div>
 
                 <div id="quizDropdownMenu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-50 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold divide-y divide-slate-100 dark:divide-slate-700/60">
                   <div class="p-1.5">
-                    <button type="button" onclick="openQuizModal('single'); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
+                    <button type="button" onclick="openQuizModal('single'); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                       <i class="fa-solid fa-plus-circle text-amber-500 text-base w-5 text-center"></i>
                       <div>
                         <div class="font-extrabold">Neue Frage hinzufügen</div>
@@ -3159,7 +3205,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   </div>
 
                   <div class="p-1.5">
-                    <button type="button" onclick="openQuizModal('bulk'); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
+                    <button type="button" onclick="openQuizModal('bulk'); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                       <i class="fa-solid fa-file-import text-emerald-600 text-base w-5 text-center"></i>
                       <div>
                         <div class="font-extrabold text-emerald-700 dark:text-emerald-400">Fragen aus Text / JSON</div>
@@ -3169,7 +3215,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   </div>
 
                   <div class="p-1.5">
-                    <button type="button" onclick="openDeleteQuestionsModal(); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
+                    <button type="button" onclick="openDeleteQuestionsModal(); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                       <i class="fa-solid fa-trash-can text-red-600 text-base w-5 text-center"></i>
                       <div>
                         <div class="font-extrabold text-red-600 dark:text-red-400">Fragen löschen</div>
@@ -3179,14 +3225,14 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   </div>
 
                  <div class="p-1.5 bg-emerald-50/80 dark:bg-emerald-950/30">
-                    <button type="button" onclick="GH_SYNC.pushChanges(); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition">
+                    <button type="button" onclick="GH_SYNC.pushChanges(); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition">
                       <i class="fa-brands fa-github text-base w-5 text-center"></i>
                       <span>Auf GitHub speichern (حفظ للكل)</span>
                     </button>
                   </div>
                   
                   <div class="p-1.5">
-                    <button type="button" onclick="A2_ADMIN_MENU.lockMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition">
+                    <button type="button" onclick="A1_ADMIN_MENU.lockMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition">
                       <i class="fa-solid fa-lock text-sm w-5 text-center"></i>
                       <span>Bearbeitung sperren (Besucher-Modus)</span>
                     </button>
@@ -3719,7 +3765,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
         'function applyTailwindConfig',
         'tailwind.config =',
         'const STORAGE_KEY',
-        'var A2_COUNTER'
+        'var A1_COUNTER'
       ];
       const SANDBOX_SCRIPT_MARKERS = [
         '__atariInitRender',
@@ -3859,7 +3905,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
 
   <!-- Visitor counter & Admin logic -->
   <script>
-    var A2_COUNTER = (function () {
+    var A1_COUNTER = (function () {
       var NS = SITE_CONFIG.COUNTER_NS;
       var KEY = SITE_CONFIG.COUNTER_KEY;
       var BASE = 'https://abacus.jasoncameron.dev/';
@@ -3919,9 +3965,9 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
       };
     })();
     function ownerClose() { document.getElementById('ownerPanel').classList.add('hidden'); }
-    function ownerSaveKey() { A2_COUNTER.saveKey(); }
-    function ownerForgetKey() { A2_COUNTER.forgetKey(); }
-    function ownerAction(t) { A2_COUNTER.action(t); }
+    function ownerSaveKey() { A1_COUNTER.saveKey(); }
+    function ownerForgetKey() { A1_COUNTER.forgetKey(); }
+    function ownerAction(t) { A1_COUNTER.action(t); }
 
     function toggleAdminDropdown(e) {
       if (e) e.stopPropagation();
@@ -5116,7 +5162,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
       }
     }
 
-    var A2_ADMIN_MENU = (function () {
+    var A1_ADMIN_MENU = (function () {
       var LS_ADMIN = SITE_CONFIG.ID + '_ADMINKEY';
 
       function isAuthorized() {
