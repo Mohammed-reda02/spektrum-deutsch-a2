@@ -430,6 +430,28 @@
         padding: 0 !important;
       }
     }
+
+    /* Mixed Arabic and German content */
+    .mixed-content {
+      direction: rtl !important;
+      text-align: right !important;
+      unicode-bidi: plaintext;
+      line-height: 1.9;
+    }
+
+    /* Arabic chapter title */
+    .chapter-title-ar {
+      direction: rtl !important;
+      text-align: right !important;
+      unicode-bidi: plaintext;
+    }
+
+    /* German curriculum topics */
+    .curriculum-de {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate;
+    }
   </style>
   <!-- TOP HEADER BAR -->
 </head>
@@ -2662,11 +2684,21 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                 </button>
               </div>
             </div>
-            <h1 class="de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
-            <h2 class="ar-text text-lg sm:text-xl font-bold text-amber-300 mt-1" lang="ar" dir="rtl">${ch.titleAr || ''}</h2>
-            <p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || '')}</p>
-            <div class="mt-4 pt-3 border-t border-white/15 de-text text-xs text-blue-200" lang="de" dir="ltr">
-              <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics || ''}
+           <h1 class="de-text text-2xl sm:text-3xl font-extrabold tracking-tight" dir="ltr">
+    ${ch.titleDe}
+</h1>
+
+<h2 class="chapter-title-ar text-lg sm:text-xl font-bold text-amber-300 mt-1" dir="rtl">
+    ${ch.titleAr}
+</h2>
+
+<p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" dir="rtl">
+    ${ch.introAr}
+</p>
+
+<div class="curriculum-de mt-4 pt-3 border-t border-white/15 text-xs text-blue-200" dir="ltr">
+    <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics}
+
             </div>
           </div>
 
