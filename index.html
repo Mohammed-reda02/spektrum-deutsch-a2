@@ -7,17 +7,17 @@
   <script>
     // ===== Site-Einstellungen: nur hier ändern, wenn eine neue Seite erstellt wird =====
     window.SITE_CONFIG = {
-      ID: 'a2v1',
-      TITLE: 'SPEKTRUM DEUTSCH A2+',
+      ID: 'a1v1',
+      TITLE: 'SPEKTRUM DEUTSCH A1+',
       BADGE: 'Integriertes Kurs- & Arbeitsbuch',
-      LOGO: 'A2+',
+      LOGO: 'A1+',
       SUBTITLE: 'Interaktives Buch – Kapitel, Redemittel, Dialoge & Übungen',
-      HERO_LABEL: 'Spektrum Deutsch A2+',
-      COUNTER_NS: 'deutsch-a2-Spektrum-reda',
+      HERO_LABEL: 'Spektrum Deutsch A1+',
+      COUNTER_NS: 'deutsch-a1-Spektrum-reda',
       COUNTER_KEY: 'visits-a2v1',
     };
   </script>
-  <title>SPEKTRUM DEUTSCH A2+</title>
+  <title>SPEKTRUM DEUTSCH A1+</title>
   <!-- Tailwind CSS -->
   <script>
     function applyTailwindConfig() {
@@ -32,17 +32,17 @@
             },
             colors: {
               brand: {
-                50: '#fbf6f5',
-                100: '#f5e6e3',
-                600: '#a85548',
-                700: '#8f4338',
-                800: '#73332a',
-                900: '#54231c',
+                50: '#ecfdf5',
+                100: '#d1fae5',
+                600: '#059669',
+                700: '#047857',
+                800: '#007a3d',
+                900: '#064e3b',
               },
               tealAccent: {
-                50: '#ecfdf5',
-                600: '#007a3d',
-                700: '#065f46',
+                50: '#fff7ed',
+                600: '#ea580c',
+                700: '#c2410c',
               }
             }
           }
@@ -91,6 +91,25 @@
       font-family: 'Cairo', sans-serif;
       direction: rtl;
       text-align: right;
+      unicode-bidi: isolate;
+    }
+
+    /* Mixed Arabic + German content: keep the paragraph RTL while the
+       browser isolates embedded Latin/German text as an LTR run. */
+    .mixed-content {
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.9;
+    }
+
+    .mixed-content bdi,
+    bdi.de-text,
+    bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
     }
 
     .struktur-highlight {
@@ -190,112 +209,23 @@
     }
   </style>
   <style>
-    @font-face {
-      font-family: 'Agrozza Demo';
-      src: url('AgrozzaDemo.ttf') format('truetype');
-      font-display: swap;
-    }
-
-    body {
-      font-family: 'Inter', 'Cairo', sans-serif;
-      background-color: #faf7f6;
-    }
-
-    .book-page {
-      background: #ffffff;
-      border-left: 6px solid #007a3d;
-      box-shadow: 0 8px 24px rgba(115, 51, 42, 0.08);
-    }
-
-    .dark .book-page {
-      background: #1e293b;
-      border-left: 6px solid #10b981;
-    }
-
-    .de-text {
-      font-family: 'Inter', sans-serif;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .ar-text {
-      font-family: 'Cairo', sans-serif;
-      direction: rtl;
-      text-align: right;
-    }
-
-    .struktur-highlight {
-      font-family: 'Inter', sans-serif;
-      direction: ltr;
-      text-align: left;
-      font-weight: 800;
-      color: #9a3412;
-      text-decoration: underline;
-      text-decoration-color: #ea580c;
-      text-underline-offset: 4px;
-    }
-
-    .dark .struktur-highlight {
-      color: #fdba74;
-      text-decoration-color: #fb923c;
-    }
-
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: rgba(148, 163, 184, 0.1);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: rgba(30, 58, 138, 0.35);
-      border-radius: 9999px;
-    }
-
-    .dark ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.4);
-    }
-
-    [contenteditable="true"] {
-      outline: 2px dashed #f59e0b;
-      outline-offset: 4px;
-      border-radius: 6px;
-    }
-
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .print-page-break {
-        break-before: page;
-        page-break-before: always;
-      }
-
-      .print-rule-break {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      #mainContentArea {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-    }
-  </style>
-  <style>
     *,
     ::before,
     ::after {
+      --tw-border-spacing-x: 0;
+      --tw-border-spacing-y: 0;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-rotate: 0;
+      --tw-skew-x: 0;
+      --tw-skew-y: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+    }
+
+    *,
+    ::after,
+    ::before {
       box-sizing: border-box;
       border-width: 0;
       border-style: solid;
@@ -309,117 +239,18 @@
       text-size-adjust: 100%;
       -moz-tab-size: 4;
       tab-size: 4;
+      font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
       line-height: inherit;
-      font-family: 'Inter', 'Cairo', sans-serif;
-      background-color: #faf7f6;
     }
 
     ::-webkit-search-decoration {
       -webkit-appearance: none;
       appearance: none;
-    }
-
-    @font-face {
-      font-family: 'Agrozza Demo';
-      src: url('AgrozzaDemo.ttf') format('truetype');
-      font-display: swap;
-    }
-
-    .book-page {
-      background: #ffffff;
-      border-left: 6px solid #007a3d;
-      box-shadow: 0 8px 24px rgba(115, 51, 42, 0.08);
-    }
-
-    .dark .book-page {
-      background: #1e293b;
-      border-left: 6px solid #10b981;
-    }
-
-    .de-text {
-      font-family: 'Inter', sans-serif;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .ar-text {
-      font-family: 'Cairo', sans-serif;
-      direction: rtl;
-      text-align: right;
-    }
-
-    .struktur-highlight {
-      font-family: 'Inter', sans-serif;
-      direction: ltr;
-      text-align: left;
-      font-weight: 800;
-      color: #9a3412;
-      text-decoration: underline;
-      text-decoration-color: #ea580c;
-      text-underline-offset: 4px;
-    }
-
-    .dark .struktur-highlight {
-      color: #fdba74;
-      text-decoration-color: #fb923c;
-    }
-
-    /* ponytail: احتفظنا بالأساسيات فقط؛ لو احتجت تشغيل أوفلاين بدون CDN فالأفضل توليد ملف Tailwind مضغوط رسمي بدل نسخه يدوياً */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: rgba(148, 163, 184, 0.1);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: rgba(30, 58, 138, 0.35);
-      border-radius: 9999px;
-    }
-
-    .dark ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.4);
-    }
-
-    [contenteditable="true"] {
-      outline: 2px dashed #f59e0b;
-      outline-offset: 4px;
-      border-radius: 6px;
-    }
-
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .print-page-break {
-        break-before: page;
-        page-break-before: always;
-      }
-
-      .print-rule-break {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      #mainContentArea {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
     }
   </style>
   <!-- TOP HEADER BAR -->
@@ -440,11 +271,11 @@
           class="flex items-center gap-2.5 cursor-pointer hover:opacity-90 transition">
           <div id="siteLogo"
             class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
-            A2+</div>
+            A1+</div>
           <div>
             <div class="flex items-center gap-2">
               <span id="siteTitle" style="font-family: 'Agrozza Demo', 'Inter', sans-serif;"
-                class="font-extrabold text-base sm:text-lg tracking-wide de-text">SPEKTRUM DEUTSCH A2+</span>
+                class="font-extrabold text-base sm:text-lg tracking-wide de-text">SPEKTRUM DEUTSCH A1+</span>
               <span id="siteBadge"
                 class="hidden sm:inline-block text-xs bg-teal-600 text-white px-2 py-0.5 rounded-full font-semibold">Integriertes
                 Kurs- &amp; Arbeitsbuch</span>
@@ -1233,7 +1064,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
 
     const GH_CONFIG = {
       OWNER: 'Mohammed-reda02',
-      REPO: 'spektrum-deutsch-a2.',
+      REPO: 'spektrum-deutsch-a1.',
       BRANCH: 'main'
     };
 
@@ -2322,7 +2153,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
         <section class="space-y-5">
           <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A2+</h2>
+              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A1+</h2>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Wählen Sie ein Kapitel aus, um die Grammatikregeln, Dialoge, Redemittel und Übungen anzuzeigen.</p>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">
@@ -2475,7 +2306,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
               </div>
             ` : ''}
 
-            <div class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+            <div class="mixed-content text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line" dir="rtl" lang="ar">
               <strong class="text-teal-700 dark:text-teal-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong>
               ${rule.arExplanation}
             </div>
@@ -2535,7 +2366,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                   <span>Shortcut / Merktipp (Merkhilfe für Prüfungen):</span>
                 </div>
-                <div class="text-slate-700 dark:text-slate-200 leading-relaxed">${rule.shortcut}</div>
+                <div class="mixed-content text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${rule.shortcut}</div>
               </div>
             ` : ''}
 
@@ -2908,8 +2739,8 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
                   ${isEditMode && (isGeneral || sc.deletable) ? `<button onclick="deleteShortcutItem('${targetBucket}', ${targetIdx}, this)" class="text-slate-400 hover:text-red-600 text-xs px-1.5" title="Löschen"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                 </div>
               </div>
-              <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="auto">${sc.body}</p>
-              ${sc.ex ? `<div class="text-xs text-slate-500 dark:text-slate-400 border-l-2 border-purple-400 pl-2.5 pt-1" dir="auto">${sc.ex}</div>` : ''}
+              <p class="mixed-content text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="rtl" lang="ar">${sc.body}</p>
+              ${sc.ex ? `<div class="mixed-content text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1" dir="rtl" lang="ar">${sc.ex}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -3121,7 +2952,7 @@ Antwort: A" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border bo
               <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold mb-2">
                   <i class="fa-solid fa-graduation-cap"></i>
-                  <span>Interaktiver Übungs- und Fragenbereich (A2+ Grammatik & Strukturen)</span>
+                  <span>Interaktiver Übungs- und Fragenbereich (A1+ Grammatik & Strukturen)</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold">${currentHeaderTitle}</h2>
                 <p class="text-blue-100 text-xs sm:text-sm mt-1">Wählen Sie ein Kapitel oder einen Modelltest (1–5), oder geben Sie Ihre eigenen Fragen per Text oder JSON ein.</p>
