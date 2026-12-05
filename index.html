@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="de" dir="ltr">
   <head>
     <meta charset="UTF-8" />
@@ -6,17 +7,17 @@
     <script>
       // ===== Site-Einstellungen: nur hier ändern, wenn eine neue Seite erstellt wird =====
       window.SITE_CONFIG = {
-        ID: "a1v1",
-        TITLE: "SPEKTRUM DEUTSCH A1+",
+        ID: "a2v1",
+        TITLE: "SPEKTRUM DEUTSCH A2+",
         BADGE: "Integriertes Kurs- & Arbeitsbuch",
-        LOGO: "A1+",
+        LOGO: "A2+",
         SUBTITLE: "Interaktives Buch – Kapitel, Redemittel, Dialoge & Übungen",
-        HERO_LABEL: "Spektrum Deutsch A1+",
-        COUNTER_NS: "deutsch-a1-Spektrum-reda",
+        HERO_LABEL: "Spektrum Deutsch A2+",
+        COUNTER_NS: "deutsch-a2-Spektrum-reda",
         COUNTER_KEY: "visits-a2v1",
       };
     </script>
-    <title>SPEKTRUM DEUTSCH A1+</title>
+    <title>SPEKTRUM DEUTSCH A2+</title>
     <!-- Tailwind CSS -->
     <script>
       function applyTailwindConfig() {
@@ -31,17 +32,17 @@
               },
               colors: {
                 brand: {
-                  50: "#ecfdf5",
-                  100: "#d1fae5",
-                  600: "#059669",
-                  700: "#047857",
-                  800: "#007a3d",
-                  900: "#064e3b",
+                  50: "#fbf6f5",
+                  100: "#f5e6e3",
+                  600: "#a85548",
+                  700: "#8f4338",
+                  800: "#73332a",
+                  900: "#54231c",
                 },
                 tealAccent: {
-                  50: "#fff7ed",
-                  600: "#ea580c",
-                  700: "#c2410c",
+                  50: "#ecfdf5",
+                  600: "#007a3d",
+                  700: "#065f46",
                 },
               },
             },
@@ -71,7 +72,6 @@
         font-display: swap;
       }
 
-      /* Main Page Background */
       body {
         font-family: "Inter", "Cairo", sans-serif;
         background-color: #faf7f6;
@@ -108,27 +108,6 @@
         font-family: "Cairo", sans-serif;
         direction: rtl;
         text-align: right;
-        unicode-bidi: isolate;
-      }
-
-      /* Mixed Arabic + German content: keep the paragraph RTL while the
-       browser isolates embedded Latin/German text as an LTR run. */
-      .mixed-content {
-        direction: rtl;
-        text-align: right;
-        unicode-bidi: isolate;
-        font-family: "Cairo", sans-serif;
-        line-height: 1.9;
-      }
-
-      .mixed-content bdi,
-      bdi.de-text,
-      bdi[dir="ltr"],
-      .mixed-ltr {
-        direction: ltr;
-        unicode-bidi: isolate;
-        display: inline;
-        font-family: "Inter", "Cairo", sans-serif;
       }
 
       .struktur-highlight {
@@ -432,23 +411,112 @@
       }
     </style>
     <style>
+      @font-face {
+        font-family: "Agrozza Demo";
+        src: url("AgrozzaDemo.ttf") format("truetype");
+        font-display: swap;
+      }
+
+      body {
+        font-family: "Inter", "Cairo", sans-serif;
+        background-color: #faf7f6;
+      }
+
+      .book-page {
+        background: #ffffff;
+        border-left: 6px solid #007a3d;
+        box-shadow: 0 8px 24px rgba(115, 51, 42, 0.08);
+      }
+
+      .dark .book-page {
+        background: #1e293b;
+        border-left: 6px solid #10b981;
+      }
+
+      .de-text {
+        font-family: "Inter", sans-serif;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .ar-text {
+        font-family: "Cairo", sans-serif;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .struktur-highlight {
+        font-family: "Inter", sans-serif;
+        direction: ltr;
+        text-align: left;
+        font-weight: 800;
+        color: #9a3412;
+        text-decoration: underline;
+        text-decoration-color: #ea580c;
+        text-underline-offset: 4px;
+      }
+
+      .dark .struktur-highlight {
+        color: #fdba74;
+        text-decoration-color: #fb923c;
+      }
+
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(148, 163, 184, 0.1);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: rgba(30, 58, 138, 0.35);
+        border-radius: 9999px;
+      }
+
+      .dark ::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.4);
+      }
+
+      [contenteditable="true"] {
+        outline: 2px dashed #f59e0b;
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .print-page-break {
+          break-before: page;
+          page-break-before: always;
+        }
+
+        .print-rule-break {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        #mainContentArea {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+      }
+    </style>
+    <style>
       *,
       ::before,
       ::after {
-        --tw-border-spacing-x: 0;
-        --tw-border-spacing-y: 0;
-        --tw-translate-x: 0;
-        --tw-translate-y: 0;
-        --tw-rotate: 0;
-        --tw-skew-x: 0;
-        --tw-skew-y: 0;
-        --tw-scale-x: 1;
-        --tw-scale-y: 1;
-      }
-
-      *,
-      ::after,
-      ::before {
         box-sizing: border-box;
         border-width: 0;
         border-style: solid;
@@ -462,34 +530,145 @@
         text-size-adjust: 100%;
         -moz-tab-size: 4;
         tab-size: 4;
-        font-family:
-          ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-          "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
         -webkit-tap-highlight-color: transparent;
       }
 
       body {
         margin: 0;
         line-height: inherit;
+        font-family: "Inter", "Cairo", sans-serif;
+        background-color: #faf7f6;
       }
 
       ::-webkit-search-decoration {
         -webkit-appearance: none;
         appearance: none;
       }
+
+      @font-face {
+        font-family: "Agrozza Demo";
+        src: url("AgrozzaDemo.ttf") format("truetype");
+        font-display: swap;
+      }
+
+      .book-page {
+        background: #ffffff;
+        border-left: 6px solid #007a3d;
+        box-shadow: 0 8px 24px rgba(115, 51, 42, 0.08);
+      }
+
+      .dark .book-page {
+        background: #1e293b;
+        border-left: 6px solid #10b981;
+      }
+
+      .de-text {
+        font-family: "Inter", sans-serif;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .ar-text {
+        font-family: "Cairo", sans-serif;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .struktur-highlight {
+        font-family: "Inter", sans-serif;
+        direction: ltr;
+        text-align: left;
+        font-weight: 800;
+        color: #9a3412;
+        text-decoration: underline;
+        text-decoration-color: #ea580c;
+        text-underline-offset: 4px;
+      }
+
+      .dark .struktur-highlight {
+        color: #fdba74;
+        text-decoration-color: #fb923c;
+      }
+
+      /* ponytail: احتفظنا بالأساسيات فقط؛ لو احتجت تشغيل أوفلاين بدون CDN فالأفضل توليد ملف Tailwind مضغوط رسمي بدل نسخه يدوياً */
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(148, 163, 184, 0.1);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: rgba(30, 58, 138, 0.35);
+        border-radius: 9999px;
+      }
+
+      .dark ::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.4);
+      }
+
+      [contenteditable="true"] {
+        outline: 2px dashed #f59e0b;
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .print-page-break {
+          break-before: page;
+          page-break-before: always;
+        }
+
+        .print-rule-break {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        #mainContentArea {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+      }
+
+      /* Mixed Arabic and German content */
+      .mixed-content {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: plaintext;
+        line-height: 1.9;
+      }
+
+      /* Arabic chapter title */
+      .chapter-title-ar {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: plaintext;
+      }
+
+      /* German curriculum topics */
+      .curriculum-de {
+        direction: ltr !important;
+        text-align: left !important;
+        unicode-bidi: isolate;
+      }
     </style>
     <!-- TOP HEADER BAR -->
   </head>
 
   <body>
-    <!-- Auth Checking Overlay - يظهر أثناء فحص حالة المصادقة -->
-    <div id="authCheckingOverlay" class="fixed inset-0 z-[100] bg-white dark:bg-slate-950 flex items-center justify-center transition-opacity duration-300">
-      <div class="text-center space-y-4">
-        <div class="w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-        <p class="text-brand-700 dark:text-amber-400 font-bold">جاري التحقق من تسجيل الدخول...</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400">يرجى الانتظار</p>
-      </div>
-    </div>
     <header
       class="no-print sticky top-0 z-40 bg-brand-800 dark:bg-slate-950 text-white shadow-lg border-b border-brand-700 dark:border-slate-800"
     >
@@ -519,7 +698,7 @@
               id="siteLogo"
               class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow"
             >
-              A1+
+              A2+
             </div>
             <div>
               <div class="flex items-center gap-2">
@@ -530,7 +709,7 @@
                       &quot;Agrozza Demo&quot;, &quot;Inter&quot;, sans-serif;
                   "
                   class="font-extrabold text-base sm:text-lg tracking-wide de-text"
-                  >SPEKTRUM DEUTSCH A1+</span
+                  >SPEKTRUM DEUTSCH A2+</span
                 >
                 <span
                   id="siteBadge"
@@ -581,6 +760,15 @@
             <span class="hidden sm:inline">Besuche:</span>
             <span id="visitCounterValue" class="de-text tabular-nums">38</span>
           </div>
+
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="w-10 h-10 rounded-xl bg-brand-700 hover:bg-brand-600 text-amber-300 flex items-center justify-center shadow transition"
+            title="Dunkelmodus umschalten"
+          >
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </button>
           <button
             id="loginBtn"
             type="button"
@@ -610,20 +798,10 @@
               خروج
             </button>
           </div>
-
-          <button
-            type="button"
-            onclick="toggleDarkMode()"
-            class="w-10 h-10 rounded-xl bg-brand-700 hover:bg-brand-600 text-amber-300 flex items-center justify-center shadow transition"
-            title="Dunkelmodus umschalten"
-          >
-            <i id="themeIcon" class="fa-solid fa-moon"></i>
-          </button>
-
           <div class="relative" id="adminMenuContainer">
             <button
               type="button"
-              onclick="A1_ADMIN_MENU.handlePenClick(event)"
+              onclick="A2_ADMIN_MENU.handlePenClick(event)"
               id="penAdminBtn"
               class="w-10 h-10 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold flex items-center justify-center shadow transition"
               title="Admin-Menü"
@@ -645,7 +823,7 @@
                 >
                 <button
                   type="button"
-                  onclick="A1_ADMIN_MENU.closeAll()"
+                  onclick="A2_ADMIN_MENU.closeAll()"
                   class="text-slate-400 hover:text-red-500"
                 >
                   <i class="fa-solid fa-xmark"></i>
@@ -657,7 +835,7 @@
                 dir="ltr"
                 placeholder="Passwort / Admin Key"
                 onkeydown="
-                  if (event.key === 'Enter') A1_ADMIN_MENU.verifyPass();
+                  if (event.key === 'Enter') A2_ADMIN_MENU.verifyPass();
                 "
                 class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400"
               />
@@ -669,7 +847,7 @@
               </div>
               <button
                 type="button"
-                onclick="A1_ADMIN_MENU.verifyPass()"
+                onclick="A2_ADMIN_MENU.verifyPass()"
                 class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition"
               >
                 Anmelden &amp; Menü aktivieren
@@ -686,7 +864,7 @@
                   type="button"
                   onclick="
                     toggleEditMode();
-                    A1_ADMIN_MENU.closeAll();
+                    A2_ADMIN_MENU.closeAll();
                   "
                   id="editModeBtn"
                   class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition"
@@ -710,7 +888,7 @@
                   type="button"
                   onclick="
                     openAddLessonModal();
-                    A1_ADMIN_MENU.closeAll();
+                    A2_ADMIN_MENU.closeAll();
                   "
                   class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition"
                 >
@@ -735,7 +913,7 @@
                   type="button"
                   onclick="
                     openDeleteChapterModal();
-                    A1_ADMIN_MENU.closeAll();
+                    A2_ADMIN_MENU.closeAll();
                   "
                   class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition"
                 >
@@ -758,7 +936,7 @@
                   type="button"
                   onclick="
                     GH_SYNC.pushChanges();
-                    A1_ADMIN_MENU.closeAll();
+                    A2_ADMIN_MENU.closeAll();
                   "
                   class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition"
                 >
@@ -777,7 +955,7 @@
               <div class="p-1.5">
                 <button
                   type="button"
-                  onclick="A1_ADMIN_MENU.lockMenu()"
+                  onclick="A2_ADMIN_MENU.lockMenu()"
                   class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition"
                 >
                   <i class="fa-solid fa-lock text-sm w-5 text-center"></i>
@@ -1960,7 +2138,7 @@ Antwort: A"
 
       const GH_CONFIG = {
         OWNER: "Mohammed-reda02",
-        REPO: "spektrum-deutsch-a1.",
+        REPO: "spektrum-deutsch-A2.",
         BRANCH: "main",
       };
 
@@ -2577,7 +2755,6 @@ Antwort: A"
           try {
             const migrationVersion = parseInt(localStorage.getItem(MIGRATION_KEY) || "0", 10);
             if (migrationVersion < CURRENT_MIGRATION_VERSION) {
-              // Migration logic here if needed in future
               localStorage.setItem(MIGRATION_KEY, String(CURRENT_MIGRATION_VERSION));
             }
           } catch (e) {}
@@ -2606,7 +2783,10 @@ Antwort: A"
           syncStatusCallbacks.push(cb);
         }
 
-        // ==================== Progress Functions ====================
+        // Initialize
+        runMigrationIfNeeded();
+        setupOnlineDetection();
+
         function isChapterCompleted(chId) {
           return load().completedChapters.includes(chId);
         }
@@ -2738,14 +2918,8 @@ Antwort: A"
           showToast("Fortschritt zurückgesetzt | تم إعادة تعيين التقدم");
         }
 
-        // Initialize
-        runMigrationIfNeeded();
-        setupOnlineDetection();
-
         return {
           load,
-          save,
-          getDefault,
           isChapterCompleted,
           toggleChapterCompleted,
           setLastChapter,
@@ -2881,31 +3055,6 @@ Antwort: A"
               <div class="text-xs text-slate-500 dark:text-slate-400 flex justify-between">
                 <span>Gespeicherte Einträge</span>
                 <span class="ar-text">عناصر محفوظة للمراجعة</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sync Status -->
-          <div id="syncStatusCard" class="book-page rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                <i class="fa-solid fa-cloud-arrow-up-down text-brand-600"></i>
-                <span>حالة المزامنة • Sync Status</span>
-              </h2>
-              <span id="syncStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">جاري التحقق...</span>
-            </div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1" id="syncStatusDetails">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle text-green-500 text-xs"></i>
-                <span>متصل: <span id="syncOnlineStatus">جاري التحقق...</span></span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle text-blue-500 text-xs"></i>
-                <span>آخر مزامنة: <span id="syncLastSync">—</span></span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-circle text-amber-500 text-xs"></i>
-                <span>تغييرات معلقة: <span id="syncPendingCount">0</span></span>
               </div>
             </div>
           </div>
@@ -3089,6 +3238,31 @@ Antwort: A"
             }
           </section>
 
+          <!-- Sync Status -->
+          <div id="syncStatusCard" class="book-page rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up-down text-brand-600"></i>
+                <span>حالة المزامنة • Sync Status</span>
+              </h2>
+              <span id="syncStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">جاري التحقق...</span>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1" id="syncStatusDetails">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle text-green-500 text-xs"></i>
+                <span>متصل: <span id="syncOnlineStatus">جاري التحقق...</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle text-blue-500 text-xs"></i>
+                <span>آخر مزامنة: <span id="syncLastSync">—</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle text-amber-500 text-xs"></i>
+                <span>تغييرات معلقة: <span id="syncPendingCount">0</span></span>
+              </div>
+            </div>
+          </div>
+
           <!-- LocalStorage Notice -->
           <div class="p-4 rounded-2xl bg-blue-50 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
             <div><i class="fa-solid fa-circle-info text-brand-600 mr-1"></i><strong>Hinweis:</strong> Dein Fortschritt wird lokal in diesem Browser (LocalStorage) ohne Konto gespeichert. Auf einem anderen Gerät ist er nicht automatisch verfügbar.</div>
@@ -3216,22 +3390,22 @@ Antwort: A"
         updateStatsBadges();
       }
 
-      async function handleSidebarChapterClick(chId) {
+      function handleSidebarChapterClick(chId) {
         if (currentViewMode === "quiz") {
-          await selectQuizChapter(chId);
+          selectQuizChapter(chId);
         } else {
           selectChapter(chId);
         }
       }
 
-      async function selectChapter(chId) {
+      function selectChapter(chId) {
         currentChapterId = chId;
         PROGRESS_APP.setLastChapter(chId);
         currentViewMode = "book";
         isChapterIndexView = false;
         updateModeButtonsUI();
         renderSidebarChapters();
-        await renderSingleChapter(chId);
+        renderSingleChapter(chId);
         window.scrollTo({ top: 0, behavior: "smooth" });
         const sidebar = document.getElementById("sidebarNav");
         if (
@@ -3242,16 +3416,7 @@ Antwort: A"
         }
       }
 
-      async function switchViewMode(mode, preserveBookLesson = false) {
-        // === Auth Gate: حماية الأوضاع المحمية ===
-        const protectedModes = ["book", "appendix", "dialogues", "shortcuts", "quiz", "progress"];
-        if (protectedModes.includes(mode) && !auth.currentUser) {
-          showToast("يجب تسجيل الدخول أولاً للوصول لهذا المحتوى");
-          const loginBtn = document.getElementById("loginBtn");
-          if (loginBtn) loginBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-
+      function switchViewMode(mode, preserveBookLesson = false) {
         currentViewMode = mode;
         updateModeButtonsUI();
         renderSidebarChapters();
@@ -3265,7 +3430,7 @@ Antwort: A"
         } else if (mode === "dialogues") {
           renderDialoguesView();
         } else if (mode === "quiz") {
-          await initQuizSession(selectedQuizChapter);
+          initQuizSession(selectedQuizChapter);
           renderQuizView();
         } else if (mode === "shortcuts") {
           renderShortcutsView();
@@ -3363,7 +3528,7 @@ Antwort: A"
         <section class="space-y-5">
           <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A1+</h2>
+              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A2+</h2>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Wählen Sie ein Kapitel aus, um die Grammatikregeln, Dialoge, Redemittel und Übungen anzuzeigen.</p>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">
@@ -3858,11 +4023,21 @@ Antwort: A"
                 </button>
               </div>
             </div>
-            <h1 class="de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
-            <h2 class="ar-text text-lg sm:text-xl font-bold text-amber-300 mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
-            <p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || "")}</p>
-            <div class="mt-4 pt-3 border-t border-white/15 de-text text-xs text-blue-200" lang="de" dir="ltr">
-              <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics || ""}
+           <h1 class="de-text text-2xl sm:text-3xl font-extrabold tracking-tight" dir="ltr">
+    ${ch.titleDe}
+</h1>
+
+<h2 class="chapter-title-ar text-lg sm:text-xl font-bold text-amber-300 mt-1" dir="rtl">
+    ${ch.titleAr}
+</h2>
+
+<p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" dir="rtl">
+    ${ch.introAr}
+</p>
+
+<div class="curriculum-de mt-4 pt-3 border-t border-white/15 text-xs text-blue-200" dir="ltr">
+    <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics}
+
             </div>
           </div>
 
@@ -3900,71 +4075,22 @@ Antwort: A"
       `;
       }
 
-      async function renderSingleChapter(chId) {
+      function renderSingleChapter(chId) {
         if (!bookData.length) {
           document.getElementById("contentViewport").innerHTML =
             '<div class="bg-white dark:bg-slate-800 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-700"><p class="font-bold">Keine Kapitel vorhanden. Öffnen Sie das Bearbeitungsmenü und fügen Sie ein neues Kapitel hinzu.</p></div>';
           return;
         }
         const ch = bookData.find((c) => c.id === chId) || bookData[0];
-
-        // Show loading for protected content
-        const viewport = document.getElementById("contentViewport");
-        if (auth.currentUser) {
-          viewport.innerHTML = `
-            <div class="flex items-center justify-center min-h-[400px]">
-              <div class="text-center space-y-4">
-                <div class="w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                <p class="text-brand-700 dark:text-amber-400 font-bold">جاري تحميل محتوى الدرس...</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">يرجى الانتظار</p>
-              </div>
-            </div>
-          `;
-          
-          // Fetch protected content for this chapter
-          await enrichChapterWithProtectedContent(ch);
-        }
-        
-        viewport.innerHTML = buildChapterHTML(ch, false);
+        document.getElementById("contentViewport").innerHTML = buildChapterHTML(
+          ch,
+          false,
+        );
       }
 
-      // Enrich chapter with protected content from Firestore
-      async function enrichChapterWithProtectedContent(ch) {
-        if (!auth.currentUser) return ch;
-        
-        // Fetch rules
-        if (ch.rules && ch.rules.length > 0) {
-          for (const rule of ch.rules) {
-            const protectedRule = await window.CLOUD_SYNC._fetchProtectedRule(ch.id, rule.num);
-            if (protectedRule) {
-              // Merge protected fields
-              rule.deExplanation = protectedRule.deExplanation || rule.deExplanation;
-              rule.arExplanation = protectedRule.arExplanation || rule.arExplanation;
-              rule.satzbau = protectedRule.satzbau || rule.satzbau;
-              rule.satzbauDemo = protectedRule.satzbauDemo || rule.satzbauDemo;
-              rule.table = protectedRule.table || rule.table;
-              rule.shortcut = protectedRule.shortcut || rule.shortcut;
-              rule.examples = protectedRule.examples || rule.examples;
-            }
-          }
-        }
-        
-        // Fetch dialogues
-        if (ch.dialogues && ch.dialogues.length > 0) {
-          for (let i = 0; i < ch.dialogues.length; i++) {
-            const protectedDlg = await window.CLOUD_SYNC._fetchProtectedDialogue(ch.id, i);
-            if (protectedDlg) {
-              ch.dialogues[i].de = protectedDlg.de || ch.dialogues[i].de;
-              ch.dialogues[i].ar = protectedDlg.ar || ch.dialogues[i].ar;
-            }
-          }
-        }
-        
-        return ch;
-      }
-
-      async function openChapterQuizDirectly(chId) {
-        await selectQuizChapter(chId);
+      function openChapterQuizDirectly(chId) {
+        selectedQuizChapter = chId;
+        switchViewMode("quiz");
       }
 
       // ==================== APPENDIX VIEW ====================
@@ -4295,9 +4421,9 @@ Antwort: A"
       }
 
       // ==================== QUIZ & EXAM ENGINE ====================
-      async function selectQuizChapter(chId) {
+      function selectQuizChapter(chId) {
         selectedQuizChapter = chId;
-        await initQuizSession(chId);
+        initQuizSession(chId);
         renderSidebarChapters();
         renderQuizView();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4332,7 +4458,7 @@ Antwort: A"
         return allQ;
       }
 
-      async function initQuizSession(chId) {
+      function initQuizSession(chId) {
         selectedQuizChapter = chId;
         userQuizAnswers = {};
         quizFilterWrongOnly = false;
@@ -4347,27 +4473,6 @@ Antwort: A"
             (_, idx) => idx % totalModels === modelIndex,
           );
         } else {
-          // For authenticated users, fetch from Firestore
-          if (auth.currentUser) {
-            const protectedQuestions = await window.CLOUD_SYNC._fetchProtectedQuizzes(chId);
-            if (protectedQuestions.length > 0) {
-              const chObj = bookData.find((c) => c.id === chId);
-              activeQuizQuestions = protectedQuestions.map((item, idx) => ({
-                ...item,
-                q: item.q || item.question || "",
-                explain: item.explain || item.explanation || "",
-                options: (item.options || []).map((opt) =>
-                  String(opt).replace(/^[A-Da-d]\)\s*/, ""),
-                ),
-                chapterCode: chObj ? chObj.code : chId.toUpperCase(),
-                chapterTitle: chObj ? chObj.titleDe : chId,
-                origChapterId: chId,
-                origIdx: idx,
-              }));
-              return;
-            }
-          }
-          // Fallback to local JSON (for non-authenticated or if Firestore empty)
           const chObj = bookData.find((c) => c.id === chId);
           const list = quizBank[chId] || [];
           activeQuizQuestions = list.map((item, idx) => ({
@@ -4415,11 +4520,11 @@ Antwort: A"
         renderQuizView();
       }
 
-      async function deleteQuizQuestion(chId, qIdx) {
+      function deleteQuizQuestion(chId, qIdx) {
         if (!quizBank[chId]) return;
         quizBank[chId].splice(qIdx, 1);
         saveQuizBank();
-        await initQuizSession(selectedQuizChapter);
+        initQuizSession(selectedQuizChapter);
         renderQuizView();
         showToast("Frage erfolgreich gelöscht.");
       }
@@ -4518,14 +4623,14 @@ Antwort: A"
               <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold mb-2">
                   <i class="fa-solid fa-graduation-cap"></i>
-                  <span>Interaktiver Übungs- und Fragenbereich (A1+ Grammatik & Strukturen)</span>
+                  <span>Interaktiver Übungs- und Fragenbereich (A2+ Grammatik & Strukturen)</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold">${currentHeaderTitle}</h2>
                 <p class="text-blue-100 text-xs sm:text-sm mt-1">Wählen Sie ein Kapitel oder einen Modelltest (1–5), oder geben Sie Ihre eigenen Fragen per Text oder JSON ein.</p>
               </div>
 
               <div class="relative" id="quizAdminMenuContainer">
-                <button type="button" onclick="A1_ADMIN_MENU.handleQuizMenuClick(event)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition">
+                <button type="button" onclick="A2_ADMIN_MENU.handleQuizMenuClick(event)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition">
                   <i class="fa-solid fa-pen"></i>
                   <span>Fragen verwalten</span>
                   <i class="fa-solid fa-chevron-down text-[10px] mr-0.5"></i>
@@ -4534,18 +4639,18 @@ Antwort: A"
                 <div id="quizPasscodeBox" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 p-4 z-50 text-slate-800 dark:text-slate-100 text-xs space-y-3">
                   <div class="font-extrabold text-sm flex items-center justify-between">
                     <span><i class="fa-solid fa-lock text-amber-500 mr-1"></i> Fragenverwaltung freischalten</span>
-                    <button type="button" onclick="A1_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" onclick="A2_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
                   </div>
-                  <input id="quizPassInput" type="password" dir="ltr" placeholder="Passwort / Admin Key" onkeydown="if(event.key==='Enter') A1_ADMIN_MENU.verifyQuizPass()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <input id="quizPassInput" type="password" dir="ltr" placeholder="Passwort / Admin Key" onkeydown="if(event.key==='Enter') A2_ADMIN_MENU.verifyQuizPass()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400">
                   <div id="quizPassError" class="hidden text-red-600 dark:text-red-400 font-bold text-[11px]">Falsches Passwort ❌</div>
-                  <button type="button" onclick="A1_ADMIN_MENU.verifyQuizPass()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition">
+                  <button type="button" onclick="A2_ADMIN_MENU.verifyQuizPass()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition">
                     Zugang aktivieren
                   </button>
                 </div>
 
                 <div id="quizDropdownMenu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-50 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold divide-y divide-slate-100 dark:divide-slate-700/60">
                   <div class="p-1.5">
-                    <button type="button" onclick="openQuizModal('single'); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
+                    <button type="button" onclick="openQuizModal('single'); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                       <i class="fa-solid fa-plus-circle text-amber-500 text-base w-5 text-center"></i>
                       <div>
                         <div class="font-extrabold">Neue Frage hinzufügen</div>
@@ -4555,7 +4660,7 @@ Antwort: A"
                   </div>
 
                   <div class="p-1.5">
-                    <button type="button" onclick="openQuizModal('bulk'); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
+                    <button type="button" onclick="openQuizModal('bulk'); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                       <i class="fa-solid fa-file-import text-emerald-600 text-base w-5 text-center"></i>
                       <div>
                         <div class="font-extrabold text-emerald-700 dark:text-emerald-400">Fragen aus Text / JSON</div>
@@ -4565,7 +4670,7 @@ Antwort: A"
                   </div>
 
                   <div class="p-1.5">
-                    <button type="button" onclick="openDeleteQuestionsModal(); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
+                    <button type="button" onclick="openDeleteQuestionsModal(); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
                       <i class="fa-solid fa-trash-can text-red-600 text-base w-5 text-center"></i>
                       <div>
                         <div class="font-extrabold text-red-600 dark:text-red-400">Fragen löschen</div>
@@ -4575,14 +4680,14 @@ Antwort: A"
                   </div>
 
                  <div class="p-1.5 bg-emerald-50/80 dark:bg-emerald-950/30">
-                    <button type="button" onclick="GH_SYNC.pushChanges(); A1_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition">
+                    <button type="button" onclick="GH_SYNC.pushChanges(); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition">
                       <i class="fa-brands fa-github text-base w-5 text-center"></i>
                       <span>Auf GitHub speichern (حفظ للكل)</span>
                     </button>
                   </div>
                   
                   <div class="p-1.5">
-                    <button type="button" onclick="A1_ADMIN_MENU.lockMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition">
+                    <button type="button" onclick="A2_ADMIN_MENU.lockMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition">
                       <i class="fa-solid fa-lock text-sm w-5 text-center"></i>
                       <span>Bearbeitung sperren (Besucher-Modus)</span>
                     </button>
@@ -5173,142 +5278,6 @@ Antwort: A"
         switchViewMode(currentViewMode, true);
       }
 
-      // ==================== INDIVIDUAL LESSON PRINT ====================
-      async function printCurrentLesson() {
-        // 1. Wait for Firebase auth initialization
-        try {
-          await window.AUTH_STATE.waitForInit();
-        } catch (e) {
-          console.error("Auth init wait failed:", e);
-        }
-
-        // 2. Verify authentication
-        if (!window.AUTH_STATE.isAuthenticated || !window.AUTH_STATE.user) {
-          showToast("يجب تسجيل الدخول أولاً للطباعة. يرجى تسجيل الدخول بحساب Google.");
-          const loginBtn = document.getElementById("loginBtn");
-          if (loginBtn) loginBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-
-        // 3. Verify a lesson is currently open
-        if (currentViewMode !== "book" || isChapterIndexView || !currentChapterId) {
-          showToast("لا يوجد درس مفتوح للطباعة. يرجى فتح فصل أولاً.");
-          return;
-        }
-
-        // 4. Get the current chapter element
-        const chapterRoot = document.getElementById(`chapterRenderRoot_${currentChapterId}`);
-        if (!chapterRoot) {
-          showToast("تعذر العثور على محتوى الدرس. يرجى المحاولة مرة أخرى.");
-          return;
-        }
-
-        // 5. Clone the lesson content for printing
-        const lessonClone = chapterRoot.cloneNode(true);
-        
-        // Remove no-print elements from the clone
-        lessonClone.querySelectorAll(".no-print").forEach(el => el.remove());
-        // Remove contenteditable
-        lessonClone.removeAttribute("contenteditable");
-        lessonClone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
-        
-        // 6. Create a print container
-        const printContainer = document.createElement("div");
-        printContainer.id = "printContainer";
-        printContainer.style.position = "fixed";
-        printContainer.style.top = "0";
-        printContainer.style.left = "0";
-        printContainer.style.width = "100%";
-        printContainer.style.height = "100%";
-        printContainer.style.zIndex = "9999";
-        printContainer.style.background = "white";
-        printContainer.style.padding = "20px";
-        printContainer.style.overflow = "hidden";
-        printContainer.style.display = "none"; // Hidden until print
-        
-        // Style the cloned content for print
-        lessonClone.style.maxWidth = "100%";
-        lessonClone.style.margin = "0 auto";
-        lessonClone.style.padding = "0";
-        
-        // Remove shadows and rounded corners for print
-        lessonClone.querySelectorAll(".book-page, .rounded-2xl, .rounded-xl, .shadow, .shadow-sm, .shadow-lg, .shadow-xl, .border-brand-200, .border-slate-200, .border-teal-200, .border-orange-200, .border-indigo-200").forEach(el => {
-          el.style.boxShadow = "none";
-          el.style.borderRadius = "0";
-          el.style.border = "1px solid #e5e7eb";
-        });
-        
-        // Ensure proper colors for print
-        lessonClone.querySelectorAll("[class*='dark:']").forEach(el => {
-          // Dark mode classes won't apply in print, ensure light mode styles
-        });
-        
-        // Add lesson title if not present in clone
-        const ch = bookData.find(c => c.id === currentChapterId);
-        if (ch) {
-          const titleDiv = document.createElement("div");
-          titleDiv.className = "print-lesson-title";
-          titleDiv.style.marginBottom = "20px";
-          titleDiv.style.paddingBottom = "10px";
-          titleDiv.style.borderBottom = "2px solid #059669";
-          titleDiv.innerHTML = `
-            <h1 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; font-family: 'Inter', sans-serif;">${ch.code} – ${escapeHtml(ch.titleDe)}</h1>
-            <h2 style="font-size: 1.1rem; font-weight: 700; color: #047857; margin: 0; font-family: 'Cairo', sans-serif; direction: rtl;">${escapeHtml(ch.titleAr || "")}</h2>
-          `;
-          lessonClone.insertBefore(titleDiv, lessonClone.firstChild);
-        }
-        
-        printContainer.appendChild(lessonClone);
-        document.body.appendChild(printContainer);
-        
-        // 7. Show print container and trigger print
-        return new Promise((resolve) => {
-          const cleanup = () => {
-            // Remove print container
-            if (printContainer.parentNode) {
-              printContainer.parentNode.removeChild(printContainer);
-            }
-            // Restore focus to main content
-            window.focus();
-            resolve();
-          };
-          
-          // Show print container
-          printContainer.style.display = "block";
-          
-          // Small delay to ensure container is rendered
-          setTimeout(() => {
-            // Trigger print
-            window.print();
-            
-            // Listen for afterprint (when print dialog closes)
-            const afterPrintHandler = () => {
-              window.removeEventListener("afterprint", afterPrintHandler);
-              // Small delay to ensure print dialog is fully closed
-              setTimeout(cleanup, 100);
-            };
-            
-            window.addEventListener("afterprint", afterPrintHandler);
-            
-            // Fallback: cleanup after 5 seconds if afterprint doesn't fire
-            setTimeout(() => {
-              window.removeEventListener("afterprint", afterPrintHandler);
-              cleanup();
-            }, 5000);
-          }, 100);
-        });
-      }
-
-      function escapeHtml(text) {
-        if (!text) return "";
-        return String(text)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
       // ==================== LIVE EDIT MODE & STANDALONE HTML EXPORT ====================
       function toggleEditMode() {
         isEditMode = !isEditMode;
@@ -5366,7 +5335,7 @@ Antwort: A"
           "function applyTailwindConfig",
           "tailwind.config =",
           "const STORAGE_KEY",
-          "var A1_COUNTER",
+          "var A2_COUNTER",
         ];
         const SANDBOX_SCRIPT_MARKERS = [
           "__atariInitRender",
@@ -5568,7 +5537,7 @@ Antwort: A"
 
     <!-- Visitor counter & Admin logic -->
     <script>
-      var A1_COUNTER = (function () {
+      var A2_COUNTER = (function () {
         var NS = SITE_CONFIG.COUNTER_NS;
         var KEY = SITE_CONFIG.COUNTER_KEY;
         var BASE = "https://abacus.jasoncameron.dev/";
@@ -5690,13 +5659,13 @@ Antwort: A"
         document.getElementById("ownerPanel").classList.add("hidden");
       }
       function ownerSaveKey() {
-        A1_COUNTER.saveKey();
+        A2_COUNTER.saveKey();
       }
       function ownerForgetKey() {
-        A1_COUNTER.forgetKey();
+        A2_COUNTER.forgetKey();
       }
       function ownerAction(t) {
-        A1_COUNTER.action(t);
+        A2_COUNTER.action(t);
       }
 
       function toggleAdminDropdown(e) {
@@ -7258,7 +7227,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         }
       }
 
-      var A1_ADMIN_MENU = (function () {
+      var A2_ADMIN_MENU = (function () {
         var LS_ADMIN = SITE_CONFIG.ID + "_ADMINKEY";
 
         function isAuthorized() {
@@ -7508,6 +7477,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         );
       })();
     </script>
+
     <script type="module">
 
 // ==========================================
@@ -7521,7 +7491,7 @@ import {
     GoogleAuthProvider,
     signInWithPopup,
     signOut,
-    onAuthStateChanged,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
@@ -7531,804 +7501,78 @@ import {
     getDoc,
     getDocs,
     setDoc,
+    updateDoc,
+    deleteDoc,
     query,
     where,
     orderBy,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {
+    getAnalytics
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
 
 
 // ==========================================
 // 2. Firebase Configuration
 // ==========================================
 
-const app = initializeApp({
-    apiKey: "AIzaSyCf10F9DxxqyL18xoihcHHtKqhbtl_2pss",
-    authDomain: "spektrum-deutsch-a1.firebaseapp.com",
-    projectId: "spektrum-deutsch-a1",
-    storageBucket: "spektrum-deutsch-a1.firebasestorage.app",
-    messagingSenderId: "1027483650306",
-    appId: "1:1027483650306:web:0cea96227c844cfa075a1b",
-});
+const firebaseConfig = {
+    apiKey: "AIzaSyAAtq3ibeAnaUN8a5vm-LlU-vWwMrOKoBY",
+    authDomain: "spektrum-deutsch-a2.firebaseapp.com",
+    projectId: "spektrum-deutsch-a2",
+    storageBucket: "spektrum-deutsch-a2.firebasestorage.app",
+    messagingSenderId: "883162675041",
+    appId: "1:883162675041:web:1ca87a61fce405ce81b720",
+    measurementId: "G-HGWDFQF483"
+};
 
 
 // ==========================================
-// 3. Initialize Firebase Services
+// 3. Initialize Firebase
+// ==========================================
+
+const app = initializeApp(firebaseConfig);
+
+
+// ==========================================
+// 4. Initialize Authentication
 // ==========================================
 
 const auth = getAuth(app);
-const db = getFirestore(app);
+
 const googleProvider = new GoogleAuthProvider();
 
 
 // ==========================================
-// 4. Local Storage & Global Variables
+// 5. Initialize Firestore
 // ==========================================
 
-const LS_KEY = SITE_CONFIG.ID + "_STUDENT_PROGRESS";
-
-let user = null;
-let ready = false;
-let timer = null;
-let pending = null;
-let authReady = false;
+const db = getFirestore(app);
 
 
 // ==========================================
-// 5. AUTH STATE EXPOSURE
+// 6. Initialize Analytics
 // ==========================================
 
-window.AUTH_STATE = {
-    initialized: false,
-    isAuthenticated: false,
-    user: null,
-    _resolveInit: null,
-    _initPromise: null,
-};
+let analytics = null;
 
-window.AUTH_STATE._initPromise = new Promise((resolve) => {
-    window.AUTH_STATE._resolveInit = resolve;
-});
-
-window.AUTH_STATE.waitForInit = () => window.AUTH_STATE._initPromise;
-
-
-// ==========================================
-// 6. Helper Functions
-// ==========================================
-
-const $ = (id) => document.getElementById(id);
-
-const setStatus = (text) => {
-    const el = $("syncStatus");
-    if (el) el.textContent = text;
-};
-
-const hideAuthOverlay = () => {
-    const overlay = $("authCheckingOverlay");
-
-    if (overlay) {
-        overlay.style.opacity = "0";
-        setTimeout(() => overlay.remove(), 300);
-    }
-};
-
-
-// ==========================================
-// 7. Firestore Document Reference
-// ==========================================
-
-const ref = () => {
-    if (!user) {
-        throw new Error("User is not authenticated.");
-    }
-
-    return doc(db, "users", user.uid, "data", "progress");
-};
-
-
-// ==========================================
-// 8. Local Progress Functions
-// ==========================================
-
-const readLocal = () => {
-    try {
-        return JSON.parse(localStorage.getItem(LS_KEY) || "{}");
-    } catch (e) {
-        console.error("Failed to read local progress:", e);
-        return {};
-    }
-};
-
-const arr = (x) => Array.isArray(x) ? x : [];
-
-
-// ==========================================
-// 9. Merge Progress
-// ==========================================
-
-function merge(a = {}, b = {}) {
-
-    const bm = new Map();
-
-    [...arr(a.bookmarks), ...arr(b.bookmarks)].forEach((x) => {
-        if (!bm.has(x.key)) {
-            bm.set(x.key, x);
-        }
-    });
-
-    const quiz = { ...(a.quizResults || {}) };
-
-    for (const [k, r] of Object.entries(b.quizResults || {})) {
-
-        const p = quiz[k];
-
-        if (!p) {
-            quiz[k] = r;
-            continue;
-        }
-
-        const newer =
-            (r.updatedAt || 0) > (p.updatedAt || 0) ? r : p;
-
-        quiz[k] = {
-            ...newer,
-            bestPercent: Math.max(
-                p.bestPercent || 0,
-                r.bestPercent || 0
-            ),
-        };
-    }
-
-    const la = a.lastChapter;
-    const lb = b.lastChapter;
-
-    return {
-        completedChapters: [
-            ...new Set([
-                ...arr(a.completedChapters),
-                ...arr(b.completedChapters),
-            ]),
-        ],
-
-        lastChapter: !la
-            ? lb || null
-            : !lb
-                ? la
-                : (lb.updatedAt || 0) > (la.updatedAt || 0)
-                    ? lb
-                    : la,
-
-        quizResults: quiz,
-
-        bookmarks: [...bm.values()],
-    };
+try {
+    analytics = getAnalytics(app);
+} catch (error) {
+    console.warn("Firebase Analytics could not be initialized:", error);
 }
 
 
 // ==========================================
-// 10. OFFLINE WRITE QUEUE
+// 7. Firebase Initialization Complete
 // ==========================================
 
-const writeQueue = [];
-
-let isProcessingQueue = false;
-
-
-async function flush() {
-
-    if (!user || !ready || !pending) return;
-
-    const data = pending;
-    pending = null;
-
-    setStatus("جاري الحفظ...");
-
-    try {
-
-        const existingSnap = await getDoc(ref());
-
-        let finalData = data;
-
-        if (existingSnap.exists()) {
-            finalData = mergeProgress(existingSnap.data(), data);
-        }
-
-        await setDoc(ref(), {
-            ...finalData,
-            updatedAt: Date.now(),
-        });
-
-        setStatus("✓ متزامن");
-        notifySyncStatus("synced");
-
-    } catch (e) {
-
-        console.error("Cloud save failed:", e);
-
-        writeQueue.push(data);
-
-        setStatus("⚠ غير متصل - سيحفظ عند الاتصال");
-        notifySyncStatus("offline");
-    }
-}
-
-
-// ==========================================
-// 11. PROCESS PENDING WRITES
-// ==========================================
-
-async function flushPendingWrites() {
-
-    if (
-        isProcessingQueue ||
-        writeQueue.length === 0 ||
-        !user ||
-        !ready
-    ) {
-        return;
-    }
-
-    isProcessingQueue = true;
-
-    setStatus("مزامنة التغييرات المعلقة...");
-    notifySyncStatus("syncing");
-
-    while (writeQueue.length > 0) {
-
-        const data = writeQueue.shift();
-
-        try {
-
-            const existingSnap = await getDoc(ref());
-
-            let finalData = data;
-
-            if (existingSnap.exists()) {
-                finalData = mergeProgress(existingSnap.data(), data);
-            }
-
-            await setDoc(ref(), {
-                ...finalData,
-                updatedAt: Date.now(),
-            });
-
-        } catch (e) {
-
-            console.error("Failed to flush queued write:", e);
-
-            writeQueue.unshift(data);
-
-            break;
-        }
-    }
-
-    isProcessingQueue = false;
-
-    if (writeQueue.length === 0) {
-
-        setStatus("✓ متزامن");
-        notifySyncStatus("synced");
-
-    } else {
-
-        setStatus(`⚠ ${writeQueue.length} تغييرات معلقة`);
-        notifySyncStatus("pending");
-    }
-}
-
-
-// ==========================================
-// 12. CONFLICT RESOLUTION
-// ==========================================
-
-function mergeProgress(cloud, local) {
-
-    const merged = { ...cloud };
-
-    // Completed Chapters
-
-    merged.completedChapters = [
-        ...new Set([
-            ...(cloud.completedChapters || []),
-            ...(local.completedChapters || []),
-        ]),
-    ];
-
-
-    // Last Chapter
-
-    if (local.lastChapter && cloud.lastChapter) {
-
-        merged.lastChapter =
-            (local.lastChapter.updatedAt || 0) >
-            (cloud.lastChapter.updatedAt || 0)
-                ? local.lastChapter
-                : cloud.lastChapter;
-
-    } else {
-
-        merged.lastChapter =
-            local.lastChapter || cloud.lastChapter;
-    }
-
-
-    // Quiz Results
-
-    merged.quizResults = {
-        ...(cloud.quizResults || {}),
-    };
-
-    for (const [key, localResult] of Object.entries(
-        local.quizResults || {}
-    )) {
-
-        const cloudResult = cloud.quizResults[key];
-
-        if (!cloudResult) {
-
-            merged.quizResults[key] = localResult;
-
-        } else {
-
-            merged.quizResults[key] = {
-
-                correct: Math.max(
-                    localResult.correct || 0,
-                    cloudResult.correct || 0
-                ),
-
-                answered: Math.max(
-                    localResult.answered || 0,
-                    cloudResult.answered || 0
-                ),
-
-                total: Math.max(
-                    localResult.total || 0,
-                    cloudResult.total || 0
-                ),
-
-                lastPercent:
-                    (localResult.updatedAt || 0) >
-                    (cloudResult.updatedAt || 0)
-                        ? localResult.lastPercent
-                        : cloudResult.lastPercent,
-
-                bestPercent: Math.max(
-                    localResult.bestPercent || 0,
-                    cloudResult.bestPercent || 0
-                ),
-
-                updatedAt: Math.max(
-                    localResult.updatedAt || 0,
-                    cloudResult.updatedAt || 0
-                ),
-            };
-        }
-    }
-
-
-    // Bookmarks
-
-    const bookmarkMap = new Map();
-
-    [
-        ...(cloud.bookmarks || []),
-        ...(local.bookmarks || []),
-    ].forEach((b) => {
-
-        if (
-            !bookmarkMap.has(b.key) ||
-            (b.savedAt || 0) >
-            (bookmarkMap.get(b.key).savedAt || 0)
-        ) {
-            bookmarkMap.set(b.key, b);
-        }
-    });
-
-    merged.bookmarks = [...bookmarkMap.values()];
-
-    return merged;
-}
-
-
-// ==========================================
-// 13. PROTECTED CONTENT CACHE
-// ==========================================
-
-const PROTECTED_CACHE = {
-
-    rules: new Map(),
-
-    dialogues: new Map(),
-
-    quizzes: new Map(),
-};
-
-
-// ==========================================
-// 14. FETCH PROTECTED RULE
-// ==========================================
-
-async function fetchProtectedRule(chId, ruleNum) {
-
-    const key = `${chId}_rule_${ruleNum}`;
-
-    if (PROTECTED_CACHE.rules.has(key)) {
-        return PROTECTED_CACHE.rules.get(key);
-    }
-
-    if (!auth.currentUser) return null;
-
-    try {
-
-        const ruleRef = doc(
-            db,
-            "protectedContent",
-            "rules",
-            "items",
-            key
-        );
-
-        const snap = await getDoc(ruleRef);
-
-        if (snap.exists()) {
-
-            const data = snap.data();
-
-            PROTECTED_CACHE.rules.set(key, data);
-
-            return data;
-        }
-
-    } catch (e) {
-
-        console.error("Fetch rule failed:", key, e);
-    }
-
-    return null;
-}
-
-
-// ==========================================
-// 15. FETCH PROTECTED DIALOGUE
-// ==========================================
-
-async function fetchProtectedDialogue(chId, dlgIdx) {
-
-    const key = `${chId}_dlg_${dlgIdx}`;
-
-    if (PROTECTED_CACHE.dialogues.has(key)) {
-        return PROTECTED_CACHE.dialogues.get(key);
-    }
-
-    if (!auth.currentUser) return null;
-
-    try {
-
-        const dialogueRef = doc(
-            db,
-            "protectedContent",
-            "dialogues",
-            "items",
-            key
-        );
-
-        const snap = await getDoc(dialogueRef);
-
-        if (snap.exists()) {
-
-            const data = snap.data();
-
-            PROTECTED_CACHE.dialogues.set(key, data);
-
-            return data;
-        }
-
-    } catch (e) {
-
-        console.error("Fetch dialogue failed:", key, e);
-    }
-
-    return null;
-}
-
-
-// ==========================================
-// 16. FETCH PROTECTED QUIZZES
-// ==========================================
-
-async function fetchProtectedQuizzes(chId) {
-
-    const cacheKey = `quiz_${chId}`;
-
-    if (PROTECTED_CACHE.quizzes.has(cacheKey)) {
-        return PROTECTED_CACHE.quizzes.get(cacheKey);
-    }
-
-    if (!auth.currentUser) return [];
-
-    try {
-
-        const quizzesRef = collection(
-            db,
-            "protectedContent",
-            "quizzes",
-            "items"
-        );
-
-        const quizzesQuery = query(
-            quizzesRef,
-            where("chapterId", "==", chId),
-            orderBy("questionIndex")
-        );
-
-        const snap = await getDocs(quizzesQuery);
-
-        const questions = snap.docs.map((document) => {
-            return document.data();
-        });
-
-        PROTECTED_CACHE.quizzes.set(cacheKey, questions);
-
-        return questions;
-
-    } catch (e) {
-
-        console.error("Fetch quizzes failed:", chId, e);
-    }
-
-    return [];
-}
-
-
-// ==========================================
-// 17. CLEAR PROTECTED CACHE
-// ==========================================
-
-function clearProtectedCache() {
-
-    PROTECTED_CACHE.rules.clear();
-
-    PROTECTED_CACHE.dialogues.clear();
-
-    PROTECTED_CACHE.quizzes.clear();
-}
-
-
-// ==========================================
-// 18. SYNC STATUS CALLBACKS
-// ==========================================
-
-const syncStatusCallbacks = [];
-
-function notifySyncStatus(status) {
-
-    syncStatusCallbacks.forEach((cb) => {
-
-        try {
-            cb(status);
-        } catch (e) {
-            console.error("Sync callback failed:", e);
-        }
-    });
-}
-
-
-// ==========================================
-// 19. CLOUD SYNC PUBLIC API
-// ==========================================
-
-window.CLOUD_SYNC = {
-
-    push(data) {
-
-        if (!user || !ready) return;
-
-        pending = data;
-
-        clearTimeout(timer);
-
-        timer = setTimeout(flush, 1500);
-    },
-
-
-    login() {
-
-        signInWithPopup(auth, googleProvider).catch((e) => {
-
-            console.error("Login failed:", e);
-
-            showToast("فشل تسجيل الدخول: " + e.code);
-        });
-    },
-
-
-    logout() {
-
-        clearProtectedCache();
-
-        signOut(auth).catch((e) => {
-            console.error("Logout failed:", e);
-        });
-    },
-
-
-    flushPending: flushPendingWrites,
-
-
-    onSyncStatusChange(cb) {
-
-        syncStatusCallbacks.push(cb);
-    },
-
-
-    _fetchProtectedRule: fetchProtectedRule,
-
-    _fetchProtectedDialogue: fetchProtectedDialogue,
-
-    _fetchProtectedQuizzes: fetchProtectedQuizzes,
-};
-
-
-// ==========================================
-// 20. AUTH STATE LISTENER
-// ==========================================
-
-onAuthStateChanged(auth, async (u) => {
-
-    user = u;
-
-    ready = false;
-
-
-    // Update Login UI safely
-
-    const loginBtn = $("loginBtn");
-
-    const userBox = $("userBox");
-
-    if (loginBtn) {
-        loginBtn.style.display = u ? "none" : "";
-    }
-
-    if (userBox) {
-        userBox.style.display = u ? "flex" : "none";
-    }
-
-
-    // Update AUTH_STATE
-
-    window.AUTH_STATE.isAuthenticated = !!u;
-
-    window.AUTH_STATE.user = u;
-
-
-    // Protected Views
-
-    const protectedModes = [
-        "book",
-        "appendix",
-        "dialogues",
-        "shortcuts",
-        "quiz",
-        "progress",
-    ];
-
-    if (!u && protectedModes.includes(currentViewMode)) {
-
-        switchViewMode("home");
-
-        showToast("انتهت الجلسة. يرجى تسجيل الدخول مرة أخرى.");
-    }
-
-
-    // If User Is Not Logged In
-
-    if (!u) {
-
-        authReady = true;
-
-        hideAuthOverlay();
-
-        window.AUTH_STATE.initialized = true;
-
-        if (window.AUTH_STATE._resolveInit) {
-            window.AUTH_STATE._resolveInit();
-            window.AUTH_STATE._resolveInit = null;
-        }
-
-        return;
-    }
-
-
-    // Update User Photo
-
-    const userPhoto = $("userPhoto");
-
-    if (userPhoto) {
-        userPhoto.src = u.photoURL || "";
-    }
-
-
-    // ======================================
-    // CLOUD PROGRESS SYNC
-    // ======================================
-
-    try {
-
-        setStatus("جاري المزامنة...");
-
-        const snap = await getDoc(ref());
-
-        const merged = mergeProgress(
-            snap.exists() ? snap.data() : {},
-            readLocal()
-        );
-
-        localStorage.setItem(
-            LS_KEY,
-            JSON.stringify(merged)
-        );
-
-        await setDoc(ref(), {
-            ...merged,
-            updatedAt: Date.now(),
-        });
-
-        ready = true;
-
-        authReady = true;
-
-        hideAuthOverlay();
-
-        renderSidebarChapters();
-
-        renderMainViewport();
-
-        setStatus("✓ متزامن");
-
-
-        // Register Online Event
-
-        if (!window._cloudOnlineListenerAdded) {
-
-            window.addEventListener("online", () => {
-
-                if (window.CLOUD_SYNC.flushPending) {
-                    window.CLOUD_SYNC.flushPending();
-                }
-            });
-
-            window._cloudOnlineListenerAdded = true;
-        }
-
-
-    } catch (e) {
-
-        console.error("Authentication / Sync error:", e);
-
-        setStatus("⚠ تعذرت المزامنة");
-
-        authReady = true;
-
-        hideAuthOverlay();
-    }
-
-
-    // Complete Initialization
-
-    window.AUTH_STATE.initialized = true;
-
-    if (window.AUTH_STATE._resolveInit) {
-
-        window.AUTH_STATE._resolveInit();
-
-        window.AUTH_STATE._resolveInit = null;
-    }
-
-});
+console.log("Firebase initialized successfully!");
 
 </script>
+      
     </script>
   </body>
-</html>
+</html> 
