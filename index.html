@@ -7478,101 +7478,456 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
       })();
     </script>
 
-    <script type="module">
+<script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+      } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-// ==========================================
-// 1. Firebase SDK Imports
-// ==========================================
+      const app = initializeApp({
+        apiKey: "AIzaSyAAtq3ibeAnaUN8a5vm-LlU-vwWMrOKoBY",
+        authDomain: "spektrum-deutsch-a2.firebaseapp.com",
+        projectId: "spektrum-deutsch-a2",
+        storageBucket: "spektrum-deutsch-a2.firebasestorage.app",
+        messagingSenderId: "883162675041",
+        appId: "1:883162675041:web:1ca87a61fce405ce81b720",
+        measurementId: "G-HGWDFQF483",
+      });
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const LS_KEY = SITE_CONFIG.ID + "_STUDENT_PROGRESS";
+      let user = null,
+        ready = false,
+        timer = null,
+        pending = null,
+        authReady = false;
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+      // ===== AUTH STATE EXPOSURE =====
+      window.AUTH_STATE = {
+        initialized: false,
+        isAuthenticated: false,
+        user: null,
+        _resolveInit: null,
+        _initPromise: null,
+      };
+      window.AUTH_STATE._initPromise = new Promise((resolve) => {
+        window.AUTH_STATE._resolveInit = resolve;
+      });
+      window.AUTH_STATE.waitForInit = () => window.AUTH_STATE._initPromise;
 
-import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    signOut,
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+      // ===== Offline Write Queue =====
+      const writeQueue = [];
+      let isProcessingQueue = false;
 
-import {
-    getFirestore,
-    doc,
-    collection,
-    getDoc,
-    getDocs,
-    setDoc,
-    updateDoc,
-    deleteDoc,
-    query,
-    where,
-    orderBy,
-    serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+      const $ = (id) => document.getElementById(id);
+      const setStatus = (t) => {
+        const el = $("syncStatus");
+        if (el) el.textContent = t;
+      };
+      const ref = () => doc(db, "users", user.uid, "data", "progress");
+      const readLocal = () => {
+        try {
+          return JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      };
+      const arr = (x) => (Array.isArray(x) ? x : []);
 
-import {
-    getAnalytics
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+      // Conflict resolution: merge cloud and local data
+      function mergeProgress(cloud, local) {
+        const merged = { ...cloud };
+        
+        merged.completedChapters = [...new Set([
+          ...(cloud.completedChapters || []),
+          ...(local.completedChapters || [])
+        ])];
+        
+        if (local.lastChapter && cloud.lastChapter) {
+          merged.lastChapter = (local.lastChapter.updatedAt || 0) > (cloud.lastChapter.updatedAt || 0)
+            ? local.lastChapter : cloud.lastChapter;
+        } else {
+          merged.lastChapter = local.lastChapter || cloud.lastChapter;
+        }
+        
+        merged.quizResults = { ...(cloud.quizResults || {}) };
+        for (const [key, localResult] of Object.entries(local.quizResults || {})) {
+          const cloudResult = cloud.quizResults[key];
+          if (!cloudResult) {
+            merged.quizResults[key] = localResult;
+          } else {
+            merged.quizResults[key] = {
+              correct: Math.max(localResult.correct || 0, cloudResult.correct || 0),
+              answered: Math.max(localResult.answered || 0, cloudResult.answered || 0),
+              total: Math.max(localResult.total || 0, cloudResult.total || 0),
+              lastPercent: (localResult.updatedAt || 0) > (cloudResult.updatedAt || 0)
+                ? localResult.lastPercent : cloudResult.lastPercent,
+              bestPercent: Math.max(localResult.bestPercent || 0, cloudResult.bestPercent || 0),
+              updatedAt: Math.max(localResult.updatedAt || 0, cloudResult.updatedAt || 0),
+            };
+          }
+        }
+        
+        const bookmarkMap = new Map();
+        [...(cloud.bookmarks || []), ...(local.bookmarks || [])].forEach(b => {
+          if (!bookmarkMap.has(b.key) || (b.savedAt || 0) > (bookmarkMap.get(b.key).savedAt || 0)) {
+            bookmarkMap.set(b.key, b);
+          }
+        });
+        merged.bookmarks = [...bookmarkMap.values()];
+        
+        return merged;
+      }
 
+      async function flush() {
+        if (!user || !ready || !pending) return;
+        const data = pending;
+        pending = null;
+        setStatus("جاري الحفظ...");
+        try {
+          const existingSnap = await getDoc(ref());
+          let finalData = data;
+          if (existingSnap.exists()) {
+            finalData = mergeProgress(existingSnap.data(), data);
+          }
+          await setDoc(ref(), { ...finalData, updatedAt: Date.now() });
+          setStatus("✓ متزامن");
+          notifySyncStatus("synced");
+        } catch (e) {
+          console.error(e);
+          writeQueue.push(data);
+          setStatus("⚠ غير متصل - سيحفظ عند الاتصال");
+          notifySyncStatus("offline");
+        }
+      }
 
-// ==========================================
-// 2. Firebase Configuration
-// ==========================================
+      async function flushPendingWrites() {
+        if (isProcessingQueue || writeQueue.length === 0 || !user || !ready) return;
+        isProcessingQueue = true;
+        setStatus("مزامنة التغييرات المعلقة...");
+        notifySyncStatus("syncing");
+        
+        while (writeQueue.length > 0) {
+          const data = writeQueue.shift();
+          try {
+            const existingSnap = await getDoc(ref());
+            let finalData = data;
+            if (existingSnap.exists()) {
+              finalData = mergeProgress(existingSnap.data(), data);
+            }
+            await setDoc(ref(), { ...finalData, updatedAt: Date.now() });
+          } catch (e) {
+            console.error("Failed to flush queued write:", e);
+            writeQueue.unshift(data);
+            break;
+          }
+        }
+        
+        isProcessingQueue = false;
+        if (writeQueue.length === 0) {
+          setStatus("✓ متزامن");
+          notifySyncStatus("synced");
+        } else {
+          setStatus(`⚠ ${writeQueue.length} تغييرات معلقة`);
+          notifySyncStatus("pending");
+        }
+      }
 
-const firebaseConfig = {
-    apiKey: "AIzaSyAAtq3ibeAnaUN8a5vm-LlU-vWwMrOKoBY",
-    authDomain: "spektrum-deutsch-a2.firebaseapp.com",
-    projectId: "spektrum-deutsch-a2",
-    storageBucket: "spektrum-deutsch-a2.firebasestorage.app",
-    messagingSenderId: "883162675041",
-    appId: "1:883162675041:web:1ca87a61fce405ce81b720",
-    measurementId: "G-HGWDFQF483"
-};
+      const hideAuthOverlay = () => {
+        const overlay = $("authCheckingOverlay");
+        if (overlay) {
+          overlay.style.opacity = "0";
+          setTimeout(() => overlay.remove(), 300);
+        }
+      };
 
+      // Sync status callbacks
+      const syncStatusCallbacks = [];
+      function notifySyncStatus(status) {
+        syncStatusCallbacks.forEach(cb => cb(status));
+      }
 
-// ==========================================
-// 3. Initialize Firebase
-// ==========================================
+      // ===== Protected Content Cache =====
+      const PROTECTED_CACHE = {
+        rules: new Map(),
+        dialogues: new Map(),
+        quizzes: new Map(),
+      };
 
-const app = initializeApp(firebaseConfig);
+      async function fetchProtectedRule(chId, ruleNum) {
+        const key = `${chId}_rule_${ruleNum}`;
+        if (PROTECTED_CACHE.rules.has(key)) return PROTECTED_CACHE.rules.get(key);
+        if (!auth.currentUser) return null;
+        try {
+          const ref = db.collection('protectedContent').doc('rules').collection('items').doc(key);
+          const snap = await ref.get();
+          if (snap.exists) {
+            const data = snap.data();
+            PROTECTED_CACHE.rules.set(key, data);
+            return data;
+          }
+        } catch (e) {
+          console.error('Fetch rule failed:', key, e);
+        }
+        return null;
+      }
 
+      async function fetchProtectedDialogue(chId, dlgIdx) {
+        const key = `${chId}_dlg_${dlgIdx}`;
+        if (PROTECTED_CACHE.dialogues.has(key)) return PROTECTED_CACHE.dialogues.get(key);
+        if (!auth.currentUser) return null;
+        try {
+          const ref = db.collection('protectedContent').doc('dialogues').collection('items').doc(key);
+          const snap = await ref.get();
+          if (snap.exists) {
+            const data = snap.data();
+            PROTECTED_CACHE.dialogues.set(key, data);
+            return data;
+          }
+        } catch (e) {
+          console.error('Fetch dialogue failed:', key, e);
+        }
+        return null;
+      }
 
-// ==========================================
-// 4. Initialize Authentication
-// ==========================================
+      async function fetchProtectedQuizzes(chId) {
+        const cacheKey = `quiz_${chId}`;
+        if (PROTECTED_CACHE.quizzes.has(cacheKey)) return PROTECTED_CACHE.quizzes.get(cacheKey);
+        if (!auth.currentUser) return [];
+        try {
+          const ref = db.collection('protectedContent').doc('quizzes').collection('items');
+          const snap = await ref.where('chapterId', '==', chId).orderBy('questionIndex').get();
+          const questions = [];
+          snap.forEach(doc => questions.push(doc.data()));
+          PROTECTED_CACHE.quizzes.set(cacheKey, questions);
+          return questions;
+        } catch (e) {
+          console.error('Fetch quizzes failed:', chId, e);
+        }
+        return [];
+      }
 
-const auth = getAuth(app);
+      function clearProtectedCache() {
+        PROTECTED_CACHE.rules.clear();
+        PROTECTED_CACHE.dialogues.clear();
+        PROTECTED_CACHE.quizzes.clear();
+      }
 
-const googleProvider = new GoogleAuthProvider();
+      async function enrichChapterWithProtectedContent(ch) {
+        if (!auth.currentUser) return ch;
+        if (ch.rules && ch.rules.length > 0) {
+          for (const rule of ch.rules) {
+            const protectedRule = await fetchProtectedRule(ch.id, rule.num);
+            if (protectedRule) {
+              rule.deExplanation = protectedRule.deExplanation || rule.deExplanation;
+              rule.arExplanation = protectedRule.arExplanation || rule.arExplanation;
+              rule.satzbau = protectedRule.satzbau || rule.satzbau;
+              rule.satzbauDemo = protectedRule.satzbauDemo || rule.satzbauDemo;
+              rule.table = protectedRule.table || rule.table;
+              rule.shortcut = protectedRule.shortcut || rule.shortcut;
+              rule.examples = protectedRule.examples || rule.examples;
+            }
+          }
+        }
+        if (ch.dialogues && ch.dialogues.length > 0) {
+          for (let i = 0; i < ch.dialogues.length; i++) {
+            const protectedDlg = await fetchProtectedDialogue(ch.id, i);
+            if (protectedDlg) {
+              ch.dialogues[i].de = protectedDlg.de || ch.dialogues[i].de;
+              ch.dialogues[i].ar = protectedDlg.ar || ch.dialogues[i].ar;
+            }
+          }
+        }
+        return ch;
+      }
 
+      window.CLOUD_SYNC = {
+        push(data) {
+          if (!user || !ready) return;
+          pending = data;
+          clearTimeout(timer);
+          timer = setTimeout(flush, 1500);
+        },
+        login() {
+          signInWithPopup(auth, new GoogleAuthProvider()).catch((e) =>
+            showToast("فشل تسجيل الدخول: " + e.code),
+          );
+        },
+        logout() {
+          clearProtectedCache();
+          signOut(auth);
+        },
+        flushPending: flushPendingWrites,
+        onSyncStatusChange(cb) {
+          syncStatusCallbacks.push(cb);
+        },
+        _fetchProtectedRule: fetchProtectedRule,
+        _fetchProtectedDialogue: fetchProtectedDialogue,
+        _fetchProtectedQuizzes: fetchProtectedQuizzes,
+      };
 
-// ==========================================
-// 5. Initialize Firestore
-// ==========================================
+      // Individual lesson print function
+      async function printCurrentLesson() {
+        try {
+          await window.AUTH_STATE.waitForInit();
+        } catch (e) {
+          console.error("Auth init wait failed:", e);
+        }
 
-const db = getFirestore(app);
+        if (!window.AUTH_STATE.isAuthenticated || !window.AUTH_STATE.user) {
+          showToast("يجب تسجيل الدخول أولاً للطباعة. يرجى تسجيل الدخول بحساب Google.");
+          const loginBtn = document.getElementById("loginBtn");
+          if (loginBtn) loginBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
 
+        if (currentViewMode !== "book" || isChapterIndexView || !currentChapterId) {
+          showToast("لا يوجد درس مفتوح للطباعة. يرجى فتح فصل أولاً.");
+          return;
+        }
 
-// ==========================================
-// 6. Initialize Analytics
-// ==========================================
+        const chapterRoot = document.getElementById(`chapterRenderRoot_${currentChapterId}`);
+        if (!chapterRoot) {
+          showToast("تعذر العثور على محتوى الدرس. يرجى المحاولة مرة أخرى.");
+          return;
+        }
 
-let analytics = null;
+        const lessonClone = chapterRoot.cloneNode(true);
+        lessonClone.querySelectorAll(".no-print").forEach(el => el.remove());
+        lessonClone.removeAttribute("contenteditable");
+        lessonClone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+        
+        const printContainer = document.createElement("div");
+        printContainer.id = "printContainer";
+        printContainer.style.position = "fixed";
+        printContainer.style.top = "0";
+        printContainer.style.left = "0";
+        printContainer.style.width = "100%";
+        printContainer.style.height = "100%";
+        printContainer.style.zIndex = "9999";
+        printContainer.style.background = "white";
+        printContainer.style.padding = "20px";
+        printContainer.style.overflow = "hidden";
+        printContainer.style.display = "none";
+        
+        lessonClone.style.maxWidth = "100%";
+        lessonClone.style.margin = "0 auto";
+        lessonClone.style.padding = "0";
+        
+        lessonClone.querySelectorAll(".book-page, .rounded-2xl, .rounded-xl, .shadow, .shadow-sm, .shadow-lg, .shadow-xl, .border-brand-200, .border-slate-200, .border-teal-200, .border-orange-200, .border-indigo-200").forEach(el => {
+          el.style.boxShadow = "none";
+          el.style.borderRadius = "0";
+          el.style.border = "1px solid #e5e7eb";
+        });
+        
+        const ch = bookData.find(c => c.id === currentChapterId);
+        if (ch) {
+          const titleDiv = document.createElement("div");
+          titleDiv.className = "print-lesson-title";
+          titleDiv.style.marginBottom = "20px";
+          titleDiv.style.paddingBottom = "10px";
+          titleDiv.style.borderBottom = "2px solid #059669";
+          titleDiv.innerHTML = `
+            <h1 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; font-family: 'Inter', sans-serif;">${ch.code} – ${escapeHtml(ch.titleDe)}</h1>
+            <h2 style="font-size: 1.1rem; font-weight: 700; color: #047857; margin: 0; font-family: 'Cairo', sans-serif; direction: rtl;">${escapeHtml(ch.titleAr || "")}</h2>
+          `;
+          lessonClone.insertBefore(titleDiv, lessonClone.firstChild);
+        }
+        
+        printContainer.appendChild(lessonClone);
+        document.body.appendChild(printContainer);
+        
+        return new Promise((resolve) => {
+          const cleanup = () => {
+            if (printContainer.parentNode) printContainer.parentNode.removeChild(printContainer);
+            window.focus();
+            resolve();
+          };
+          
+          printContainer.style.display = "block";
+          
+          setTimeout(() => {
+            window.print();
+            
+            const afterPrintHandler = () => {
+              window.removeEventListener("afterprint", afterPrintHandler);
+              setTimeout(cleanup, 100);
+            };
+            
+            window.addEventListener("afterprint", afterPrintHandler);
+            
+            setTimeout(() => {
+              window.removeEventListener("afterprint", afterPrintHandler);
+              cleanup();
+            }, 5000);
+          }, 100);
+        });
+      }
 
-try {
-    analytics = getAnalytics(app);
-} catch (error) {
-    console.warn("Firebase Analytics could not be initialized:", error);
-}
+      function escapeHtml(text) {
+        if (!text) return "";
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
+      onAuthStateChanged(auth, async (u) => {
+        user = u;
+        ready = false;
+        $("loginBtn").style.display = u ? "none" : "";
+        $("userBox").style.display = u ? "flex" : "none";
 
-// ==========================================
-// 7. Firebase Initialization Complete
-// ==========================================
+        window.AUTH_STATE.isAuthenticated = !!u;
+        window.AUTH_STATE.user = u;
 
-console.log("Firebase initialized successfully!");
+        if (!u) {
+          authReady = true;
+          hideAuthOverlay();
+          window.AUTH_STATE.initialized = true;
+          if (window.AUTH_STATE._resolveInit) window.AUTH_STATE._resolveInit();
+          return;
+        }
 
-</script>
-      
+        $("userPhoto").src = u.photoURL || "";
+        try {
+          setStatus("جاري المزامنة...");
+          const snap = await getDoc(ref());
+          const merged = mergeProgress(snap.exists() ? snap.data() : {}, readLocal());
+          localStorage.setItem(LS_KEY, JSON.stringify(merged));
+          await setDoc(ref(), { ...merged, updatedAt: Date.now() });
+          ready = true;
+          authReady = true;
+          hideAuthOverlay();
+          renderSidebarChapters();
+          renderMainViewport();
+          setStatus("✓ متزامن");
+          
+          window.addEventListener("online", () => {
+            if (window.CLOUD_SYNC.flushPending) window.CLOUD_SYNC.flushPending();
+          });
+        } catch (e) {
+          console.error(e);
+          setStatus("⚠ تعذرت المزامنة");
+          authReady = true;
+          hideAuthOverlay();
+        }
+        
+        window.AUTH_STATE.initialized = true;
+        if (window.AUTH_STATE._resolveInit) window.AUTH_STATE._resolveInit();
+      });
     </script>
   </body>
-</html> 
+</html>
