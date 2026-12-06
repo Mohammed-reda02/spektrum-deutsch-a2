@@ -5192,7 +5192,8 @@ Antwort: A"
         const previous = {
           appendix: appendixFilter,
           dialogues: dialoguesFilter,
-          shortcuts: shortcutsChapterFilter
+          shortcuts: shortcutsChapterFilter,
+          shortcutsTab: shortcutsTab
         };
         let printTitle = "SPEKTRUM DEUTSCH A2+";
         let printMarkup = "";
@@ -5225,9 +5226,14 @@ Antwort: A"
             printMarkup = viewport.innerHTML;
           } else if (mode === "shortcuts") {
             shortcutsChapterFilter = "ALL";
+            shortcutsTab = "general";
             renderShortcutsView();
+            const generalShortcutsHTML = viewport.innerHTML;
+            shortcutsTab = "chapters";
+            renderShortcutsView();
+            const chapterShortcutsHTML = viewport.innerHTML;
             printTitle += " – Shortcuts";
-            printMarkup = viewport.innerHTML;
+            printMarkup = generalShortcutsHTML + '<div class="print-page-break"></div>' + chapterShortcutsHTML;
           } else {
             showToast("Bitte öffnen Sie zuerst Inhaltsverzeichnis, Redemittel, Dialoge oder Shortcuts.");
             return;
@@ -5240,6 +5246,7 @@ Antwort: A"
           appendixFilter = previous.appendix;
           dialoguesFilter = previous.dialogues;
           shortcutsChapterFilter = previous.shortcuts;
+          shortcutsTab = previous.shortcutsTab;
           if (mode === "appendix") renderAppendixView();
           else if (mode === "dialogues") renderDialoguesView();
           else if (mode === "shortcuts") renderShortcutsView();
