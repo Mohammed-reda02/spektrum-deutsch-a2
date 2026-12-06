@@ -16,7 +16,7 @@
         COUNTER_KEY: "visits-a2v1",
       };
     </script>
-    <title>SPEKTRUM DEUTSCH A2+</title>
+    <title>SPEKTRUM DEUTSCH A1+</title>
     <!-- Tailwind CSS -->
     <script>
       function applyTailwindConfig() {
@@ -89,7 +89,7 @@
 
       .book-page {
         background: #ffffff;
-        border-left: 6px solid #73332a;
+        border-left: 6px solid #007a3d;
         box-shadow: 0 8px 24px rgba(115, 51, 42, 0.08);
       }
 
@@ -138,7 +138,7 @@
         font-weight: 800;
         color: #9a3412;
         text-decoration: underline;
-        text-decoration-color: #007a3d;
+        text-decoration-color: #ea580c;
         text-underline-offset: 4px;
       }
 
@@ -511,7 +511,7 @@
               id="siteLogo"
               class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow"
             >
-              A2+
+              A1+
             </div>
             <div>
               <div class="flex items-center gap-2">
@@ -522,7 +522,7 @@
                       &quot;Agrozza Demo&quot;, &quot;Inter&quot;, sans-serif;
                   "
                   class="font-extrabold text-base sm:text-lg tracking-wide de-text"
-                  >SPEKTRUM DEUTSCH A2+</span
+                  >SPEKTRUM DEUTSCH A1+</span
                 >
                 <span
                   id="siteBadge"
@@ -3413,7 +3413,7 @@ Antwort: A"
           ${window.SPEKTRUM_AUTH_STATE === "SIGNED_OUT" ? renderPublicNav() : ""}
           <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A2+</h2>
+              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A1+</h2>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Wählen Sie ein Kapitel aus, um die Grammatikregeln, Dialoge, Redemittel und Übungen anzuzeigen.</p>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">
@@ -4747,6 +4747,7 @@ Antwort: A"
       }
 
       // ==================== QUIZ MODAL & SMART TEXT IMPORTER ====================
+      
       function openQuizModal(tab = "single") {
         refreshChapterSelectDropdowns();
         const backdrop = document.getElementById("quizModalBackdrop");
@@ -5261,7 +5262,7 @@ Antwort: A"
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${safeTitle} – SPEKTRUM DEUTSCH A2+</title>
+  <title>${safeTitle} – SPEKTRUM DEUTSCH A1+</title>
   <script>
     function applyTailwindConfig() {
       if (!window.tailwind) return;
@@ -5275,17 +5276,17 @@ Antwort: A"
             },
             colors: {
               brand: {
-                50: "#fbf6f5",
-                100: "#f5e6e3",
-                600: "#a85548",
-                700: "#8f4338",
-                800: "#73332a",
-                900: "#54231c"
+                50: "#ecfdf5",
+                100: "#d1fae5",
+                600: "#059669",
+                700: "#047857",
+                800: "#007a3d",
+                900: "#064e3b"
               },
               tealAccent: {
-                50: "#ecfdf5",
-                600: "#007a3d",
-                700: "#065f46"
+                50: "#fff7ed",
+                600: "#ea580c",
+                700: "#c2410c"
               }
             }
           }
@@ -5306,7 +5307,7 @@ Antwort: A"
     }
     .book-page {
       background: #fff;
-      border-left: 6px solid #73332a;
+      border-left: 6px solid #007a3d;
       box-shadow: 0 4px 16px rgba(0,0,0,.06);
     }
     .de-text { font-family: Inter, sans-serif; direction: ltr; text-align: left; }
@@ -7748,7 +7749,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           viewport.innerHTML = `
             <section class="max-w-3xl mx-auto my-10 p-8 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
               <i class="fa-solid fa-spinner fa-spin text-3xl text-brand-700 mb-4"></i>
-              <h1 class="text-xl font-extrabold mb-2">SPEKTRUM DEUTSCH A2+</h1>
+              <h1 class="text-xl font-extrabold mb-2">SPEKTRUM DEUTSCH A1+</h1>
               <p class="text-sm text-slate-500">جاري التحقق من تسجيل الدخول...</p>
             </section>`;
           return;
@@ -7872,7 +7873,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         });
       }
 
-      var A2_ADMIN_MENU = (function () {
+var A2_ADMIN_MENU = (function () {
       var LS_ADMIN = SITE_CONFIG.ID + '_ADMINKEY';
 
       function isAuthorized() {
@@ -7950,7 +7951,6 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
       };
     })();
 
-    
       async function initApp() {
         moveAccountActionsIntoSidebar();
         document.title = SITE_CONFIG.TITLE;
@@ -8120,7 +8120,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           opacity: "0",
           padding: "8px 14px",
           borderRadius: "999px",
-          background: "#73332a",
+          background: "#14532d",
           color: "#ffffff",
           fontSize: "13px",
           fontWeight: "700",
