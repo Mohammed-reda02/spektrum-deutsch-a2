@@ -1675,14 +1675,14 @@
       "category": "Grammatik"
     },
     {
-      "q": "Ergänze: „Ich ___ mich um 7.30 Uhr, ___ mich und ___ mich an.“",
+      "q": "Ergänze: „Um 7.30 Uhr ___ ich, ___ mich und ___ mich an.“",
       "options": [
         "stehe auf / wasche / ziehe",
         "stehe / wascht / zieht",
         "aufstehe / wäschst / anziehe"
       ],
       "correct": 0,
-      "explain": "الإجابة الصحيحة هي stehe auf / wasche / ziehe لأن الضمير هنا ich في المضارع: aufstehen فعل منفصل يضع بادئته auf في النهاية، وwaschen وanziehen من أفعال الروتين اليومي في الصباح. تذكّر تصريف المضارع مع ich وفصل البادئة المنفصلة.",
+      "explain": "الإجابة الصحيحة هي stehe auf / wasche / ziehe لأن الجملة تصف الروتين الصباحي مع الضمير ich: الفعل aufstehen فعل قابل للانفصال، لذلك يأتي الجزء المُصرّف stehe في المركز الثاني وتأتي البادئة auf في نهاية الجملة التابعة لهذا الفعل، ثم نقول wasche mich وziehe mich an. تذكّر أن البادئة المنفصلة تأتي في نهاية الجملة.",
       "difficulty": "easy",
       "category": "Lückentext"
     },
@@ -2461,12 +2461,12 @@
     {
       "q": "Ergänze im Kontext der Natur: „Wir wandern gern ___ Gebirge und liegen im Sommer ___ Strand.“",
       "options": [
-        "in den / am",
-        "auf den / ins",
-        "nach / von"
+        "im / am",
+        "ins / am",
+        "auf dem / vom"
       ],
       "correct": 0,
-      "explain": "الإجابة الصحيحة هي in den / am لأن التجول في الجبال/المرتفعات يأتي مع in + Akkusativ (in den Gebirge / in die Berge)، والاستلقاء على الشاطئ أو التواجد عند الماء يأتي مع an + Dativ مدمجًا (am Strand = an dem Strand). تذكّر: am Strand للمكان عند الشاطئ.",
+      "explain": "الإجابة الصحيحة هي im / am لأننا نتحدث عن مكان ممارسة المشي: im Gebirge اختصار in dem Gebirge، وتأتي Dativ للمكان، وam Strand اختصار an dem Strand. أما in den Gebirge فخطأ لأن Gebirge اسم محايد (das Gebirge). تذكّر: im Gebirge للمكان، وins Gebirge للاتجاه إلى الداخل.",
       "difficulty": "easy",
       "category": "Lückentext"
     },
@@ -2711,14 +2711,14 @@
       "category": "Grammatik"
     },
     {
-      "q": "Ergänze sinnvoll im Kontext einer Reise und Natur: „Im Sommer fliegen wir ___ Kanada, wandern ___ Gebirge und fahren am Wochenende ___ Insel Rügen, ___ uns am Meer zu erholen.“",
+      "q": "Ergänze sinnvoll im Kontext einer Reise und Natur: „Im Sommer fliegen wir ___ Kanada, wandern ___ Bergen und fahren am Wochenende ___ Insel Rügen, ___ uns am Meer zu erholen.“",
       "options": [
         "nach / in den / auf die / um",
         "in / am / an den / weil",
         "aus / auf der / nach / ob"
       ],
       "correct": 0,
-      "explain": "الإجابة الصحيحة هي nach / in den / auf die / um لأن السفر إلى كندا بدون أداة يأخذ nach، والتوجه إلى الجبال يأخذ in + Akkusativ، والتوجه إلى جزيرة يأخذ auf + Akkusativ (auf die Insel Rügen)، والغاية مع المصدر تتبع um ... zu erholen. تذكّر التمييز بين nach للدولة بلا أداة وauf للجزيرة.",
+      "explain": "الإجابة الصحيحة هي nach / in den / auf die / um لأن السفر إلى كندا بدون أداة يأخذ nach، والتعبير عن المشي داخل الجبال يأتي مع in + Dativ الجمع: in den Bergen، والتوجه إلى جزيرة يأخذ auf + Akkusativ (auf die Insel Rügen)، والغاية مع المصدر تتبع um ... zu. تذكّر الفرق بين in den Bergen للمكان وins Gebirge للاتجاه إلى الداخل.",
       "difficulty": "hard",
       "category": "Lückentext"
     },
