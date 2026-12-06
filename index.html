@@ -916,7 +916,7 @@
               onclick="printCurrentChapter()"
               class="py-1.5 px-2 rounded-lg bg-brand-100 dark:bg-brand-900/50 hover:bg-brand-200 text-brand-800 dark:text-blue-200 font-semibold flex items-center justify-center gap-1 transition"
             >
-              <i class="fa-solid fa-file-pdf"></i> Aktuelles Kapitel als PDF speichern
+              <i class="fa-solid fa-file-pdf"></i> Aktuellen Bereich als PDF speichern
             </button>
           </div>
         </div>
@@ -5178,297 +5178,140 @@ Antwort: A"
 
       // ==================== SINGLE CHAPTER PDF PRINT ====================
       function printCurrentChapter() {
-        if (
-          currentViewMode !== "book" ||
-          isChapterIndexView ||
-          !currentChapterId
-        ) {
-          showToast("Bitte öffnen Sie zuerst ein einzelnes Kapitel.");
+        printCurrentViewAsPDF();
+      }
+
+      // Print the complete content represented by the currently selected section.
+      // The temporary filters are reset only while building the print snapshot and
+      // are restored immediately, so the student's screen state is not changed.
+      function printCurrentViewAsPDF() {
+        const viewport = document.getElementById("contentViewport");
+        if (!viewport) return;
+
+        const mode = currentViewMode;
+        const previous = {
+          appendix: appendixFilter,
+          dialogues: dialoguesFilter,
+          shortcuts: shortcutsChapterFilter
+        };
+        let printTitle = "SPEKTRUM DEUTSCH A2+";
+        let printMarkup = "";
+
+        try {
+          if (mode === "book") {
+            if (isChapterIndexView) {
+              printTitle += " – Gesamtbuch";
+              printMarkup = bookData.map((chapter, index) =>
+                buildChapterHTML(chapter, index > 0)
+              ).join("");
+            } else {
+              const chapter = bookData.find((item) => item.id === currentChapterId);
+              if (!chapter) {
+                showToast("Das aktuelle Kapitel konnte nicht gefunden werden.");
+                return;
+              }
+              printTitle += " – " + (chapter.title || chapter.titleDe || chapter.code || "Kapitel");
+              printMarkup = buildChapterHTML(chapter, false);
+            }
+          } else if (mode === "appendix") {
+            appendixFilter = "ALL";
+            renderAppendixView();
+            printTitle += " – Redemittel";
+            printMarkup = viewport.innerHTML;
+          } else if (mode === "dialogues") {
+            dialoguesFilter = "ALL";
+            renderDialoguesView();
+            printTitle += " – Dialoge";
+            printMarkup = viewport.innerHTML;
+          } else if (mode === "shortcuts") {
+            shortcutsChapterFilter = "ALL";
+            renderShortcutsView();
+            printTitle += " – Shortcuts";
+            printMarkup = viewport.innerHTML;
+          } else {
+            showToast("Bitte öffnen Sie zuerst Inhaltsverzeichnis, Redemittel, Dialoge oder Shortcuts.");
+            return;
+          }
+        } catch (error) {
+          console.error("Unable to build print content:", error);
+          showToast("تعذر تجهيز المحتوى للطباعة. حاول مرة أخرى.");
+          return;
+        } finally {
+          appendixFilter = previous.appendix;
+          dialoguesFilter = previous.dialogues;
+          shortcutsChapterFilter = previous.shortcuts;
+          if (mode === "appendix") renderAppendixView();
+          else if (mode === "dialogues") renderDialoguesView();
+          else if (mode === "shortcuts") renderShortcutsView();
+        }
+
+        if (!printMarkup.trim()) {
+          showToast("لا يوجد محتوى متاح للطباعة في هذا القسم.");
           return;
         }
 
-        const chapter = bookData.find((ch) => ch.id === currentChapterId);
-        if (!chapter) {
-          showToast("Das aktuelle Kapitel konnte nicht gefunden werden.");
-          return;
-        }
-
-        // Keep the synchronous popup flow required by Google Sites.
+        // Open synchronously from the button click to avoid popup blockers.
         let printWindow = null;
         try {
           printWindow = window.open("", "_blank");
         } catch (error) {
-          console.error("Unable to open chapter print window:", error);
+          console.error("Unable to open print window:", error);
         }
-
         if (!printWindow) {
           showToast("لم يتم فتح نافذة الطباعة. اسمح بالنوافذ المنبثقة للموقع ثم حاول مرة أخرى.");
           return;
         }
 
-        // Render the chapter in the live page first, then inline its resolved
-        // colors so the standalone print window does not depend on Tailwind
-        // generating the custom brand classes again.
-        const chapterMarkup = buildChapterHTML(chapter, false);
-        const colorStage = document.createElement("div");
-        colorStage.style.cssText =
-          "position:fixed;left:-100000px;top:0;width:1000px;visibility:hidden;pointer-events:none;z-index:-1;";
-        colorStage.innerHTML = chapterMarkup;
-        document.body.appendChild(colorStage);
+        const safeTitle = String(printTitle).replace(/[&<>"]/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+        })[ch]);
 
-        const sourceNodes = [colorStage, ...colorStage.querySelectorAll("*")];
-        const colorClone = colorStage.cloneNode(true);
-        const cloneNodes = [colorClone, ...colorClone.querySelectorAll("*")];
-        const colorProperties = [
-          "color",
-          "background-color",
-          "background-image",
-          "border-top-color",
-          "border-right-color",
-          "border-bottom-color",
-          "border-left-color",
-          "text-decoration-color",
-          "outline-color",
-          "fill",
-          "stroke",
-        ];
-
-        sourceNodes.forEach((sourceNode, index) => {
-          const computed = window.getComputedStyle(sourceNode);
-          const targetNode = cloneNodes[index];
-          colorProperties.forEach((property) => {
-            const value = computed.getPropertyValue(property);
-            if (!value || value === "none") return;
-            if (
-              property === "background-color" &&
-              (value === "rgba(0, 0, 0, 0)" || value === "transparent")
-            ) return;
-            targetNode.style.setProperty(property, value, "important");
-          });
-        });
-
-        const chapterHTML = colorClone.innerHTML;
-        colorStage.remove();
-        const safeTitle = String(chapter.title || chapter.code || "Kapitel")
-          .replace(/[&<>"]/g, (ch) => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-          })[ch]);
+        // Reuse the app's loaded stylesheets and inline styles so the print
+        // snapshot keeps the same typography, layout, and custom theme.
+        const headAssets = Array.from(document.head.querySelectorAll('link[rel="stylesheet"], style'))
+          .map((node) => node.outerHTML).join("\n");
 
         const printDocument = `<!doctype html>
 <html lang="de" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${safeTitle} – SPEKTRUM DEUTSCH A1+</title>
-  <script>
-    function applyTailwindConfig() {
-      if (!window.tailwind) return;
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              ar: ["Cairo", "Segoe UI", "Tahoma", "sans-serif"],
-              de: ["Inter", "Segoe UI", "Arial", "sans-serif"]
-            },
-            colors: {
-              brand: {
-                50: "#ecfdf5",
-                100: "#d1fae5",
-                600: "#059669",
-                700: "#047857",
-                800: "#007a3d",
-                900: "#064e3b"
-              },
-              tealAccent: {
-                50: "#fff7ed",
-                600: "#ea580c",
-                700: "#c2410c"
-              }
-            }
-          }
-        }
-      };
-    }
-  <\/script>
-  <script src="https://cdn.tailwindcss.com" onload="applyTailwindConfig()"><\/script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>${safeTitle}</title>
+  ${headAssets}
   <style>
-    html, body { min-height: 100%; }
-    body {
-      margin: 0;
-      padding: 24px;
-      color: #0f172a;
-      background: #fff;
-      font-family: Inter, Cairo, sans-serif;
-    }
-    .book-page {
-      background: #fff;
-      border-left: 6px solid #007a3d;
-      box-shadow: 0 4px 16px rgba(0,0,0,.06);
-    }
-    .de-text { font-family: Inter, sans-serif; direction: ltr; text-align: left; }
-    .ar-text, .mixed-content { font-family: Cairo, sans-serif; direction: rtl; text-align: right; }
-    .mixed-content { line-height: 1.9; unicode-bidi: isolate; }
-    .struktur-highlight { font-family: Inter, sans-serif; direction: ltr; text-align: left; font-weight: 800; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #cbd5e1; }
-    img { max-width: 100%; }
-
+    html, body { min-height: 100%; height: auto !important; overflow: visible !important; }
+    body { display: block !important; margin: 0; padding: 18px; background: #fff !important; color: #0f172a !important; font-family: Inter, Cairo, sans-serif; }
+    #printContent { width: 100%; max-width: 1100px; margin: 0 auto; overflow: visible !important; }
+    #printContent .no-print { display: none !important; }
+    #printContent .overflow-x-auto, #printContent .overflow-hidden { overflow: visible !important; max-height: none !important; }
+    #printContent table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; }
+    #printContent img { max-width: 100%; }
     @media print {
-      @page { margin: 14mm; }
-      html, body { background: #fff !important; }
-      body { padding: 0; }
-      *, *::before, *::after {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+      @page { size: A4; margin: 12mm; }
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      body { display: block !important; padding: 0 !important; }
+      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .no-print { display: none !important; }
-      .print-page-break { break-before: page; page-break-before: always; }
-      /* Keep individual content fields intact, but allow grammar rules to flow
-         consecutively instead of moving every whole rule to a fresh page. */
-      .print-rule-break,
-      .print-keep-together {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      /* Keep each dialogue and each Redemittel entry together when it fits.
-         Their parent sections must remain fragmentable across pages. */
-      .chapter-dialogues-section,
-      .chapter-redemittel-section {
-        break-inside: auto !important;
-        page-break-inside: auto !important;
-      }
-      .chapter-dialogue-item,
-      .chapter-redemittel-item {
-        display: flow-root !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      /* CSS Grid can fragment individual cards in Chromium print layout.
-         Use normal block flow so each Redemittel entry can move as one unit. */
-      .chapter-redemittel-section .grid {
-        display: block !important;
-      }
-      .chapter-redemittel-item {
-        display: block !important;
-        overflow: visible !important;
-        margin-bottom: 12px !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      /* Keep the Redemittel section label with its first entry, and keep
-         each German phrase attached to its translation and example. */
-      .chapter-redemittel-section-heading {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        break-after: avoid-page !important;
-        page-break-after: avoid !important;
-      }
-      .chapter-redemittel-title,
-      .chapter-redemittel-translation,
-      .chapter-redemittel-example {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      .chapter-redemittel-title {
-        break-after: avoid-page !important;
-        page-break-after: avoid !important;
-      }
-      .chapter-redemittel-translation {
-        break-before: avoid-page !important;
-        page-break-before: avoid !important;
-      }
-      .book-page { box-shadow: none !important; }
-      main { width: 100% !important; max-width: 100% !important; }
-      main table,
-      main table thead,
-      main table tbody,
-      main table tr,
-      main table th,
-      main table td {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      main table thead { display: table-header-group; }
-      main table tr { page-break-after: auto; }
-      .print-table-wrap {
-        overflow: visible !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      .grammar-rule-heading {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        break-after: avoid-page !important;
-        page-break-after: avoid !important;
-      }
-      .print-table-compact th,
-      .print-table-compact td {
-        padding: 5px !important;
-        font-size: 10px !important;
-        line-height: 1.25 !important;
-      }
-      .print-table-ultra-compact th,
-      .print-table-ultra-compact td {
-        padding: 3px !important;
-        font-size: 8px !important;
-        line-height: 1.15 !important;
-      }
-      img { break-inside: avoid; page-break-inside: avoid; }
+      .print-page-break { break-before: page !important; page-break-before: always !important; }
+      .print-keep-together, .print-rule-break, .dialogue-print-card, .redemittel-print-row { break-inside: avoid-page !important; page-break-inside: avoid !important; }
+      #printContent { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+      #printContent .overflow-x-auto, #printContent .overflow-hidden { overflow: visible !important; max-height: none !important; }
+      #printContent table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+      #printContent thead { display: table-header-group; }
+      #printContent th, #printContent td { overflow-wrap: anywhere; vertical-align: top; }
+      #printContent .redemittel-print-row, #printContent .redemittel-print-row > td { break-inside: avoid-page !important; page-break-inside: avoid !important; }
+      #printContent .dialogue-print-card { display: block !important; overflow: visible !important; }
+      #printContent .book-page { box-shadow: none !important; }
     }
   </style>
 </head>
 <body>
-  <main class="w-full max-w-5xl mx-auto space-y-6">${chapterHTML}</main>
+  <main id="printContent">${printMarkup}</main>
   <script>
-    function preparePrintTables() {
-      const maxTableHeight = (250 * 96) / 25.4;
-      document.querySelectorAll("main table").forEach((table) => {
-        const wrapper = table.parentElement;
-        if (wrapper) wrapper.classList.add("print-table-wrap");
-
-        const height = table.getBoundingClientRect().height;
-        if (height > maxTableHeight * 0.88) {
-          table.classList.add("print-table-compact");
-          table.querySelectorAll("th, td").forEach((cell) => {
-            cell.style.padding = "5px";
-            cell.style.fontSize = "10px";
-            cell.style.lineHeight = "1.25";
-          });
-        }
-
-        const compactHeight = table.getBoundingClientRect().height;
-        if (compactHeight > maxTableHeight) {
-          table.classList.add("print-table-ultra-compact");
-          table.querySelectorAll("th, td").forEach((cell) => {
-            cell.style.padding = "3px";
-            cell.style.fontSize = "8px";
-            cell.style.lineHeight = "1.15";
-          });
-        }
-
-        const finalHeight = table.getBoundingClientRect().height;
-        if (finalHeight > maxTableHeight) {
-          const scale = Math.max(0.55, maxTableHeight / finalHeight);
-          table.style.zoom = scale.toFixed(3);
-        }
-      });
-    }
-
     window.addEventListener("load", function () {
-      const ready = document.fonts && document.fonts.ready
-        ? document.fonts.ready
-        : Promise.resolve();
+      var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       ready.then(function () {
-        preparePrintTables();
-        window.setTimeout(function () {
-          window.focus();
-          window.print();
-        }, 500);
+        window.setTimeout(function () { window.focus(); window.print(); }, 600);
       });
     });
     window.addEventListener("afterprint", function () { window.close(); });
@@ -5481,7 +5324,7 @@ Antwort: A"
           printWindow.document.write(printDocument);
           printWindow.document.close();
         } catch (error) {
-          console.error("Unable to prepare chapter print page:", error);
+          console.error("Unable to prepare print page:", error);
           printWindow.close();
           showToast("تعذر تجهيز صفحة الطباعة. حاول مرة أخرى.");
         }
