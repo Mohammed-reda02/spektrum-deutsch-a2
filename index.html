@@ -3472,10 +3472,6 @@ Antwort: A"
 
 
       // ==================== PRIVACY POLICY ====================
-      const SPEKTRUM_PRIVACY_POLICY_VERSION = "1.0";
-      const SPEKTRUM_PRIVACY_PENDING_KEY = SITE_CONFIG.ID + "_PRIVACY_PENDING";
-      const SPEKTRUM_PRIVACY_ACCEPTED_KEY = SITE_CONFIG.ID + "_PRIVACY_ACCEPTED_VERSION";
-
       function renderPrivacyPolicyContent() {
         return '<div class="space-y-5 text-sm leading-8 text-slate-700 dark:text-slate-200 ar-text">' +
           '<div><h2 class="font-extrabold text-lg mb-2">1. البيانات التي نجمعها</h2><p>قد نجمع بيانات الحساب الأساسية مثل الاسم والبريد الإلكتروني والصورة الشخصية ومعرّف الحساب المرتبط بتسجيل الدخول باستخدام Google.</p><p class="mt-2">وقد نعالج بيانات التعلم، مثل الدروس المكتملة، وآخر درس وصلت إليه، ونتائج الاختبارات، والإجابات اللازمة لتصحيحها، والقواعد المحفوظة في المفضلة أو الإشارات المرجعية.</p><p class="mt-2">وقد تُعالج معلومات تقنية أساسية عن الجهاز والمتصفح وبيانات تشغيل الموقع وحمايته عند توفرها.</p></div>' +
@@ -3498,22 +3494,6 @@ Antwort: A"
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       window.renderPrivacyPolicyPage = renderPrivacyPolicyPage;
-
-      function showSpektrumPrivacyConsent() {
-        document.getElementById("spektrumPrivacyModal")?.remove();
-        const overlay = document.createElement("div");
-        overlay.id = "spektrumPrivacyModal";
-        overlay.className = "fixed inset-0 z-[10000] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5";
-        overlay.innerHTML = '<section role="dialog" aria-modal="true" aria-labelledby="privacyConsentTitle" class="w-full max-w-2xl max-h-[94vh] flex flex-col rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"><header class="p-5 border-b border-slate-200 dark:border-slate-700 text-center shrink-0"><div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-700 dark:text-amber-300 flex items-center justify-center text-xl"><i class="fa-solid fa-shield-halved"></i></div><h2 id="privacyConsentTitle" class="font-extrabold text-xl">سياسة الخصوصية</h2><p class="text-xs text-slate-500 mt-1">يرجى قراءة السياسة والموافقة عليها قبل تسجيل الدخول</p></header><div class="p-5 overflow-y-auto min-h-0">' + renderPrivacyPolicyContent() + '</div><footer class="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 shrink-0 space-y-3"><label class="flex items-start gap-3 text-sm leading-7 font-bold cursor-pointer"><input id="privacyConsentCheckbox" type="checkbox" onchange="toggleSpektrumPrivacyAccept()" class="mt-2 w-4 h-4 accent-emerald-600 shrink-0"><span>لقد قرأت سياسة الخصوصية وأوافق عليها، وأوافق على معالجة بياناتي وفقًا لما هو موضح فيها.</span></label><button id="privacyAcceptBtn" type="button" disabled onclick="window.SPEKTRUM_PRIVACY_ACCEPT?.()" class="w-full py-3 rounded-xl bg-brand-800 text-white font-extrabold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-brand-700 transition"><i class="fa-solid fa-check ml-1"></i> أوافق وأتابع</button><p class="text-[11px] text-center text-slate-400">لن تتمكن من تسجيل الدخول أو الوصول إلى المحتوى المحمي قبل الموافقة.</p></footer></section>';
-        document.body.appendChild(overlay);
-      }
-      function toggleSpektrumPrivacyAccept() {
-        const checkbox = document.getElementById("privacyConsentCheckbox");
-        const button = document.getElementById("privacyAcceptBtn");
-        if (button) button.disabled = !checkbox?.checked;
-      }
-      window.showSpektrumPrivacyConsent = showSpektrumPrivacyConsent;
-      window.toggleSpektrumPrivacyAccept = toggleSpektrumPrivacyAccept;
 
       // ==================== HOME VIEW ====================
       function renderHomeView() {
@@ -8111,7 +8091,6 @@ var A2_ADMIN_MENU = (function () {
         doc,
         getDoc,
         setDoc,
-        serverTimestamp,
       } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
       const app = initializeApp({
@@ -8207,52 +8186,11 @@ var A2_ADMIN_MENU = (function () {
           timer = setTimeout(flush, 1500);
         },
         login() {
-          showSpektrumPrivacyConsent();
+          signInWithPopup(auth, new GoogleAuthProvider());
         },
         logout() {
           signOut(auth);
         },
-      };
-
-      let privacyAcceptanceInProgress = false;
-
-      window.SPEKTRUM_PRIVACY_ACCEPT = async function () {
-        if (privacyAcceptanceInProgress) return;
-        const checkbox = document.getElementById("privacyConsentCheckbox");
-        if (!checkbox?.checked) return;
-        privacyAcceptanceInProgress = true;
-        const button = document.getElementById("privacyAcceptBtn");
-        if (button) {
-          button.disabled = true;
-          button.innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري الحفظ...';
-        }
-        const consent = {
-          privacyPolicyAccepted: true,
-          privacyPolicyVersion: SPEKTRUM_PRIVACY_POLICY_VERSION,
-          privacyPolicyAcceptedAt: serverTimestamp(),
-        };
-        try {
-          if (user) {
-            await setDoc(ref(), consent, { merge: true });
-            localStorage.setItem(SPEKTRUM_PRIVACY_ACCEPTED_KEY, SPEKTRUM_PRIVACY_POLICY_VERSION);
-            document.getElementById("spektrumPrivacyModal")?.remove();
-            window.SPEKTRUM_HANDLE_AUTH_CHANGE?.(true);
-          } else {
-            localStorage.setItem(SPEKTRUM_PRIVACY_PENDING_KEY, SPEKTRUM_PRIVACY_POLICY_VERSION);
-            await signInWithPopup(auth, new GoogleAuthProvider());
-            document.getElementById("spektrumPrivacyModal")?.remove();
-          }
-        } catch (e) {
-          console.error("Privacy consent / sign-in failed:", e);
-          localStorage.removeItem(SPEKTRUM_PRIVACY_PENDING_KEY);
-          showToast("تعذر إكمال الموافقة أو تسجيل الدخول. حاول مرة أخرى.");
-          if (button) {
-            button.disabled = false;
-            button.innerHTML = '<i class="fa-solid fa-check ml-1"></i> أوافق وأتابع';
-          }
-        } finally {
-          privacyAcceptanceInProgress = false;
-        }
       };
 
       onAuthStateChanged(auth, async (u) => {
@@ -8271,37 +8209,14 @@ var A2_ADMIN_MENU = (function () {
 
         $("userPhoto").src = u.photoURL || "";
         try {
-          setStatus("جاري التحقق من الموافقة والمزامنة...");
+          setStatus("جاري المزامنة...");
           const snap = await getDoc(ref());
           const cloudData = snap.exists() ? snap.data() : {};
-          const storedVersion = cloudData.privacyPolicyVersion || "";
-          const pendingVersion = localStorage.getItem(SPEKTRUM_PRIVACY_PENDING_KEY);
 
-          if (storedVersion !== SPEKTRUM_PRIVACY_POLICY_VERSION) {
-            if (pendingVersion === SPEKTRUM_PRIVACY_POLICY_VERSION) {
-              await setDoc(ref(), {
-                privacyPolicyAccepted: true,
-                privacyPolicyVersion: SPEKTRUM_PRIVACY_POLICY_VERSION,
-                privacyPolicyAcceptedAt: serverTimestamp(),
-              }, { merge: true });
-              localStorage.removeItem(SPEKTRUM_PRIVACY_PENDING_KEY);
-              localStorage.setItem(SPEKTRUM_PRIVACY_ACCEPTED_KEY, SPEKTRUM_PRIVACY_POLICY_VERSION);
-            } else {
-              if (typeof window.SPEKTRUM_HANDLE_AUTH_CHANGE === "function") {
-                window.SPEKTRUM_HANDLE_AUTH_CHANGE(false);
-              }
-              showSpektrumPrivacyConsent();
-              setStatus("الموافقة على سياسة الخصوصية مطلوبة");
-              return;
-            }
-          } else {
-            localStorage.setItem(SPEKTRUM_PRIVACY_ACCEPTED_KEY, SPEKTRUM_PRIVACY_POLICY_VERSION);
-          }
-
-          // Unlock only after the current policy version is confirmed in Firestore.
           if (typeof window.SPEKTRUM_HANDLE_AUTH_CHANGE === "function") {
             window.SPEKTRUM_HANDLE_AUTH_CHANGE(true);
           }
+
           const merged = merge(readLocal(), cloudData);
           localStorage.setItem(LS_KEY, JSON.stringify(merged));
           await setDoc(ref(), { ...merged, updatedAt: Date.now() }, { merge: true });
@@ -8315,7 +8230,7 @@ var A2_ADMIN_MENU = (function () {
             window.SPEKTRUM_HANDLE_AUTH_CHANGE(false);
           }
           setStatus("⚠ تعذر التحقق أو المزامنة");
-          showToast("تعذر التحقق من الموافقة أو مزامنة بياناتك. حاول تحديث الصفحة.");
+          showToast("تعذر مزامنة بياناتك. حاول تحديث الصفحة.");
         }
       });
     </script>
