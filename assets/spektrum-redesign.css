@@ -1006,3 +1006,43 @@ header.no-print {
   position:fixed !important;
   z-index:2147482999 !important;
 }
+
+
+/* Robust touch behavior for expandable navigation inside mobile embeds. */
+@media (max-width:1023px) {
+  #redesignMobileMenu .redesign-section-row {
+    display:flex !important;
+    align-items:stretch !important;
+    gap:6px !important;
+  }
+  #redesignMobileMenu .redesign-section-main,
+  #redesignMobileMenu .redesign-nav-arrow {
+    position:relative !important;
+    z-index:2 !important;
+    pointer-events:auto !important;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation !important;
+    user-select:none;
+  }
+  #redesignMobileMenu .redesign-section-main {
+    min-height:48px !important;
+    flex:1 1 0 !important;
+  }
+  #redesignMobileMenu .redesign-nav-arrow {
+    min-width:48px !important;
+    min-height:48px !important;
+    flex:0 0 48px !important;
+  }
+  #redesignMobileMenu .redesign-section-submenu:not([hidden]) {
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:relative !important;
+    pointer-events:auto !important;
+  }
+  #redesignMobileMenu .redesign-section-submenu[hidden] {
+    display:none !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+  }
+}
