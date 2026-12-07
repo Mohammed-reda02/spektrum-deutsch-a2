@@ -5452,6 +5452,13 @@ Antwort: A"
           else if (mode === "shortcuts") renderShortcutsView();
         }
 
+        // Normalize the exact print snapshot independently from the live page.
+        // This keeps Arabic/German direction correct for every section and future edits.
+        const printNormalizer = document.createElement("div");
+        printNormalizer.innerHTML = printMarkup;
+        normalizeMixedDirectionSubtree(printNormalizer);
+        printMarkup = printNormalizer.innerHTML;
+
         if (!printMarkup.trim()) {
           showToast("لا يوجد محتوى متاح للطباعة في هذا القسم.");
           return;
@@ -5583,6 +5590,30 @@ Antwort: A"
       #printContent thead { display: table-header-group !important; }
       #printContent th, #printContent td { vertical-align: top !important; }
       #printContent .dialogue-print-card { display: block !important; overflow: visible !important; }
+
+      /* Match the live bilingual layout in the generated PDF snapshot. */
+      #printContent [dir="rtl"] {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: plaintext !important;
+      }
+      #printContent [dir="ltr"] {
+        direction: ltr !important;
+        unicode-bidi: plaintext !important;
+      }
+      #printContent bdi[dir="rtl"] {
+        direction: rtl !important;
+        unicode-bidi: isolate !important;
+      }
+      #printContent bdi[dir="ltr"] {
+        direction: ltr !important;
+        unicode-bidi: isolate !important;
+      }
+      #printContent .mixed-content {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: isolate !important;
+      }
 
       /* Use the actual lesson-title rectangle as the printed chapter cover. */
       #printContent .print-lesson-cover {
