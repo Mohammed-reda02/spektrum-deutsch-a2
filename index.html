@@ -542,28 +542,6 @@
           </div>
         </div>
 
-        <!-- Search Bar -->
-        <div id="globalSearchContainer" class="relative flex-1 max-w-md mx-2">
-          <i
-            class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 text-sm"
-          ></i>
-          <input
-            id="globalSearchInput"
-            type="search"
-            oninput="handleGlobalSearch(this.value)"
-            placeholder="Nach Grammatik, Redemitteln oder Dialogen suchen..."
-            class="w-full pl-10 pr-8 py-2 rounded-xl bg-brand-900/80 dark:bg-slate-900 border border-brand-600 dark:border-slate-700 text-sm text-white placeholder-blue-200/70 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            value=""
-          />
-          <button
-            id="clearSearchBtn"
-            onclick="clearGlobalSearch()"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white text-xs"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
         <!-- Action Buttons -->
         <div class="flex items-center gap-2">
           <div
@@ -583,6 +561,26 @@
           >
             <i id="themeIcon" class="fa-solid fa-moon"></i>
           </button>
+                  <div id="globalSearchContainer" class="relative flex-1 max-w-md mx-2">
+                    <i
+                      class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 text-sm"
+                    ></i>
+                    <input
+                      id="globalSearchInput"
+                      type="search"
+                      oninput="handleGlobalSearch(this.value)"
+                      placeholder="Nach Grammatik, Redemitteln oder Dialogen suchen..."
+                      class="w-full pl-10 pr-8 py-2 rounded-xl bg-brand-900/80 dark:bg-slate-900 border border-brand-600 dark:border-slate-700 text-sm text-white placeholder-blue-200/70 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                      value=""
+                    />
+                    <button
+                      id="clearSearchBtn"
+                      onclick="clearGlobalSearch()"
+                      class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white text-xs"
+                    >
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
           <button
             id="loginBtn"
             type="button"
@@ -5350,33 +5348,44 @@ Antwort: A"
     }
   </style>
   <style>
-    /* Keep the brand, flexible search field and action controls on one row. */
+    /* Keep the brand on the left; place search directly beside dark mode. */
     header.no-print > div {
       display: flex !important;
       flex-wrap: nowrap !important;
       align-items: center !important;
+      justify-content: space-between !important;
       gap: 12px !important;
     }
     header.no-print > div > div:first-child {
       flex: 0 1 auto !important;
       min-width: 0 !important;
     }
+    header.no-print > div > div:last-child {
+      display: flex !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      white-space: nowrap !important;
+    }
     header.no-print #globalSearchContainer {
       display: block !important;
-      flex: 1 1 260px !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      max-width: none !important;
+      order: 2 !important;
+      flex: 1 1 240px !important;
+      width: auto !important;
+      min-width: 100px !important;
+      max-width: 360px !important;
       margin: 0 !important;
     }
+    header.no-print button[onclick="toggleDarkMode()"] { order: 1 !important; }
+    header.no-print #visitCounterBadge { order: 0 !important; }
+    header.no-print #loginBtn,
+    header.no-print #userBox,
+    header.no-print #adminMenuContainer { order: 3 !important; }
     header.no-print #globalSearchInput {
       width: 100% !important;
       min-width: 0 !important;
-    }
-    header.no-print > div > div:last-child {
-      flex: 0 0 auto !important;
-      align-items: center !important;
-      white-space: nowrap !important;
     }
     @media (max-width: 767px) {
       header.no-print > div {
@@ -5384,7 +5393,7 @@ Antwort: A"
         gap: 7px !important;
       }
       header.no-print > div > div:first-child {
-        flex: 0 1 auto !important;
+        flex: 0 0 auto !important;
         gap: 6px !important;
       }
       header.no-print button[onclick="toggleSidebar()"] {
@@ -5402,21 +5411,20 @@ Antwort: A"
         flex: 0 0 32px !important;
         font-size: 14px !important;
       }
-      header.no-print #siteTitle {
-        display: inline !important;
-        font-size: 10px !important;
-        line-height: 1.15 !important;
-        white-space: normal !important;
-        max-width: 92px !important;
-      }
+      header.no-print #siteTitle,
       header.no-print #siteBadge,
       header.no-print #siteSubtitle,
       header.no-print #visitCounterBadge {
         display: none !important;
       }
+      header.no-print > div > div:last-child {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 5px !important;
+      }
       header.no-print #globalSearchContainer {
-        flex: 1 1 70px !important;
-        min-width: 55px !important;
+        flex: 1 1 110px !important;
+        min-width: 75px !important;
         max-width: none !important;
       }
       header.no-print #globalSearchInput {
@@ -5428,13 +5436,8 @@ Antwort: A"
         left: 10px !important;
         font-size: 11px !important;
       }
-      header.no-print #clearSearchBtn {
-        right: 7px !important;
-      }
-      header.no-print > div > div:last-child {
-        gap: 5px !important;
-      }
-      header.no-print button:has(#themeIcon),
+      header.no-print #clearSearchBtn { right: 7px !important; }
+      header.no-print button[onclick="toggleDarkMode()"],
       header.no-print #loginBtn,
       header.no-print #penAdminBtn {
         width: 34px !important;
@@ -5446,14 +5449,11 @@ Antwort: A"
         align-items: center !important;
         justify-content: center !important;
       }
-      header.no-print #loginBtn span {
-        display: none !important;
-      }
+      header.no-print #loginBtn span { display: none !important; }
     }
     @media (max-width: 370px) {
-      header.no-print #siteTitle { display: none !important; }
       header.no-print > div { gap: 5px !important; }
-      header.no-print #globalSearchContainer { min-width: 48px !important; }
+      header.no-print #globalSearchContainer { min-width: 58px !important; }
     }
   </style>
 </head>
