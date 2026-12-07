@@ -2911,3 +2911,52 @@ header.no-print #siteBadge {
   line-height: inherit !important;
   margin-block: .2rem !important;
 }
+
+
+/* Automatic bilingual direction for all lesson content.
+   Arabic-led blocks stay RTL; German/Latin-led blocks stay LTR.
+   Inline opposite-direction runs are isolated by the content normalizer. */
+#contentViewport [dir="rtl"],
+#singleChapterPrintRoot [dir="rtl] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+}
+#contentViewport [dir="ltr"],
+#singleChapterPrintRoot [dir="ltr"] {
+  direction: ltr !important;
+  unicode-bidi: plaintext !important;
+}
+#contentViewport bdi[dir="rtl"],
+#singleChapterPrintRoot bdi[dir="rtl"] {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+}
+#contentViewport bdi[dir="ltr"],
+#singleChapterPrintRoot bdi[dir="ltr"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+@media print {
+  #mainContentArea [dir="rtl"],
+  #singleChapterPrintRoot [dir="rtl"] {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext !important;
+  }
+  #mainContentArea [dir="ltr"],
+  #singleChapterPrintRoot [dir="ltr"] {
+    direction: ltr !important;
+    unicode-bidi: plaintext !important;
+  }
+  #mainContentArea bdi[dir="rtl"],
+  #singleChapterPrintRoot bdi[dir="rtl"] {
+    direction: rtl !important;
+    unicode-bidi: isolate !important;
+  }
+  #mainContentArea bdi[dir="ltr"],
+  #singleChapterPrintRoot bdi[dir="ltr"] {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+  }
+}
