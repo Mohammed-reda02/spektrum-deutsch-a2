@@ -7522,9 +7522,6 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
               <button type="button" onclick="switchViewMode('book')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Kapitel والفهرس</button>
               <button type="button" onclick="switchViewMode('quiz')" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold"><i class="fa-solid fa-circle-question mr-1"></i>تجربة اختبار Kapitel 1</button>
             </div>
-            <button type="button" onclick="window.CLOUD_SYNC?.login()" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-700 text-white text-xs font-extrabold">
-              <i class="fa-brands fa-google mr-1"></i> تسجيل الدخول
-            </button>
           </nav>`;
       }
 
@@ -7626,7 +7623,9 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
       function renderPublicAuthGate(state = "SIGNED_OUT") {
         const sidebar = document.getElementById("sidebarNav");
         const search = document.getElementById("globalSearchInput");
-        if (sidebar) sidebar.style.display = "none";
+        // Visitors keep the sidebar so they can reach Login and the Admin entry.
+        // Content permissions are enforced by the guest view guards, not by hiding navigation.
+        if (sidebar) sidebar.style.display = "";
         if (search && search.parentElement) search.parentElement.style.display = "none";
 
         const viewport = document.getElementById("contentViewport");
@@ -7742,7 +7741,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           selectedQuizChapter = null;
           const sidebar = document.getElementById("sidebarNav");
           const search = document.getElementById("globalSearchInput");
-          if (sidebar) sidebar.style.display = "none";
+          if (sidebar) sidebar.style.display = "";
           if (search && search.parentElement) search.parentElement.style.display = "none";
           renderPublicAuthGate("SIGNED_OUT");
           return;
