@@ -191,3 +191,98 @@ body.redesign-sidebar-collapsed #sidebarNav {
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+
+/* Smooth, in-place theme transition. The page background, header, sidebar and
+   mobile dock retain the existing wine palette; reading surfaces become navy. */
+:root {
+  --sp-dark-surface: #17243A;
+  --sp-dark-surface-raised: #1D2D47;
+}
+html, body, #mainContentArea, #contentViewport,
+#contentViewport .book-page, #contentViewport .bg-white,
+#contentViewport .bg-slate-50, #contentViewport .bg-slate-100,
+#contentViewport .border-slate-200, #contentViewport table,
+#contentViewport th, #contentViewport td,
+#adminPasscodeBox, #adminDropdownMenu,
+#quizModalBackdrop > div, #addLessonModalBackdrop > div,
+#deleteChapterModalBackdrop > div, #deleteQuestionsModalBackdrop > div {
+  transition: background-color .38s ease, color .38s ease,
+              border-color .38s ease, box-shadow .38s ease;
+}
+.dark #contentViewport .book-page,
+.dark .book-page,
+.dark #contentViewport .bg-white,
+.dark #contentViewport .bg-slate-50,
+.dark #contentViewport .bg-slate-100,
+.dark #contentViewport .bg-slate-800,
+.dark #contentViewport .overflow-hidden.bg-white {
+  background-color: var(--sp-dark-surface) !important;
+  color: #F8FAFC !important;
+  border-color: #344762 !important;
+}
+.dark #contentViewport .bg-slate-900,
+.dark #contentViewport .bg-slate-800\/60 {
+  background-color: var(--sp-dark-surface-raised) !important;
+  color: #F8FAFC !important;
+}
+.dark #contentViewport .text-slate-900,
+.dark #contentViewport .text-slate-800,
+.dark #contentViewport .text-slate-700,
+.dark #contentViewport .text-slate-600,
+.dark #contentViewport .text-slate-500 {
+  color: #E7EEF8 !important;
+}
+.dark #contentViewport input,
+.dark #contentViewport textarea,
+.dark #contentViewport select {
+  background-color: #101B2D !important;
+  color: #F8FAFC !important;
+  border-color: #40536F !important;
+}
+.dark .exam-index-card {
+  background: var(--sp-dark-surface);
+  border-color: #344762;
+  color: #F8FAFC;
+}
+.dark .exam-index-count {
+  background: #2A3B58;
+  color: #FFE5DE;
+}
+
+/* Keep the admin action in the sidebar, but show its popovers as focused,
+   centered dialogs with a dimmed, softly blurred page behind them. */
+#adminPasscodeBox,
+#adminDropdownMenu {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  width: min( min(92vw, 390px), calc(100vw - 28px) ) !important;
+  max-height: min(82vh, 680px);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  z-index: 10002 !important;
+}
+body:has(#adminPasscodeBox:not(.hidden))::before,
+body:has(#adminDropdownMenu:not(.hidden))::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(12, 17, 29, .58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#adminPasscodeBox:not(.hidden),
+#adminDropdownMenu:not(.hidden) {
+  animation: spektrum-dialog-in .22s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes spektrum-dialog-in {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@media (max-width: 1023px) {
+  #redesignMobileMenu { grid-template-columns: 1fr; }
+}
