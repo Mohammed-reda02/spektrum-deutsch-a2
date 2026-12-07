@@ -72,7 +72,7 @@
     nav.appendChild(submenu);
     nav.appendChild(navButton("Fortschritt", "fa-chart-line", () => go("progress")));
     nav.appendChild(navButton("Bearbeiten", "fa-pen-to-square", (event) => {
-      if (window.A2_ADMIN_MENU) window.A2_ADMIN_MENU.handlePenClick(event);
+      if (window.A1_ADMIN_MENU) window.A1_ADMIN_MENU.handlePenClick(event);
     }));
     const account = $("sidebarAccountActions");
     if (account) sidebar.insertBefore(nav, account);
@@ -126,7 +126,7 @@
     $("dockHomeBtn").addEventListener("click", () => go("home"));
     $("dockProgressBtn").addEventListener("click", () => go("progress"));
     $("dockEditBtn").addEventListener("click", (event) => {
-      if (window.A2_ADMIN_MENU) window.A2_ADMIN_MENU.handlePenClick(event);
+      if (window.A1_ADMIN_MENU) window.A1_ADMIN_MENU.handlePenClick(event);
     });
     $("dockContentBtn").addEventListener("click", () => {
       const open = !menu.classList.contains("menu-open");
