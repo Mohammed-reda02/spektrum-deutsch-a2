@@ -45,7 +45,7 @@
   }
 
   function chapterTitle(ch) {
-    return String(ch.titleDe || ch.code || "Kapitel").replace(/^Kapitel\\s*\\d+\\s*:\\s*/i, "").trim();
+    return String(ch.titleDe || ch.code || "Kapitel").replace(/^Kapitel\s*\d+\s*:\s*/i, "").trim();
   }
 
   function makeIndexButton(label, meta, icon, action, className = "") {
