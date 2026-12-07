@@ -355,9 +355,44 @@
   function installThemeTransition() {
     const original = window.toggleDarkMode;
     if (typeof original !== "function" || original.__spektrumTransition) return;
+
     const wrapped = function () {
-      // Toggle the real document theme immediately; CSS transitions animate
-      // the surfaces in place without an overlay or a page reload.
+      const root = document.documentElement;
+      const themeButton =
+        document.querySelector('header.no-print button[onclick="toggleDarkMode()"]') ||
+        (document.activeElement && document.activeElement.closest
+          ? document.activeElement.closest("button")
+          : null);
+      const rect = themeButton ? themeButton.getBoundingClientRect() : null;
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const radius = Math.ceil(Math.max(
+        Math.hypot(x, y),
+        Math.hypot(window.innerWidth - x, y),
+        Math.hypot(x, window.innerHeight - y),
+        Math.hypot(window.innerWidth - x, window.innerHeight - y)
+      )) + 2;
+
+      root.style.setProperty("--theme-x", x + "px");
+      root.style.setProperty("--theme-y", y + "px");
+      root.style.setProperty("--theme-radius", radius + "px");
+
+      // Native View Transitions animate the new theme as a circle expanding
+      // from the actual theme button. Browsers without the API use the
+      // coordinated CSS color transitions as a graceful fallback.
+      if (typeof document.startViewTransition === "function" &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        try {
+          document.startViewTransition(() => {
+            original();
+            updateThemeIcons();
+          });
+          return;
+        } catch (error) {
+          console.warn("Theme reveal fallback:", error);
+        }
+      }
+
       original();
       updateThemeIcons();
     };
