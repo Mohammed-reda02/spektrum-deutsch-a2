@@ -3590,7 +3590,7 @@ Antwort: A"
         viewport.innerHTML = `
         <div class="space-y-6">
           ${window.SPEKTRUM_AUTH_STATE === "SIGNED_OUT" ? renderPublicNav() : ""}
-          <div class="book-page bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <div class="book-page chapter-hero rounded-3xl p-6 sm:p-8 shadow-lg">
             <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL}</span>
             <h1 class="sp-gradient-heading de-text text-2xl sm:text-3xl font-extrabold mt-3">${SITE_CONFIG.TITLE}</h1>
             <p class="text-xs sm:text-sm text-emerald-100 mt-1">${SITE_CONFIG.SUBTITLE}</p>
@@ -3941,10 +3941,10 @@ Antwort: A"
                 </button>
               </div>
             </div>
-            <h1 class="sp-gradient-heading de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
-            <h2 class="ar-text text-lg sm:text-xl font-bold text-amber-300 mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
-            <p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || "")}</p>
-            <div class="mt-4 pt-3 border-t border-white/15 de-text text-xs text-blue-200" lang="de" dir="ltr">
+            <h1 class="chapter-title-de de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
+            <h2 class="chapter-title-ar ar-text text-lg sm:text-xl font-bold mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
+            <p class="chapter-description mixed-content text-xs sm:text-sm mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || "")}</p>
+            <div class="chapter-description chapter-curriculum mt-4 pt-3 border-t border-white/15 de-text text-xs" lang="de" dir="ltr">
               <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics || ""}
             </div>
           </div>
@@ -5561,11 +5561,12 @@ Antwort: A"
         const header = document.querySelector("header.no-print");
         const sidebarFooter = document.getElementById("sidebarFooter");
 
-        // In desktop layout (including a phone's browser Desktop view), the
-        // sidebar is part of the page layout, not a dismissible drawer.
-        // Keep it visible and restore the green header if either was hidden.
+        // On desktop, the original header menu button collapses/expands
+        // the sidebar. On mobile, the same button opens/closes the drawer.
         if (window.matchMedia("(min-width: 1024px)").matches) {
-          sidebar.classList.remove("-translate-x-full", "sidebar-shifted");
+          const collapsed = document.body.classList.toggle("redesign-sidebar-collapsed");
+          const menuButton = document.querySelector('header.no-print button[onclick="toggleSidebar()"]');
+          if (menuButton) menuButton.setAttribute("aria-expanded", String(!collapsed));
           backdrop.classList.add("hidden");
           if (header) header.classList.remove("header-hidden");
           if (sidebarFooter) sidebarFooter.classList.remove("sidebar-footer-hidden");
