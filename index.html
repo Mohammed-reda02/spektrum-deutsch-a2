@@ -3810,21 +3810,11 @@ Antwort: A"
       </div>
       <div class="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2.5">
         <div class="text-xs font-bold text-slate-500 dark:text-slate-400">مثال تطبيقي بالألوان:</div>
-        <div class="de-text text-sm sm:text-base flex flex-wrap items-center gap-1.5">
-          ${demo.parts.map((p) => `<span class="${p.cls} satzbau-example-token">${p.de}</span>`).join(" ")}
-        </div>
-        ${demo.ar ? `<div class="ar-text text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">${demo.ar}</div>` : ""}
-        <div class="flex flex-wrap gap-2 pt-1">
-          ${demo.parts
-            .map(
-              (p) => `
-            <span class="satzbau-part-legend inline-flex items-center gap-1.5 text-xs bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span class="${p.cls}" dir="ltr" lang="de">${p.de}</span>
-              <span class="satzbau-part-label ar-text text-slate-600 dark:text-slate-300" dir="rtl" lang="ar">= ${escapeA2Html(p.labelAr)}</span>
-            </span>
-          `,
-            )
-            .join("")}
+        <div class="satzbau-example-line flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div class="de-text text-sm sm:text-base flex flex-wrap items-center gap-1.5">
+            ${demo.parts.map((p) => `<span class="${p.cls} satzbau-example-token">${p.de}</span>`).join(" ")}
+          </div>
+          ${demo.ar ? `<span class="satzbau-sentence-translation ar-text text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200" dir="rtl" lang="ar">${demo.ar}</span>` : ""}
         </div>
       </div>
     </div>
