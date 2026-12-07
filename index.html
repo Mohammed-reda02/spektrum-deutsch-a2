@@ -7226,7 +7226,30 @@ Antwort: A"
         document.getElementById("addTargetChapterSelect").value = chapterId;
         toggleAddContentType();
         const rawId = { rule: "rawRuleJsonText", structure: "rawStructureJsonText", dialogue: "rawDialogueJsonText", shortcut: "rawShortcutJsonText" }[type];
-        document.getElementById(rawId).value = JSON.stringify(item, null, 2);
+        const originalJson = JSON.stringify(item, null, 2);
+        document.getElementById(rawId).value = originalJson;
+        editingContentTarget.originalJson = originalJson;
+        if (type === "rule") {
+          document.getElementById("addRuleTitleDe").value = item.titleDe || "";
+          document.getElementById("addRuleTitleAr").value = item.titleAr || "";
+          document.getElementById("addRuleExp").value = item.arExplanation || "";
+          document.getElementById("addRuleShortcut").value = item.shortcut || "";
+          const firstExample = (item.examples || [])[0] || {};
+          document.getElementById("addRuleExDe").value = firstExample.de || "";
+          document.getElementById("addRuleExAr").value = firstExample.ar || "";
+        } else if (type === "structure") {
+          document.getElementById("addStructDe").value = item.de || "";
+          document.getElementById("addStructAr").value = item.ar || "";
+          document.getElementById("addStructEx").value = item.ex || "";
+        } else if (type === "dialogue") {
+          document.getElementById("addDlgTitle").value = item.title || "";
+          document.getElementById("addDlgDe").value = item.de || "";
+          document.getElementById("addDlgAr").value = item.ar || "";
+        } else if (type === "shortcut") {
+          document.getElementById("addScTitle").value = item.title || "";
+          document.getElementById("addScBody").value = item.body || "";
+          document.getElementById("addScEx").value = item.ex || "";
+        }
         setContentModalMode(true);
       }
 
@@ -7670,12 +7693,49 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           if (target.type !== type || target.chapterId !== targetChapterId) return showToast("نوع المحتوى أو الدرس المستهدف غير مطابق.");
           const rawId = { rule: "rawRuleJsonText", structure: "rawStructureJsonText", dialogue: "rawDialogueJsonText", shortcut: "rawShortcutJsonText" }[type];
           let updatedItem;
-          try {
-            const parsed = JSON.parse(document.getElementById(rawId).value.trim());
-            updatedItem = Array.isArray(parsed) ? parsed[0] : parsed;
-            if (!updatedItem || typeof updatedItem !== "object" || Array.isArray(updatedItem)) throw new Error("Invalid item");
-          } catch (error) {
-            return showToast("راجع صيغة JSON؛ لازم يكون عنصر واحد صحيح.");
+          const rawValue = document.getElementById(rawId).value.trim();
+          if (rawValue !== target.originalJson) {
+            try {
+              const parsed = JSON.parse(rawValue);
+              updatedItem = Array.isArray(parsed) ? parsed[0] : parsed;
+              if (!updatedItem || typeof updatedItem !== "object" || Array.isArray(updatedItem)) throw new Error("Invalid item");
+            } catch (error) {
+              return showToast("راجع صيغة JSON؛ لازم يكون عنصر واحد صحيح.");
+            }
+          } else {
+            const sourceList = type === "shortcut"
+              ? (shortcutsBank[target.chapterId] || [])
+              : ((bookData.find((item) => item.id === target.chapterId) || {})[{ rule: "rules", structure: "structures", dialogue: "dialogues" }[type]] || []);
+            updatedItem = { ...(sourceList[target.index] || {}) };
+            if (type === "rule") {
+              updatedItem.titleDe = document.getElementById("addRuleTitleDe").value.trim();
+              updatedItem.titleAr = document.getElementById("addRuleTitleAr").value.trim();
+              updatedItem.arExplanation = document.getElementById("addRuleExp").value.trim();
+              updatedItem.shortcut = document.getElementById("addRuleShortcut").value.trim();
+              const exDe = document.getElementById("addRuleExDe").value.trim();
+              const exAr = document.getElementById("addRuleExAr").value.trim();
+              if (exDe) {
+                const examples = Array.isArray(updatedItem.examples) ? [...updatedItem.examples] : [];
+                if (examples.length) examples[0] = { ...examples[0], de: exDe, ar: exAr };
+                else examples.push({ de: exDe, ar: exAr });
+                updatedItem.examples = examples;
+              }
+            } else if (type === "structure") {
+              updatedItem.de = document.getElementById("addStructDe").value.trim();
+              updatedItem.ar = document.getElementById("addStructAr").value.trim();
+              updatedItem.ex = document.getElementById("addStructEx").value.trim();
+            } else if (type === "dialogue") {
+              updatedItem.title = document.getElementById("addDlgTitle").value.trim();
+              updatedItem.de = document.getElementById("addDlgDe").value.trim();
+              updatedItem.ar = document.getElementById("addDlgAr").value.trim();
+            } else if (type === "shortcut") {
+              updatedItem.title = document.getElementById("addScTitle").value.trim();
+              updatedItem.body = document.getElementById("addScBody").value.trim();
+              updatedItem.ex = document.getElementById("addScEx").value.trim();
+            }
+          }
+          if (!updatedItem || typeof updatedItem !== "object" || Array.isArray(updatedItem)) {
+            return showToast("بيانات العنصر غير صالحة.");
           }
           if (type === "shortcut") {
             const list = shortcutsBank[target.chapterId] || [];
