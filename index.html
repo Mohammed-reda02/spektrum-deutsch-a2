@@ -3788,7 +3788,7 @@ Antwort: A"
           .map((rule, rIdx) => {
             const tableHTML = rule.table
               ? `
-          <div class="my-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="print-table-block print-keep-together my-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
             <table class="w-full text-xs sm:text-sm de-text border-collapse">
               <thead>
                 <tr class="bg-brand-800 text-white">
@@ -5337,13 +5337,22 @@ Antwort: A"
         };
         let printTitle = "SPEKTRUM DEUTSCH A2+";
         let printMarkup = "";
+        const makePrintCover = (chapter) => `
+          <section class="print-cover">
+            <div class="print-cover-inner">
+              <div class="print-cover-kicker">${escapeA2Html(SITE_CONFIG.HERO_LABEL || "Spektrum Deutsch A2+")} · ${escapeA2Html(chapter.code || "")}</div>
+              <h1>${escapeA2Html(chapter.titleDe || chapter.title || "Lektion")}</h1>
+              ${chapter.titleAr ? `<h2 lang="ar" dir="rtl">${escapeA2Html(chapter.titleAr)}</h2>` : ""}
+            </div>
+          </section>
+        `;
 
         try {
           if (mode === "book") {
             if (isChapterIndexView) {
               printTitle += " – Gesamtbuch";
-              printMarkup = bookData.map((chapter, index) =>
-                buildChapterHTML(chapter, index > 0)
+              printMarkup = bookData.map((chapter) =>
+                makePrintCover(chapter) + buildChapterHTML(chapter, false)
               ).join("");
             } else {
               const chapter = bookData.find((item) => item.id === currentChapterId);
@@ -5352,7 +5361,7 @@ Antwort: A"
                 return;
               }
               printTitle += " – " + (chapter.title || chapter.titleDe || chapter.code || "Kapitel");
-              printMarkup = buildChapterHTML(chapter, false);
+              printMarkup = makePrintCover(chapter) + buildChapterHTML(chapter, false);
             }
           } else if (mode === "appendix") {
             appendixFilter = "ALL";
@@ -5427,44 +5436,118 @@ Antwort: A"
   ${headAssets}
   <style>
     html, body { min-height: 100%; height: auto !important; overflow: visible !important; }
-    body { display: block !important; margin: 0; padding: 18px; background: #F5F0EB !important; color: #171717 !important; font-family: Inter, Cairo, sans-serif; }
-    #printContent { width: 100%; max-width: 1100px; margin: 0 auto; overflow: visible !important; }
+    body {
+      display: block !important; margin: 0 !important; padding: 0 !important;
+      background: #FFFFFF !important; color: #28191B !important;
+      font-family: Inter, Cairo, sans-serif;
+    }
+    #contentViewport { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    #printContent { width: 100%; max-width: none; margin: 0; overflow: visible !important; }
     #printContent .no-print, #printContent button { display: none !important; }
     #printContent .overflow-x-auto, #printContent .overflow-hidden { overflow: visible !important; max-height: none !important; }
     #printContent table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; }
     #printContent img { max-width: 100%; }
+
+    .print-cover {
+      box-sizing: border-box;
+      min-height: 273mm;
+      margin: -12mm;
+      padding: 12mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF !important;
+      background-color: #5E1D24 !important;
+      background-image: linear-gradient(112deg, #5E1D24 0%, #3D4A3E 58%, #6B8E7B 100%) !important;
+      break-before: page;
+      page-break-before: always;
+      break-after: page;
+      page-break-after: always;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .print-cover:first-child { break-before: auto; page-break-before: auto; }
+    .print-cover-inner {
+      width: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.4rem;
+    }
+    .print-cover-kicker {
+      display: inline-block; padding: .45rem 1rem; border-radius: 999px;
+      color: #FFF1E8 !important; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.28);
+      font-size: 11pt; font-weight: 800; letter-spacing: .08em;
+    }
+    .print-cover h1 {
+      margin: 0; max-width: 100%; color: #FFF8F0 !important;
+      font-size: 32pt; line-height: 1.35; font-weight: 850;
+      text-align: center; overflow-wrap: anywhere;
+    }
+    .print-cover h2 {
+      margin: 0; max-width: 100%; color: #FFE9DF !important;
+      font-family: Cairo, sans-serif; font-size: 23pt;
+      line-height: 1.6; font-weight: 800; text-align: center;
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
-      html, body { height: auto !important; overflow: visible !important; background: #F5F0EB !important; }
+      html, body { height: auto !important; overflow: visible !important; background: #FFFFFF !important; }
       body { display: block !important; padding: 0 !important; }
-      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       .no-print { display: none !important; }
       .print-page-break { break-before: page !important; page-break-before: always !important; }
-      .print-keep-together, .print-rule-break, .dialogue-print-card, .redemittel-print-row,
-      .grammar-rule-card, .grammar-explanation-card, .shortcut-card, .stats-bar {
-        break-inside: avoid-page !important; page-break-inside: avoid !important;
-      }
+      #contentViewport { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
       #printContent { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
-      #printContent .overflow-x-auto, #printContent .overflow-hidden { overflow: visible !important; max-height: none !important; }
-      #printContent table { width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse !important; break-inside: avoid-page !important; page-break-inside: avoid !important; }
+      #printContent .overflow-x-auto, #printContent .overflow-hidden {
+        overflow: visible !important; max-height: none !important;
+      }
+
+      /* Every visual card is treated as one print block. */
+      #printContent .print-keep-together,
+      #printContent .print-rule-break,
+      #printContent .dialogue-print-card,
+      #printContent .chapter-dialogue-item,
+      #printContent .chapter-redemittel-item,
+      #printContent .redemittel-print-row,
+      #printContent .redemittel-print-row > td,
+      #printContent .grammar-rule-card,
+      #printContent .grammar-explanation-card,
+      #printContent .satzbau-card,
+      #printContent .rule-shortcut-card,
+      #printContent .shortcut-card,
+      #printContent .stats-bar,
+      #printContent .print-table-block,
+      #printContent table,
+      #printContent tr {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+      }
+      #printContent table {
+        width: 100% !important; max-width: 100% !important;
+        table-layout: auto !important; border-collapse: collapse !important;
+      }
       #printContent thead { display: table-header-group !important; }
-      #printContent th, #printContent td {
-        font-size: 8pt !important; line-height: 1.2 !important; padding: 3px 4px !important;
-        word-break: normal !important; overflow-wrap: break-word !important; vertical-align: top !important;
-      }
-      #printContent tr, #printContent thead, #printContent tbody,
-      #printContent .redemittel-print-row, #printContent .redemittel-print-row > td {
-        break-inside: avoid-page !important; page-break-inside: avoid !important;
-      }
+      #printContent th, #printContent td { vertical-align: top !important; }
       #printContent .dialogue-print-card { display: block !important; overflow: visible !important; }
-      #printContent .book-page, #printContent .grammar-rule-card {
-        box-shadow: none !important; background: #FDFBF7 !important; color: #171717 !important;
-        border-color: #E8E0D5 !important;
-      }
-      #printContent .grammar-rule-card { background: #FFFFFF !important; }
+
+      /* Keep the lesson cover identical to the live lesson-title palette. */
+      #printContent .lesson-hero .lesson-title-de,
+      #printContent .lesson-hero .lesson-title-ar { display: none !important; }
+      #printContent .book-page,
+      #printContent .grammar-rule-card { box-shadow: none !important; }
+
+      /* Match the live Erklärung panel instead of the former print-only palette. */
       #printContent .grammar-explanation-card {
-        background: #FBF8F1 !important; color: #171717 !important;
-        border: 1px solid #E8E0D5 !important; border-right: 4px solid #A52E36 !important;
+        background: #EAF3EF !important; color: #203A32 !important;
+        border: 1px solid #B9D2C8 !important; border-right: 5px solid #397565 !important;
+      }
+      #printContent .grammar-explanation-card .grammar-explanation-label { color: #286251 !important; }
+      #printContent .grammatikregel-box {
+        font-size: .98rem !important; line-height: 1.8 !important;
+        padding: 1rem 1.1rem !important;
       }
     }
   </style>
@@ -5579,7 +5662,7 @@ Antwort: A"
   </style>
 </head>
 <body>
-  <main id="printContent">${printMarkup}</main>
+  <main id="contentViewport" class="print-document"><div id="printContent">${printMarkup}</div></main>
   <script>
     window.addEventListener("load", function () {
       var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
