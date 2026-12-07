@@ -3642,10 +3642,13 @@ Antwort: A"
       }
 
       function isolateMixedDirectionTextNode(node) {
-        if (!node || node.nodeType !== Node.TEXT_NODE || !node.parentElement)
+        if (!node || node.nodeType !== Node.TEXT_NODE || !node.parentNode)
           return;
         const parent = node.parentElement;
-        if (parent.closest("bdi, code, pre, script, style, textarea, input, select, option"))
+        if (
+          parent &&
+          parent.closest("bdi, code, pre, script, style, textarea, input, select, option")
+        )
           return;
 
         const value = node.nodeValue || "";
@@ -3653,22 +3656,33 @@ Antwort: A"
         const hasLatin = /\p{Script=Latin}/u.test(value);
         if (!hasArabic && !hasLatin) return;
 
-        const explicit = parent.closest('[dir="rtl"], [dir="ltr"], [dir="auto"]');
+        const explicit = parent
+          ? parent.closest('[dir="rtl"], [dir="ltr"], [dir="auto"]')
+          : null;
         let baseDirection =
           explicit && explicit.getAttribute("dir") !== "auto"
             ? explicit.getAttribute("dir")
-            : null;
-        if (!baseDirection) {
+            : explicit && explicit.getAttribute("dir") === "auto"
+              ? firstStrongTextDirection(explicit.textContent || value)
+              : null;
+
+        if (!baseDirection && parent) {
           const context = parent.closest(".mixed-content, .ar-text, .de-text");
           if (context) {
-            if (context.getAttribute("dir") === "auto")
-              baseDirection = firstStrongTextDirection(value);
-            else
-              baseDirection = context.classList.contains("de-text") ? "ltr" : "rtl";
+            baseDirection = context.classList.contains("de-text") ? "ltr" : "rtl";
           } else {
-            baseDirection = firstStrongTextDirection(value);
+            const textBlock =
+              parent.closest(
+                "p, h1, h2, h3, h4, h5, h6, li, td, th, label, .chapter-redemittel-title, .chapter-redemittel-translation, .chapter-redemittel-example, .struktur-highlight",
+              ) || (parent.children.length === 0 ? parent : null);
+            if (textBlock && !textBlock.hasAttribute("dir"))
+              textBlock.setAttribute("dir", "auto");
+            baseDirection = firstStrongTextDirection(
+              textBlock ? textBlock.textContent : value,
+            );
           }
         }
+        if (!baseDirection) baseDirection = firstStrongTextDirection(value);
 
         const groups = [];
         let currentDirection = null;
