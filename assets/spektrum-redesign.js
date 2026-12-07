@@ -100,22 +100,21 @@
       );
       card.appendChild(titleButton);
       const topics = document.createElement("div");
-      topics.className = "redesign-chapter-topics";
+      topics.className = "redesign-chapter-metrics";
       const rules = Array.isArray(chapter.rules) ? chapter.rules.length : 0;
       const structures = Array.isArray(chapter.structures) ? chapter.structures.length : 0;
       const dialogues = Array.isArray(chapter.dialogues) ? chapter.dialogues.length : 0;
-      topics.appendChild(makeIndexButton("Grammatik", rules + " Regeln", "fa-scale-balanced", () => {
-        if (typeof window.selectChapter === "function") window.selectChapter(chapter.id);
-        closeMenus();
-      }));
-      topics.appendChild(makeIndexButton("Redemittel", structures + " Einträge", "fa-comments", () => {
-        go("appendix");
-        if (typeof window.filterAppendix === "function") window.filterAppendix(chapter.code);
-      }));
-      topics.appendChild(makeIndexButton("Dialoge", dialogues + " Dialoge", "fa-message", () => {
-        go("dialogues");
-        if (typeof window.filterDialogues === "function") window.filterDialogues(chapter.code);
-      }));
+      [
+        ["Grammatik", rules, "fa-scale-balanced"],
+        ["Redemittel", structures, "fa-comments"],
+        ["Dialoge", dialogues, "fa-message"]
+      ].forEach(([label, count, icon]) => {
+        const metric = document.createElement("span");
+        metric.className = "redesign-chapter-metric";
+        metric.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><span>' +
+          label + ': <strong>' + count + '</strong></span>';
+        topics.appendChild(metric);
+      });
       card.appendChild(topics);
       submenu.appendChild(card);
     });
@@ -205,6 +204,8 @@
       if (typeof window.renderExamIndexPage === "function") window.renderExamIndexPage();
       closeMenus();
     }, buildExamIndex, "desktopExams"));
+    nav.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
+    nav.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
     nav.appendChild(navButton("Shortcuts", "fa-bolt", () => go("shortcuts")));
     nav.appendChild(navButton("Fortschritt", "fa-chart-line", () => go("progress")));
     const account = $("sidebarAccountActions");
@@ -247,6 +248,8 @@
       if (typeof window.renderExamIndexPage === "function") window.renderExamIndexPage();
       closeMenus();
     }, buildExamIndex, "mobileExams"));
+    menu.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
+    menu.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
     menu.appendChild(navButton("Shortcuts", "fa-bolt", () => go("shortcuts")));
     document.body.appendChild(menu);
 
