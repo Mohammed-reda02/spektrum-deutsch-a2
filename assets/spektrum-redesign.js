@@ -258,10 +258,13 @@
     dock.id = "redesignMobileDock";
     dock.setAttribute("aria-label", "Hauptnavigation");
     dock.innerHTML = [
-      '<button class="dock-action" id="dockHomeBtn" type="button" title="Startseite" aria-label="Startseite"><i class="fa-solid fa-house"></i></button>',
-      '<button class="dock-action" id="dockProgressBtn" type="button" title="Fortschritt" aria-label="Fortschritt"><i class="fa-solid fa-chart-line"></i></button>',
-      '<button class="dock-action" id="dockContentBtn" type="button" title="Inhalt" aria-label="Inhalt" aria-expanded="false"><i class="fa-solid fa-layer-group"></i></button>',
-      '<button class="dock-action" id="dockThemeBtn" type="button" title="Dunkelmodus" aria-label="Dunkelmodus"><i class="fa-solid fa-moon"></i></button>'
+      '<button class="dock-action" id="dockRedemittelBtn" type="button" title="Redemittel" aria-label="Redemittel"><i class="fa-solid fa-comments"></i></button>',
+      '<button class="dock-action" id="dockDialoguesBtn" type="button" title="Dialoge" aria-label="Dialoge"><i class="fa-solid fa-message"></i></button>',
+      '<button class="dock-action" id="dockShortcutsBtn" type="button" title="Shortcuts" aria-label="Shortcuts"><i class="fa-solid fa-bolt"></i></button>',
+      '<button class="dock-action dock-home-action" id="dockHomeBtn" type="button" title="Startseite" aria-label="Startseite"><i class="fa-solid fa-house"></i></button>',
+      '<button class="dock-action" id="dockLessonsBtn" type="button" title="Lektionen" aria-label="Lektionen"><i class="fa-solid fa-book-open"></i></button>',
+      '<button class="dock-action" id="dockExamsBtn" type="button" title="Prüfungen" aria-label="Prüfungen"><i class="fa-solid fa-clipboard-check"></i></button>',
+      '<button class="dock-action" id="dockProgressBtn" type="button" title="Fortschritt" aria-label="Fortschritt"><i class="fa-solid fa-chart-line"></i></button>'
     ].join("");
     document.body.appendChild(dock);
 
@@ -275,60 +278,46 @@
       menu.appendChild(heading);
     };
 
-    // Flat mobile navigation: every lesson and exam is a direct, one-tap item.
-    addMobileHeading("Lektionen", "fa-book-open");
-    getChapters().forEach((chapter) => {
-      menu.appendChild(makeIndexButton(
-        chapter.code + " · " + chapterTitle(chapter),
-        "Lektion öffnen",
-        "fa-book-open",
-        () => {
-          if (typeof window.selectChapter === "function") window.selectChapter(chapter.id);
-          closeMenus();
-          closeGuestSidebar();
-        },
-        "redesign-mobile-direct-link"
-      ));
-    });
-
-    addMobileHeading("Prüfungen", "fa-clipboard-check");
-    getChapters().forEach((chapter) => {
-      const count = typeof quizBank !== "undefined" && Array.isArray(quizBank[chapter.id])
-        ? quizBank[chapter.id].length : 0;
-      menu.appendChild(makeIndexButton(
-        chapter.code + " · " + chapterTitle(chapter),
-        count + " Fragen",
-        "fa-clipboard-check",
-        () => {
-          if (typeof window.selectQuizChapter === "function") window.selectQuizChapter(chapter.id);
-          closeMenus();
-          closeGuestSidebar();
-        },
-        "redesign-mobile-direct-link"
-      ));
-    });
-
-    menu.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
-    menu.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
-    menu.appendChild(navButton("Shortcuts", "fa-bolt", () => go("shortcuts")));
     document.body.appendChild(menu);
+
+    function openDockIndex(kind) {
+      menu.replaceChildren();
+      const isLessons = kind === "lessons";
+      addMobileHeading(isLessons ? "Lektionen" : "Prüfungen", isLessons ? "fa-book-open" : "fa-clipboard-check");
+      getChapters().forEach((chapter) => {
+        const count = typeof quizBank !== "undefined" && Array.isArray(quizBank[chapter.id])
+          ? quizBank[chapter.id].length : 0;
+        menu.appendChild(makeIndexButton(
+          chapter.code + " · " + chapterTitle(chapter),
+          isLessons ? "Lektion öffnen" : count + " Fragen",
+          isLessons ? "fa-book-open" : "fa-clipboard-check",
+          () => {
+            if (isLessons && typeof window.selectChapter === "function") window.selectChapter(chapter.id);
+            if (!isLessons && typeof window.selectQuizChapter === "function") window.selectQuizChapter(chapter.id);
+            closeMenus();
+            closeGuestSidebar();
+          },
+          "redesign-mobile-direct-link"
+        ));
+      });
+      if (!menu.children.length) {
+        const empty = document.createElement("p");
+        empty.className = "redesign-index-empty";
+        empty.textContent = "Noch keine Kapitel vorhanden";
+        menu.appendChild(empty);
+      }
+      menu.classList.add("menu-open");
+      document.body.classList.add("dock-menu-open");
+      dock.classList.remove("dock-hidden");
+    }
 
     $("dockHomeBtn").addEventListener("click", () => go("home"));
     $("dockProgressBtn").addEventListener("click", () => go("progress"));
-    $("dockContentBtn").addEventListener("click", () => {
-      if (window.SPEKTRUM_AUTH_STATE === "SIGNED_OUT") {
-        // The guest drawer contains the chapter index plus Login and Admin actions.
-        if (typeof window.toggleSidebar === "function") window.toggleSidebar();
-        dock.classList.remove("dock-hidden");
-        return;
-      }
-      const open = !menu.classList.contains("menu-open");
-      menu.classList.toggle("menu-open", open);
-      $("dockContentBtn").setAttribute("aria-expanded", String(open));
-      document.body.classList.toggle("dock-menu-open", open);
-      if (open) dock.classList.remove("dock-hidden");
-    });
-    $("dockThemeBtn").addEventListener("click", () => window.toggleDarkMode());
+    $("dockRedemittelBtn").addEventListener("click", () => go("appendix"));
+    $("dockDialoguesBtn").addEventListener("click", () => go("dialogues"));
+    $("dockShortcutsBtn").addEventListener("click", () => go("shortcuts"));
+    $("dockLessonsBtn").addEventListener("click", () => openDockIndex("lessons"));
+    $("dockExamsBtn").addEventListener("click", () => openDockIndex("exams"));
     document.addEventListener("click", (event) => {
       if (!menu.contains(event.target) && !dock.contains(event.target)) closeMenus();
     });
