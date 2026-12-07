@@ -3692,7 +3692,7 @@ Antwort: A"
               el.querySelector("p,h1,h2,h3,h4,h5,h6,li,td,th,blockquote,dd,dt,figcaption,div"))
             return;
           const value = el.textContent || "";
-          if (!/[\\p{Script=Arabic}\\p{Script=Latin}]/u.test(value)) return;
+          if (!/[\p{Script=Arabic}\p{Script=Latin}]/u.test(value)) return;
           el.setAttribute("dir", firstStrongTextDirection(value));
         });
       }
