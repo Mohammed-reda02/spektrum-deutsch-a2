@@ -2755,3 +2755,23 @@ header.no-print #siteBadge {
   height: auto !important;
   min-height: 0 !important;
 }
+
+
+/* Live UI only: remove excess vertical space from the Erklärung card. */
+#contentViewport .grammar-rule-card > .grammar-explanation-card {
+  margin-block: 0 !important;
+  padding: .25rem .6rem !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+}
+#contentViewport .grammar-rule-card > .grammar-explanation-card > .grammar-explanation-label {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.25 !important;
+}
+#contentViewport .grammar-rule-card > .grammar-explanation-card > :not(.grammar-explanation-label) {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+}
