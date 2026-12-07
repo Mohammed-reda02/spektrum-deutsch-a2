@@ -37,9 +37,10 @@
   function closeMenus() {
     document.querySelectorAll(".redesign-section-submenu").forEach((submenu) => {
       submenu.hidden = true;
+      submenu.style.removeProperty("display");
       const group = submenu.closest(".redesign-section-group");
-      const arrow = group && group.querySelector(".redesign-nav-arrow");
-      if (arrow) arrow.setAttribute("aria-expanded", "false");
+      group?.querySelectorAll(".redesign-section-main,.redesign-nav-arrow")
+        .forEach((control) => control.setAttribute("aria-expanded", "false"));
     });
     const mobile = $("redesignMobileMenu");
     const dockContent = $("dockContentBtn");
@@ -156,7 +157,12 @@
     group.className = "redesign-section-group";
     const row = document.createElement("div");
     row.className = "redesign-section-row";
-    const main = navButton(label, icon, () => toggleSubmenu(), "redesign-section-main");
+
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "redesign-nav-btn redesign-section-main";
+    main.innerHTML = '<i class="fa-solid ' + icon + '"></i><span>' + label + '</span>';
+
     const arrow = document.createElement("button");
     arrow.type = "button";
     arrow.className = "redesign-nav-arrow";
@@ -165,34 +171,45 @@
     arrow.setAttribute("aria-controls", id + "Index");
     arrow.setAttribute("aria-expanded", "false");
     arrow.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+
     const submenu = document.createElement("div");
     submenu.className = "redesign-section-submenu";
     submenu.id = id + "Index";
     submenu.hidden = true;
     submenu.setAttribute("aria-label", label);
-    makeIndex(submenu);
 
-    function toggleSubmenu() {
-      const shouldOpen = submenu.hidden;
-      document.querySelectorAll(".redesign-section-submenu").forEach((other) => {
-        other.hidden = true;
-        const otherArrow = other.closest(".redesign-section-group")?.querySelector(".redesign-nav-arrow");
-        if (otherArrow) otherArrow.setAttribute("aria-expanded", "false");
-      });
-      if (shouldOpen) makeIndex(submenu);
-      submenu.hidden = !shouldOpen;
-      arrow.setAttribute("aria-expanded", String(shouldOpen));
+    function setOpen(open) {
+      if (open) {
+        document.querySelectorAll(".redesign-section-submenu").forEach((other) => {
+          if (other !== submenu) {
+            other.hidden = true;
+            other.style.removeProperty("display");
+            const otherGroup = other.closest(".redesign-section-group");
+            otherGroup?.querySelectorAll(".redesign-section-main,.redesign-nav-arrow")
+              .forEach((control) => control.setAttribute("aria-expanded", "false"));
+          }
+        });
+        makeIndex(submenu);
+        submenu.hidden = false;
+        submenu.style.setProperty("display", "flex", "important");
+      } else {
+        submenu.hidden = true;
+        submenu.style.removeProperty("display");
+      }
+      main.setAttribute("aria-expanded", String(open));
+      arrow.setAttribute("aria-expanded", String(open));
     }
 
-    main.setAttribute("aria-controls", id + "Index");
-    main.setAttribute("aria-expanded", "false");
-    main.addEventListener("click", () => main.setAttribute("aria-expanded", String(!submenu.hidden)));
-    arrow.addEventListener("click", (event) => {
+    const toggle = (event) => {
       event.preventDefault();
       event.stopPropagation();
-      toggleSubmenu();
-      main.setAttribute("aria-expanded", String(!submenu.hidden));
-    });
+      setOpen(submenu.hidden);
+    };
+    main.setAttribute("aria-controls", id + "Index");
+    main.setAttribute("aria-expanded", "false");
+    main.addEventListener("click", toggle);
+    arrow.addEventListener("click", toggle);
+
     row.append(main, arrow);
     group.append(row, submenu);
     return group;
