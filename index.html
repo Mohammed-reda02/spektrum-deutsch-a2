@@ -5642,16 +5642,17 @@ Antwort: A"
       /* Use the actual lesson-title rectangle as the printed chapter cover. */
       #printContent .print-lesson-cover {
         box-sizing: border-box !important;
-        min-height: 100vh !important;
-        margin: -12mm -12mm 0 !important;
-        padding: 22mm 18mm !important;
+        min-height: 0 !important;
+        margin: 0 0 1.5rem !important;
+        padding: 1.5rem !important;
+        border-radius: 1.5rem !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: center !important;
-        break-before: page !important;
-        page-break-before: always !important;
-        break-after: page !important;
-        page-break-after: always !important;
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -5666,23 +5667,23 @@ Antwort: A"
         text-align: center !important;
       }
       #printContent .print-lesson-cover .lesson-title-de {
-        font-size: 36pt !important;
+        font-size: 22pt !important;
         line-height: 1.35 !important;
         margin-top: .8rem !important;
       }
       #printContent .print-lesson-cover .lesson-title-ar {
-        font-size: 28pt !important;
+        font-size: 16pt !important;
         line-height: 1.6 !important;
         margin-top: .35rem !important;
       }
       /* Supporting introduction and curriculum keep their natural RTL/LTR alignment. */
       #printContent .print-lesson-cover .chapter-description {
         text-align: start !important;
-        font-size: 12pt !important;
-        line-height: 1.9 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.7 !important;
       }
-      #printContent .print-lesson-cover .lesson-hero-kicker { font-size: 12pt !important; }
-      #printContent .print-lesson-cover .chapter-curriculum { font-size: 11pt !important; }
+      #printContent .print-lesson-cover .lesson-hero-kicker { font-size: 9pt !important; }
+      #printContent .print-lesson-cover .chapter-curriculum { font-size: 9pt !important; }
 
       /* Rule cards blend into the white page; their content remains grouped. */
       #printContent .grammar-rule-card,
