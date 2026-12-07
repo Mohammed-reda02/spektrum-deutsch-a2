@@ -162,6 +162,7 @@
     makeIndex(submenu);
     arrow.addEventListener("click", () => {
       const open = submenu.hidden;
+      if (open) makeIndex(submenu);
       document.querySelectorAll(".redesign-section-submenu").forEach((other) => {
         other.hidden = true;
         const otherArrow = other.closest(".redesign-section-group")?.querySelector(".redesign-nav-arrow");
