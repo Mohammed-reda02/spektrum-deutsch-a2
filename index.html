@@ -1435,6 +1435,7 @@ Antwort: A"
 
           <!-- 2. Regel (+ JSON / Text Import) -->
           <div id="addPane_rule" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل بيانات العنصر في JSON بالأسفل، ثم اضغط حفظ التعديلات.</p>
             <div
               class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-2"
             >
@@ -1524,6 +1525,7 @@ Antwort: A"
 
           <!-- 3. Redemittel (+ JSON / Text Import) -->
           <div id="addPane_structure" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل بيانات العنصر في JSON بالأسفل، ثم اضغط حفظ التعديلات.</p>
             <div
               class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-2"
             >
@@ -1591,6 +1593,7 @@ Antwort: A"
 
           <!-- 4. Dialog (+ JSON / Text Import) -->
           <div id="addPane_dialogue" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل بيانات العنصر في JSON بالأسفل، ثم اضغط حفظ التعديلات.</p>
             <div
               class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-2"
             >
@@ -1659,6 +1662,7 @@ Antwort: A"
 
           <!-- 5. Shortcut / Lern-Hack (+ JSON / Text Import & File Upload) -->
           <div id="addPane_shortcut" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل بيانات العنصر في JSON بالأسفل، ثم اضغط حفظ التعديلات.</p>
             <div
               class="p-3.5 rounded-xl bg-purple-50 dark:bg-slate-900 border border-purple-200 dark:border-slate-700 space-y-2.5"
             >
@@ -2062,6 +2066,7 @@ Antwort: A"
         });
       }
       let isEditMode = false;
+      let editingContentTarget = null;
 
       let selectedQuizChapter = "k1";
       let activeQuizQuestions = [];
@@ -7197,7 +7202,47 @@ Antwort: A"
         } catch (e) {}
       }
 
+      function setContentModalMode(isEditing) {
+        const heading = document.querySelector("#addLessonModalBackdrop h3");
+        const submit = document.querySelector("#addLessonModalBackdrop button[onclick='submitAddContent()']");
+        if (heading) heading.textContent = isEditing ? "تعديل المحتوى" : "Neuen Inhalt hinzufügen";
+        if (submit) submit.innerHTML = isEditing
+          ? '<i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات'
+          : '<i class="fa-solid fa-check-double"></i> Speichern &amp; hinzufügen';
+        document.querySelectorAll(".edit-json-hint").forEach((hint) => hint.classList.toggle("hidden", !isEditing));
+      }
+
+      function openEditContentModal(type, chapterId, index) {
+        const isShortcut = type === "shortcut";
+        const ch = bookData.find((item) => item.id === chapterId);
+        const prop = { rule: "rules", structure: "structures", dialogue: "dialogues" }[type];
+        const list = isShortcut ? (shortcutsBank[chapterId] || []) : ((ch && ch[prop]) || []);
+        const item = list[index];
+        if (!item) return showToast("العنصر المطلوب تعديله غير موجود.");
+        editingContentTarget = { type: type, chapterId: chapterId, index: index };
+        openAddLessonModal();
+        document.getElementById("addContentType").value = type;
+        refreshAddTargetSelectForType();
+        document.getElementById("addTargetChapterSelect").value = chapterId;
+        toggleAddContentType();
+        const rawId = { rule: "rawRuleJsonText", structure: "rawStructureJsonText", dialogue: "rawDialogueJsonText", shortcut: "rawShortcutJsonText" }[type];
+        document.getElementById(rawId).value = JSON.stringify(item, null, 2);
+        setContentModalMode(true);
+      }
+
+      function openDeleteSpecificContent(type, chapterId, index) {
+        openDeleteChapterModal();
+        document.getElementById("deleteContentType").value = type;
+        onDeleteTypeChange();
+        document.getElementById("deleteChapterSelect").value = chapterId;
+        renderDeleteItemOptions();
+        document.getElementById("deleteItemSelect").value = String(index);
+        resetDeleteConfirm();
+      }
+
       function openAddLessonModal() {
+        editingContentTarget = null;
+        setContentModalMode(false);
         document.getElementById("addContentType").value = "chapter";
         refreshAddTargetSelectForType();
         toggleAddContentType();
@@ -7217,6 +7262,8 @@ Antwort: A"
         document
           .getElementById("addLessonModalBackdrop")
           .classList.add("hidden");
+        editingContentTarget = null;
+        setContentModalMode(false);
       }
 
       function handleLessonFileUpload(event) {
@@ -7616,6 +7663,43 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           closeAddLessonModal();
           openQuizModal("single");
           return;
+        }
+
+        if (editingContentTarget) {
+          const target = editingContentTarget;
+          if (target.type !== type || target.chapterId !== targetChapterId) return showToast("نوع المحتوى أو الدرس المستهدف غير مطابق.");
+          const rawId = { rule: "rawRuleJsonText", structure: "rawStructureJsonText", dialogue: "rawDialogueJsonText", shortcut: "rawShortcutJsonText" }[type];
+          let updatedItem;
+          try {
+            const parsed = JSON.parse(document.getElementById(rawId).value.trim());
+            updatedItem = Array.isArray(parsed) ? parsed[0] : parsed;
+            if (!updatedItem || typeof updatedItem !== "object" || Array.isArray(updatedItem)) throw new Error("Invalid item");
+          } catch (error) {
+            return showToast("راجع صيغة JSON؛ لازم يكون عنصر واحد صحيح.");
+          }
+          if (type === "shortcut") {
+            const list = shortcutsBank[target.chapterId] || [];
+            if (!list[target.index]) return showToast("الاختصار لم يعد موجوداً.");
+            list[target.index] = updatedItem;
+            shortcutsBank[target.chapterId] = list;
+            saveShortcutsBank();
+          } else {
+            const targetChapter = bookData.find((item) => item.id === target.chapterId);
+            const prop = { rule: "rules", structure: "structures", dialogue: "dialogues" }[type];
+            if (!targetChapter || !Array.isArray(targetChapter[prop]) || !targetChapter[prop][target.index]) return showToast("العنصر المطلوب تعديله لم يعد موجوداً.");
+            targetChapter[prop][target.index] = updatedItem;
+            if (type === "rule") targetChapter.rules.forEach((rule, idx) => rule.num = idx + 1);
+            if (customChapterHTML[target.chapterId]) {
+              delete customChapterHTML[target.chapterId];
+              try { localStorage.setItem(EDITED_HTML_CHAPS_KEY, JSON.stringify(customChapterHTML)); } catch (error) {}
+            }
+            saveBookData();
+          }
+          closeAddLessonModal();
+          renderSidebarChapters();
+          renderMainViewport();
+          if (currentViewMode === "shortcuts") renderShortcutsView();
+          return showToast("تم حفظ تعديل العنصر بنجاح.");
         }
 
         if (type === "shortcut") {
