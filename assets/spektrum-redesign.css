@@ -1986,6 +1986,12 @@ header.no-print button[onclick="toggleSidebar()"] {
   cursor:pointer;
 }
 
+/* Home book title: show the book name once, directly on the hero card. */
+#contentViewport .chapter-hero .home-book-title {
+  display:block; margin-top:0; color:#FFFFFF !important;
+  background:none !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+
 /* Chapter hero: put the wine-to-green gradient on the whole card, not the
    German heading. Keep the two titles distinct and all supporting copy unified. */
 #contentViewport .book-page.chapter-hero {
