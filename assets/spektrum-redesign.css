@@ -2276,3 +2276,36 @@ header.no-print #siteBadge {
   color: #211719 !important;
   border-color: var(--sp-dark-premium) !important;
 }
+
+
+/* Satzbau word colors: clear red, green and blue; a lighter purple for the
+   optional fourth segment. The four-part first example keeps all four colors,
+   while three-part rules naturally use only the first three. */
+#contentViewport .grammar-rule-card .sb-tok-1 {
+  color: #DC2626 !important;
+  font-weight: 800;
+}
+#contentViewport .grammar-rule-card .sb-tok-2 {
+  color: #16A34A !important;
+  font-weight: 800;
+}
+#contentViewport .grammar-rule-card .sb-tok-3 {
+  color: #2563EB !important;
+  font-weight: 800;
+}
+#contentViewport .grammar-rule-card .sb-tok-4 {
+  color: #C084FC !important;
+  font-weight: 800;
+}
+.dark #contentViewport .grammar-rule-card .sb-tok-1 {
+  color: #F87171 !important;
+}
+.dark #contentViewport .grammar-rule-card .sb-tok-2 {
+  color: #4ADE80 !important;
+}
+.dark #contentViewport .grammar-rule-card .sb-tok-3 {
+  color: #93C5FD !important;
+}
+.dark #contentViewport .grammar-rule-card .sb-tok-4 {
+  color: #D8B4FE !important;
+}
