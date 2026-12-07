@@ -399,3 +399,46 @@ body { background: #F4EFEA !important; color: #403331 !important; }
   #redesignMobileMenu { grid-template-columns:1fr; max-height:min(72vh,620px); overflow-y:auto; }
   #redesignMobileMenu .redesign-section-submenu { max-height:38vh; }
 }
+
+
+/* Warm reading surfaces: reduce stark white/blue contrast and harmonize with cocoa accents. */
+#contentViewport .book-page,
+#contentViewport .bg-white,
+#contentViewport .bg-slate-50 {
+  background-color: #FBF8F4 !important;
+  border-color: #E7DDD5 !important;
+  color: #403331;
+}
+#contentViewport .text-slate-900,
+#contentViewport .text-slate-800 { color: #463735 !important; }
+#contentViewport .text-slate-700,
+#contentViewport .text-slate-600 { color: #65534F !important; }
+.dark #contentViewport .book-page,
+.dark #contentViewport .bg-white,
+.dark #contentViewport .bg-slate-50,
+.dark #contentViewport .bg-slate-100,
+.dark #contentViewport .bg-slate-800,
+.dark #contentViewport .overflow-hidden.bg-white {
+  background-color: #302528 !important;
+  border-color: #514044 !important;
+  color: #F0E6E0 !important;
+}
+.dark #contentViewport .bg-slate-900,
+.dark #contentViewport .bg-slate-800\/60 {
+  background-color: #3A2D30 !important;
+  color: #F0E6E0 !important;
+}
+.dark #contentViewport .text-slate-900,
+.dark #contentViewport .text-slate-800,
+.dark #contentViewport .text-slate-700,
+.dark #contentViewport .text-slate-600,
+.dark #contentViewport .text-slate-500 {
+  color: #E7DAD4 !important;
+}
+.dark #contentViewport input,
+.dark #contentViewport textarea,
+.dark #contentViewport select {
+  background-color: #292022 !important;
+  color: #F0E6E0 !important;
+  border-color: #5A4549 !important;
+}
