@@ -474,7 +474,7 @@
     document.body.classList.toggle("spektrum-embedded", window.self !== window.top);
     buildDesktopNav();
     buildDesktopToggle();
-    buildMobileDock();
+    // Mobile navigation reuses the desktop sidebar drawer; no separate bottom dock.
     addExamIndex();
     installThemeTransition();
     installPageTransitions();
@@ -486,9 +486,7 @@
     if (viewport && window.MutationObserver) {
       new MutationObserver(removeHomeLoginButton).observe(viewport, { childList: true, subtree: true });
     }
-    window.addEventListener("resize", () => {
-      if (!isMobile()) $("redesignMobileDock")?.classList.remove("dock-hidden");
-    }, { passive: true });
+
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
