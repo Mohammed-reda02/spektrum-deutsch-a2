@@ -3893,6 +3893,7 @@ Antwort: A"
                 </div>
               </div>
               ${PROGRESS_APP.renderBookmarkBtn(`rule:${ch.id}:${rIdx}`, { type: "rule", chapterId: ch.id, code: ch.code, title: rule.titleDe || rule.titleAr, subtitle: rule.titleAr || "" })}
+              ${isEditMode ? '<div class="no-print flex items-center gap-1"><button type="button" onclick="openEditContentModal(\'rule\',\'' + ch.id + '\',' + rIdx + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="openDeleteSpecificContent(\'rule\',\'' + ch.id + '\',' + rIdx + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> حذف</button></div>' : ""}
             </div>
 
             ${
@@ -4040,7 +4041,7 @@ Antwort: A"
               .map(
                 (dlg) => `
               <div class="chapter-dialogue-item print-keep-together p-4 rounded-xl bg-indigo-50/40 dark:bg-slate-900/60 border border-indigo-200/60 dark:border-slate-700 space-y-3">
-                <h4 class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">${dlg.title}</h4>
+                <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">${dlg.title}</h4>${isEditMode ? '<div class="no-print flex items-center gap-1"><button type="button" onclick="openEditContentModal(\'dialogue\',\'' + ch.id + '\',' + ch.dialogues.indexOf(dlg) + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="openDeleteSpecificContent(\'dialogue\',\'' + ch.id + '\',' + ch.dialogues.indexOf(dlg) + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> حذف</button></div>' : ""}</div>
                 <div class="de-text text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 whitespace-pre-line border-l-4 border-indigo-600 pl-3 leading-relaxed" dir="ltr" lang="de">${dlg.de}</div>
                 <div class="ar-text text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line border-r-2 border-indigo-400 pr-3 leading-relaxed" dir="rtl" lang="ar">${dlg.ar}</div>
               </div>
@@ -4073,6 +4074,7 @@ Antwort: A"
                 <div class="flex items-start justify-between gap-2">
                   <div class="chapter-redemittel-title struktur-highlight text-sm sm:text-base" dir="ltr" lang="de">${st.de}</div>
                   ${PROGRESS_APP.renderBookmarkBtn(`struct:${ch.id}:${sIdx}`, { type: "structure", chapterId: ch.id, code: ch.code, title: st.de, subtitle: st.ar || "" }, true)}
+                  ${isEditMode ? '<div class="no-print flex items-center gap-1"><button type="button" onclick="openEditContentModal(\'structure\',\'' + ch.id + '\',' + sIdx + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="openDeleteSpecificContent(\'structure\',\'' + ch.id + '\',' + sIdx + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> حذف</button></div>' : ""}
                 </div>
                 <div class="chapter-redemittel-translation text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 mt-1" dir="rtl" lang="ar"><bdi dir="ltr" lang="de">Übersetzung &amp; Verwendung:</bdi> <span class="font-normal" dir="rtl" lang="ar">${st.ar}</span></div>
                 ${st.ex ? `<div class="chapter-redemittel-example mt-1.5 text-xs text-slate-500 dark:text-slate-400 border-r-2 border-orange-400 pr-2.5" dir="auto">${st.ex}</div>` : ""}
@@ -4466,6 +4468,7 @@ Antwort: A"
                 <div class="flex items-center gap-1.5">
                   ${!isGeneral ? `<span class="px-2 py-0.5 rounded-lg bg-purple-100 dark:bg-slate-700 text-purple-800 dark:text-purple-300 text-xs font-extrabold">${sc.code}</span>` : ""}
                   ${PROGRESS_APP.renderBookmarkBtn(`sc:${targetBucket || "ch"}:${isGeneral ? i : sc.code + "_" + i}`, { type: "shortcut", chapterId: isGeneral ? "general" : sc.bucket || "", code: isGeneral ? "Allgemein" : sc.code, title: sc.title || "", subtitle: (sc.body || "").slice(0, 120) }, true)}
+                  ${isEditMode && (isGeneral || sc.reorderable) ? '<button type="button" onclick="openEditContentModal(\'shortcut\',\'' + targetBucket + '\',' + targetIdx + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold" title="Bearbeiten"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="openDeleteSpecificContent(\'shortcut\',\'' + targetBucket + '\',' + targetIdx + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold" title="Löschen"><i class="fa-solid fa-trash"></i></button>' : ""}
                   ${
                     isEditMode && (isGeneral || sc.reorderable)
                       ? `
