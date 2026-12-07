@@ -2408,3 +2408,149 @@ header.no-print #siteBadge {
 @media (max-width: 767px) {
   #visitCounterBadge { display: flex !important; }
 }
+
+/* === A2 reading cards, shortcuts and print layout refinements === */
+
+/* Grammar-rule cards: improve reading size while retaining the existing palette. */
+#contentViewport .grammar-rule-card {
+  height: auto !important;
+  min-height: 0 !important;
+}
+#contentViewport .grammar-rule-title-ar {
+  font-size: clamp(1.15rem, 2.5vw, 1.3rem) !important;
+  line-height: 1.7 !important;
+}
+#contentViewport .grammar-rule-title-de {
+  font-size: .95rem !important;
+  line-height: 1.6 !important;
+}
+#contentViewport .grammar-rule-card .mixed-content {
+  font-size: 1rem !important;
+  line-height: 1.85 !important;
+}
+
+/* Explanation is a distinct, complete card, visually related to Grammatikregel. */
+#contentViewport .grammar-explanation-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 1px solid #E8E0D5;
+  border-right: 4px solid #A52E36;
+  border-radius: .85rem;
+  background: #FBF8F1;
+  color: #171717;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+#contentViewport .grammar-explanation-card .grammar-explanation-label {
+  color: #8A4A50 !important;
+  font-size: .95rem;
+  font-weight: 850;
+}
+.dark #contentViewport .grammar-explanation-card {
+  background: #302528 !important;
+  border-color: #514044 !important;
+  border-right-color: #C5A059 !important;
+  color: #F4F0ED !important;
+}
+.dark #contentViewport .grammar-explanation-card .grammar-explanation-label {
+  color: #E4C27A !important;
+}
+
+/* Shortcut cards grow naturally with their own content. */
+#contentViewport .shortcut-card {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start;
+  overflow: visible;
+}
+#contentViewport .shortcut-card > p,
+#contentViewport .shortcut-card .mixed-content {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* Stable mixed Arabic/German direction and alignment. */
+#contentViewport .mixed-content {
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+#contentViewport .mixed-content [dir="ltr"],
+#printContent .mixed-content [dir="ltr"],
+#contentViewport .de-text,
+#printContent .de-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#contentViewport .ar-text,
+#printContent .ar-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+/* Stats pairs keep German on one side and Arabic on the other. */
+#contentViewport .stats-bar .stats-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  direction: ltr;
+}
+#contentViewport .stats-bar .stats-label-row > :first-child {
+  direction: ltr;
+  text-align: left;
+}
+#contentViewport .stats-bar .stats-label-row > :last-child {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Print rules are repeated in the print snapshot; these also improve browser print. */
+@media print {
+  .grammar-rule-card,
+  .grammar-explanation-card,
+  .shortcut-card,
+  .stats-bar,
+  .print-keep-together,
+  .print-rule-break,
+  .dialogue-print-card,
+  .redemittel-print-row {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+  .grammar-explanation-card {
+    background: #FBF8F1 !important;
+    border: 1px solid #E8E0D5 !important;
+    border-right: 4px solid #A52E36 !important;
+    color: #171717 !important;
+  }
+  .book-page,
+  .grammar-rule-card {
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+  }
+  th, td {
+    font-size: 8pt !important;
+    line-height: 1.2 !important;
+    padding: 3px 4px !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    vertical-align: top !important;
+  }
+  tr, thead, tbody {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+}
+
