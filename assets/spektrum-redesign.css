@@ -2863,3 +2863,51 @@ header.no-print #siteBadge {
 #contentViewport .grammar-rule-card > .grammatikregel-box + .grammar-explanation-card {
   margin-top: .75rem !important;
 }
+
+
+/* Shortcut bilingual text: keep the whole Arabic-led paragraph RTL.
+   German fragments remain isolated LTR runs inside the RTL sentence. */
+#contentViewport .shortcut-card .mixed-content,
+#contentViewport .rule-shortcut-card .mixed-content,
+#contentViewport .rule-shortcut-card > div:last-child {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: right !important;
+  text-align-last: right !important;
+  writing-mode: horizontal-tb !important;
+  line-height: 1.7 !important;
+}
+#contentViewport .shortcut-card .mixed-content bdi.mixed-ltr,
+#contentViewport .rule-shortcut-card .mixed-content bdi.mixed-ltr,
+#contentViewport .rule-shortcut-card > div:last-child bdi.mixed-ltr {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline !important;
+}
+#contentViewport .shortcut-card .mixed-content bdi.mixed-rtl,
+#contentViewport .rule-shortcut-card .mixed-content bdi.mixed-rtl,
+#contentViewport .rule-shortcut-card > div:last-child bdi.mixed-rtl {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  display: inline !important;
+}
+
+/* Slightly enlarge only the Shortcut content inside grammar lessons.
+   Explanation, Satzbau, and the standalone Shortcuts page stay unchanged. */
+#contentViewport .grammar-rule-card > .rule-shortcut-card {
+  font-size: .92rem !important;
+  line-height: 1.65 !important;
+}
+#contentViewport .grammar-rule-card > .rule-shortcut-card > div:first-child {
+  font-size: .84rem !important;
+  line-height: 1.45 !important;
+}
+#contentViewport .grammar-rule-card > .rule-shortcut-card > div:last-child {
+  font-size: .92rem !important;
+  line-height: 1.7 !important;
+}
+#contentViewport .grammar-rule-card > .rule-shortcut-card .mixed-content p {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  margin-block: .2rem !important;
+}
