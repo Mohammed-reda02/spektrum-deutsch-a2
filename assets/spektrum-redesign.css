@@ -143,6 +143,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
 .dark .border-brand-700 { border-color:#A52E36 !important; }
 
 @media (max-width:1023px) {
+  header.no-print button[onclick="toggleDarkMode()"] { display:none !important; }
   #sidebarNav, #sidebarBackdrop { display:none !important; }
   #desktopSidebarToggle { display:none !important; }
   header.no-print > div { padding:10px 14px !important; }
