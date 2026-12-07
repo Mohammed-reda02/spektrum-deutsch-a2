@@ -5687,8 +5687,7 @@ Antwort: A"
 
       /* Rule cards blend into the white page; their content remains grouped. */
       #printContent .grammar-rule-card,
-      #printContent .grammar-rule-card .grammatikregel-box,
-      #printContent .grammar-rule-card .grammar-explanation-card {
+      #printContent .grammar-rule-card .grammatikregel-box {
         background: #FFFFFF !important;
         color: #171717 !important;
       }
@@ -5697,9 +5696,16 @@ Antwort: A"
         border-color: #D8DDE3 !important;
         border-left-color: #8F4338 !important;
       }
+
+      /* Preserve the live site's muted-green Erklärung card in print. */
       #printContent .grammar-rule-card .grammar-explanation-card {
-        border: 1px solid #E1E5E9 !important;
-        border-right: 4px solid #397565 !important;
+        background: #EAF3EF !important;
+        background-color: #EAF3EF !important;
+        color: #203A32 !important;
+        border: 1px solid #B9D2C8 !important;
+        border-right: 5px solid #397565 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       #printContent .grammar-rule-card .grammar-explanation-card .grammar-explanation-label {
         color: #286251 !important;
