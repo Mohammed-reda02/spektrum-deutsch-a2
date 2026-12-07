@@ -901,13 +901,31 @@ header.no-print {
 }
 .dark #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r * { color:#FFFFFF !important; }
 
-/* Small, calm page transitions — fade + a short upward settle, no dramatic zoom. */
+/* Page transitions: soft focus + subtle scale, with a short settle.
+   The motion starts from the content's own visual center, not from below.
+   Keep it quick, interruptible, and restrained so navigation feels responsive. */
 #contentViewport.sp-page-enter > :first-child {
-  animation:sp-page-enter .26s cubic-bezier(.22,.7,.25,1) both;
+  transform-origin: 50% 14%;
+  backface-visibility: hidden;
+  will-change: opacity, transform, filter;
+  animation: sp-page-enter .44s cubic-bezier(.22,.68,.2,1) both;
 }
 @keyframes sp-page-enter {
-  from { opacity:0; transform:translate3d(0,9px,0); }
-  to   { opacity:1; transform:translate3d(0,0,0); }
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translate3d(0, 4px, 0) scale(.992);
+  }
+  62% {
+    opacity: 1;
+    filter: blur(.35px);
+    transform: translate3d(0, 0, 0) scale(1.002);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 .redesign-section-submenu:not([hidden]) {
   animation:sp-menu-enter .2s ease-out both;
