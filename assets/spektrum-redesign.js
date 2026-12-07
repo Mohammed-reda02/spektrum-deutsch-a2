@@ -404,6 +404,24 @@
     });
   }
 
+
+  function installSearchTransition() {
+    const original = window.handleGlobalSearch;
+    if (typeof original !== "function" || original.__spektrumSearchMotion) return;
+    const wrapped = function (...args) {
+      const viewport = $("contentViewport");
+      const result = original.apply(this, args);
+      if (viewport && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        viewport.classList.remove("sp-search-enter");
+        void viewport.offsetWidth;
+        viewport.classList.add("sp-search-enter");
+      }
+      return result;
+    };
+    wrapped.__spektrumSearchMotion = true;
+    window.handleGlobalSearch = wrapped;
+  }
+
   function init() {
     if (document.body.dataset.spektrumRedesign === "ready") return;
     document.body.dataset.spektrumRedesign = "ready";
@@ -413,6 +431,7 @@
     addExamIndex();
     installThemeTransition();
     installPageTransitions();
+    installSearchTransition();
     patchExistingLabels();
     updateThemeIcons();
     removeHomeLoginButton();
