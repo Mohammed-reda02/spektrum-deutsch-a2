@@ -1046,3 +1046,62 @@ header.no-print {
     pointer-events:none !important;
   }
 }
+
+
+/* Flat mobile content menu: lesson and exam entries are all directly visible. */
+@media (max-width:1023px) {
+  #redesignMobileMenu .redesign-mobile-group-title {
+    display:flex !important;
+    align-items:center !important;
+    gap:9px !important;
+    margin:8px 2px 2px !important;
+    padding:8px 10px 5px !important;
+    color:#FFB29D !important;
+    font-size:11px !important;
+    font-weight:900 !important;
+    letter-spacing:.04em !important;
+    border-bottom:1px solid rgba(255,229,222,.18) !important;
+  }
+  #redesignMobileMenu .redesign-mobile-group-title i {
+    color:#FF806A !important;
+    width:16px !important;
+    text-align:center !important;
+  }
+  #redesignMobileMenu .redesign-mobile-direct-link {
+    display:flex !important;
+    width:100% !important;
+    min-height:46px !important;
+    align-items:center !important;
+    padding:9px 11px !important;
+    border:1px solid rgba(255,229,222,.10) !important;
+    border-radius:12px !important;
+    background:rgba(255,255,255,.045) !important;
+    color:#FFFFFF !important;
+    text-align:start !important;
+  }
+  #redesignMobileMenu .redesign-mobile-direct-link .redesign-index-link-main {
+    display:flex !important;
+    align-items:center !important;
+    gap:10px !important;
+    width:100% !important;
+  }
+  #redesignMobileMenu .redesign-mobile-direct-link .redesign-index-link-text {
+    display:flex !important;
+    flex-direction:column !important;
+    min-width:0 !important;
+  }
+  #redesignMobileMenu .redesign-mobile-direct-link .redesign-index-link-title {
+    color:#FFFFFF !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+  }
+  #redesignMobileMenu .redesign-mobile-direct-link .redesign-index-link-meta {
+    color:#FFB29D !important;
+    font-size:10px !important;
+  }
+  #redesignMobileMenu .redesign-mobile-direct-link:active,
+  #redesignMobileMenu .redesign-mobile-direct-link:hover {
+    background:#542027 !important;
+    border-color:#A52E36 !important;
+  }
+}
