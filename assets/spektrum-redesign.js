@@ -94,6 +94,7 @@
         () => {
           if (typeof window.selectChapter === "function") window.selectChapter(chapter.id);
           closeMenus();
+          closeGuestSidebar();
         },
         "redesign-chapter-title"
       );
@@ -138,6 +139,7 @@
         () => {
           if (typeof window.selectQuizChapter === "function") window.selectQuizChapter(chapter.id);
           closeMenus();
+          closeGuestSidebar();
         },
         "redesign-exam-link"
       ));
@@ -155,7 +157,11 @@
     group.className = "redesign-section-group";
     const row = document.createElement("div");
     row.className = "redesign-section-row";
-    const main = navButton(label, icon, openPage, "redesign-section-main");
+    const main = navButton(label, icon, () => {
+      openPage();
+      closeMenus();
+      closeGuestSidebar();
+    }, "redesign-section-main");
     const arrow = document.createElement("button");
     arrow.type = "button";
     arrow.className = "redesign-nav-arrow";
@@ -168,7 +174,9 @@
     submenu.id = id + "Index";
     submenu.hidden = true;
     makeIndex(submenu);
-    arrow.addEventListener("click", () => {
+    arrow.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       const open = submenu.hidden;
       if (open) makeIndex(submenu);
       document.querySelectorAll(".redesign-section-submenu").forEach((other) => {
