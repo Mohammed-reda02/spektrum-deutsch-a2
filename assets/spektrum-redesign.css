@@ -1967,3 +1967,43 @@ header.no-print #themeIcon { color:#FFFFFF !important; }
 #contentViewport > nav + article {
   margin-top: 1.5rem !important;
 }
+
+/* The original header hamburger is the only sidebar control on every screen.
+   The redesign-injected duplicate is intentionally disabled. */
+#desktopSidebarToggle { display:none !important; }
+header.no-print button[onclick="toggleSidebar()"] {
+  cursor:pointer;
+}
+
+/* Chapter hero: put the wine-to-green gradient on the whole card, not the
+   German heading. Keep the two titles distinct and all supporting copy unified. */
+#contentViewport .book-page.chapter-hero {
+  background-color:var(--sp-primary) !important;
+  background-image:linear-gradient(112deg, var(--sp-primary) 0%, var(--sp-secondary) 100%) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+#contentViewport .chapter-hero .chapter-title-de {
+  color:#FFFFFF !important;
+  background:none !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+#contentViewport .chapter-hero .chapter-title-ar {
+  color:#D9F0E3 !important;
+}
+#contentViewport .chapter-hero .chapter-description {
+  color:#F4EEEB !important;
+}
+#contentViewport .chapter-hero .chapter-curriculum {
+  border-top-color:rgba(255,255,255,.24) !important;
+}
+.dark #contentViewport .book-page.chapter-hero {
+  background-color:var(--sp-dark-primary) !important;
+  background-image:linear-gradient(112deg, var(--sp-dark-primary) 0%, var(--sp-dark-secondary) 100%) !important;
+}
+.dark #contentViewport .chapter-hero .chapter-title-ar {
+  color:#D8F2E5 !important;
+}
+.dark #contentViewport .chapter-hero .chapter-description {
+  color:#F4EDEB !important;
+}
