@@ -149,7 +149,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
   header.no-print > div { padding:10px 14px !important; }
   #globalSearchContainer { max-width:none !important; order:3; flex-basis:100%; margin:0 !important; }
   #visitCounterBadge { display:none !important; }
-  #adminMenuContainer { display:none !important; }
+  /* Keep the edit/admin button available on mobile. */
   #redesignMobileDock {
     position:fixed; z-index:9990; left:50%;
     bottom:calc(10px + env(safe-area-inset-bottom));
