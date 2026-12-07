@@ -2046,12 +2046,12 @@ header.no-print button[onclick="toggleSidebar()"] {
   padding:.35rem .8rem;
 }
 #contentViewport .lesson-hero .lesson-title-de {
-  color:#FFD0B8 !important;
+  color:#FFF8F0 !important;
   background:none !important;
-  -webkit-text-fill-color:#FFD0B8 !important;
+  -webkit-text-fill-color:#FFF8F0 !important;
 }
 #contentViewport .lesson-hero .lesson-title-ar {
-  color:#BFF3D4 !important;
+  color:#FFE9DF !important;
 }
 .dark #contentViewport .book-page.lesson-hero {
   background-color:#A92D3A !important;
@@ -2068,11 +2068,11 @@ header.no-print button[onclick="toggleSidebar()"] {
   border-color:rgba(255,255,255,.2);
 }
 .dark #contentViewport .lesson-hero .lesson-title-de {
-  color:#FFD2BC !important;
-  -webkit-text-fill-color:#FFD2BC !important;
+  color:#FFF8F0 !important;
+  -webkit-text-fill-color:#FFF8F0 !important;
 }
 .dark #contentViewport .lesson-hero .lesson-title-ar {
-  color:#BFF0D2 !important;
+  color:#FFE9DF !important;
 }
 
 /* Keep lesson counts clean: no tinted chips behind icons or labels. */
