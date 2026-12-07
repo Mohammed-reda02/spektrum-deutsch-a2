@@ -3752,109 +3752,75 @@ Antwort: A"
         }
         if (!baseDirection) baseDirection = firstStrongTextDirection(value);
 
-        // Build directional runs first, then attach neutral punctuation to the
-        // language it belongs to. In particular, brackets/quotes around a
-        // German word must travel with the LTR run, not split across RTL/LTR.
-        const runs = [];
+        // Keep punctuation with the language it encloses. Neutral characters
+        // are buffered until the next strong character tells us whether they
+        // are opening punctuation (belongs to the next run) or closing
+        // punctuation (belongs to the previous run).
+        const groups = [];
         let currentDirection = null;
         let currentText = "";
-        let neutral = "";
+        let pendingNeutral = "";
+
+        const openingPunctuation = /[([{«‹“‘„「『【〔〈《]/u;
+        const closingPunctuation = /[)\]}»›”’」』】〕〉》]/u;
+        const quotePunctuation = /["'“”‘’«»‹›„]/u;
+
+        function flushRun() {
+          if (currentDirection && currentText) {
+            groups.push({ direction: currentDirection, text: currentText });
+          }
+        }
 
         for (const char of value) {
           const direction = getStrongTextDirection(char);
+
           if (!direction) {
-            if (currentDirection) {
-              currentText += char;
-            } else {
-              neutral += char;
-            }
+            if (currentDirection) pendingNeutral += char;
+            else currentText += char;
             continue;
           }
 
           if (!currentDirection) {
             currentDirection = direction;
-            currentText = neutral + char;
-            neutral = "";
-          } else if (direction === currentDirection) {
             currentText += char;
+            continue;
+          }
+
+          if (direction === currentDirection) {
+            currentText += pendingNeutral + char;
+            pendingNeutral = "";
+            continue;
+          }
+
+          const neutralHasOpening = openingPunctuation.test(pendingNeutral);
+          const neutralHasClosing = closingPunctuation.test(pendingNeutral);
+          const neutralHasQuote = quotePunctuation.test(pendingNeutral);
+
+          if (neutralHasOpening && !neutralHasClosing) {
+            // Example: Arabic (GermanWord — move the opening bracket to LTR.
+            flushRun();
+            currentDirection = direction;
+            currentText = pendingNeutral + char;
+          } else if (neutralHasClosing || neutralHasQuote) {
+            // Example: GermanWord) Arabic — keep the closing bracket with LTR.
+            currentText += pendingNeutral;
+            flushRun();
+            currentDirection = direction;
+            currentText = char;
           } else {
-            runs.push({ direction: currentDirection, text: currentText });
+            // Plain spaces and other neutral separators stay with the preceding
+            // run; the next language run starts cleanly.
+            currentText += pendingNeutral;
+            flushRun();
             currentDirection = direction;
             currentText = char;
           }
+          pendingNeutral = "";
         }
-        if (currentDirection) runs.push({ direction: currentDirection, text: currentText });
-        if (!runs.length) return;
 
-        // Re-check each run boundary. Opening punctuation belongs to the
-        // following run; closing punctuation belongs to the preceding run.
-        // Symmetric quotation marks are assigned to an adjacent Latin run.
-        const openingPunctuation = /[([{«‹“‘„「『【〔〈《]/u;
-        const closingPunctuation = /[)\]}»›”’」』】〕〉》]/u;
-        const quotePunctuation = /["'“”‘’«»‹›„]/u;
-        const isSpaceOnly = (text) => /^\s*$/u.test(text);
-        const groups = [];
-
-        runs.forEach((run, index) => {
-          let text = run.text;
-          const previous = groups[groups.length - 1];
-          const next = runs[index + 1];
-
-          // A leading neutral prefix was initially attached to the first run.
-          // Move an opening bracket/quote to the next LTR run when appropriate.
-          const firstStrongAt = [...text].findIndex((char) => getStrongTextDirection(char));
-          const prefix = firstStrongAt > 0 ? [...text].slice(0, firstStrongAt).join("") : "";
-          if (
-            prefix &&
-            run.direction === "rtl" &&
-            next &&
-            next.direction === "ltr" &&
-            openingPunctuation.test(prefix)
-          ) {
-            text = text.slice(prefix.length);
-            groups.push({ direction: "ltr", text: prefix });
-          }
-
-          groups.push({ direction: run.direction, text });
-        });
-
-        // If punctuation ended up at the beginning of a run, move closing
-        // delimiters back to the preceding LTR run. This keeps pairs together.
-        for (let i = 1; i < groups.length; i++) {
-          const current = groups[i];
-          const previous = groups[i - 1];
-          if (!current || !previous || previous.direction !== "ltr") continue;
-          const chars = [...current.text];
-          let take = 0;
-          while (take < chars.length && !getStrongTextDirection(chars[take])) {
-            const char = chars[take];
-            if (closingPunctuation.test(char) || quotePunctuation.test(char)) take++;
-            else if (isSpaceOnly(char)) take++;
-            else break;
-          }
-          if (take) {
-            previous.text += chars.slice(0, take).join("");
-            current.text = chars.slice(take).join("");
-          }
-        }
-        for (let i = groups.length - 2; i >= 0; i--) {
-          const current = groups[i];
-          const next = groups[i + 1];
-          if (!current || !next || next.direction !== "ltr") continue;
-          const chars = [...current.text];
-          let start = chars.length;
-          while (start > 0 && !getStrongTextDirection(chars[start - 1])) {
-            const char = chars[start - 1];
-            if (openingPunctuation.test(char) || quotePunctuation.test(char)) start--;
-            else if (/\s/u.test(char)) start--;
-            else break;
-          }
-          if (start < chars.length) {
-            next.text = chars.slice(start).join("") + next.text;
-            current.text = chars.slice(0, start).join("");
-          }
-        }
-        const cleanGroups = groups.filter((group) => group.text.length > 0);
+        currentText += pendingNeutral;
+        flushRun();
+        if (!groups.length) return;
 
         const fragment = document.createDocumentFragment();
         groups.forEach((group) => {
