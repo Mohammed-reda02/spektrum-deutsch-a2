@@ -2024,3 +2024,52 @@ header.no-print button[onclick="toggleSidebar()"] {
 .dark #contentViewport .chapter-hero .chapter-description {
   color:#F4EDEB !important;
 }
+
+/* Lesson title card: a balanced wine-to-soft-green gradient with two
+   coordinated title colors, separate from the home-page hero styling. */
+#contentViewport .book-page.lesson-hero {
+  background-color:var(--sp-primary) !important;
+  background-image:linear-gradient(
+    112deg,
+    var(--sp-primary) 0%,
+    color-mix(in srgb, var(--sp-secondary) 72%, #FFFFFF) 100%
+  ) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,.2) !important;
+}
+#contentViewport .lesson-hero .lesson-hero-kicker {
+  display:inline-block;
+  color:#F5E8D8 !important;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  padding:.35rem .8rem;
+}
+#contentViewport .lesson-hero .lesson-title-de {
+  color:#F6D6B8 !important;
+  background:none !important;
+  -webkit-text-fill-color:#F6D6B8 !important;
+}
+#contentViewport .lesson-hero .lesson-title-ar {
+  color:#C8E8D8 !important;
+}
+.dark #contentViewport .book-page.lesson-hero {
+  background-color:var(--sp-dark-primary) !important;
+  background-image:linear-gradient(
+    112deg,
+    var(--sp-dark-primary) 0%,
+    color-mix(in srgb, var(--sp-dark-secondary) 78%, #18251F) 100%
+  ) !important;
+}
+.dark #contentViewport .lesson-hero .lesson-hero-kicker {
+  color:#F5E8D8 !important;
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.18);
+}
+.dark #contentViewport .lesson-hero .lesson-title-de {
+  color:#F4D2B8 !important;
+  -webkit-text-fill-color:#F4D2B8 !important;
+}
+.dark #contentViewport .lesson-hero .lesson-title-ar {
+  color:#C6E8D5 !important;
+}
