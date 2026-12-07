@@ -3625,54 +3625,135 @@ Antwort: A"
       `;
       }
 
-      // Convert Latin/German runs inside Arabic HTML into isolated LTR runs.
-      // This fixes mixed-direction text without changing the stored lesson data.
+      // Isolate Arabic and Latin runs in mixed-language text without
+      // changing, translating, correcting, or reordering the stored wording.
+      function getStrongTextDirection(char) {
+        if (/\\p{Script=Arabic}/u.test(char)) return "rtl";
+        if (/\\p{Script=Latin}/u.test(char)) return "ltr";
+        return null;
+      }
+
+      function firstStrongTextDirection(value) {
+        for (const char of String(value || "")) {
+          const direction = getStrongTextDirection(char);
+          if (direction) return direction;
+        }
+        return "ltr";
+      }
+
+      function isolateMixedDirectionTextNode(node) {
+        if (!node || node.nodeType !== Node.TEXT_NODE || !node.parentElement)
+          return;
+        const parent = node.parentElement;
+        if (parent.closest("bdi, code, pre, script, style, textarea, input, select, option"))
+          return;
+
+        const value = node.nodeValue || "";
+        const hasArabic = /\\p{Script=Arabic}/u.test(value);
+        const hasLatin = /\\p{Script=Latin}/u.test(value);
+        if (!hasArabic && !hasLatin) return;
+
+        const explicit = parent.closest('[dir="rtl"], [dir="ltr"], [dir="auto"]');
+        let baseDirection =
+          explicit && explicit.getAttribute("dir") !== "auto"
+            ? explicit.getAttribute("dir")
+            : null;
+        if (!baseDirection) {
+          const context = parent.closest(".mixed-content, .ar-text, .de-text");
+          if (context) {
+            if (context.getAttribute("dir") === "auto")
+              baseDirection = firstStrongTextDirection(value);
+            else
+              baseDirection = context.classList.contains("de-text") ? "ltr" : "rtl";
+          } else {
+            baseDirection = firstStrongTextDirection(value);
+          }
+        }
+
+        const groups = [];
+        let currentDirection = null;
+        let currentText = "";
+        let leadingNeutral = "";
+        for (const char of value) {
+          const direction = getStrongTextDirection(char);
+          if (!direction) {
+            if (currentDirection) currentText += char;
+            else leadingNeutral += char;
+            continue;
+          }
+          if (!currentDirection) {
+            currentDirection = direction;
+            currentText = leadingNeutral + char;
+            leadingNeutral = "";
+          } else if (direction === currentDirection) {
+            currentText += char;
+          } else {
+            groups.push({ direction: currentDirection, text: currentText });
+            currentDirection = direction;
+            currentText = char;
+          }
+        }
+        if (currentDirection)
+          groups.push({ direction: currentDirection, text: currentText });
+        if (!groups.length) return;
+
+        const fragment = document.createDocumentFragment();
+        groups.forEach((group) => {
+          if (group.direction === baseDirection) {
+            fragment.appendChild(document.createTextNode(group.text));
+          } else {
+            const bdi = document.createElement("bdi");
+            bdi.setAttribute("dir", group.direction);
+            bdi.className = group.direction === "rtl" ? "mixed-rtl" : "mixed-ltr";
+            bdi.textContent = group.text;
+            fragment.appendChild(bdi);
+          }
+        });
+        node.parentNode.replaceChild(fragment, node);
+      }
+
+      function normalizeMixedDirectionSubtree(root) {
+        if (!root) return;
+        if (root.nodeType === Node.TEXT_NODE) {
+          isolateMixedDirectionTextNode(root);
+          return;
+        }
+        if (
+          root.nodeType === Node.ELEMENT_NODE &&
+          root.matches &&
+          root.matches("bdi, code, pre, script, style, textarea, input, select, option")
+        )
+          return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(isolateMixedDirectionTextNode);
+      }
+
+      let mixedDirectionObserverInstalled = false;
+      function installMixedDirectionObserver() {
+        const viewport = document.getElementById("contentViewport");
+        if (!viewport || mixedDirectionObserverInstalled) return;
+        mixedDirectionObserverInstalled = true;
+        normalizeMixedDirectionSubtree(viewport);
+        const observer = new MutationObserver((records) => {
+          records.forEach((record) => {
+            if (record.type === "characterData")
+              isolateMixedDirectionTextNode(record.target);
+            record.addedNodes.forEach((node) => normalizeMixedDirectionSubtree(node));
+          });
+        });
+        observer.observe(viewport, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+      }
+
       function renderMixedDirection(rawHtml) {
         const template = document.createElement("template");
         template.innerHTML = String(rawHtml ?? "");
-        const walker = document.createTreeWalker(
-          template.content,
-          NodeFilter.SHOW_TEXT,
-        );
-        const textNodes = [];
-        while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-        const latinRun =
-          /\(?[\p{Script=Latin}\p{N}]+(?:[ \t]+[\p{Script=Latin}\p{N}]+)*(?:[.,;:!?\/+-][\p{Script=Latin}\p{N}]+)*(?:\+)?\)?/gu;
-        textNodes.forEach((node) => {
-          const parent = node.parentElement;
-          if (
-            !parent ||
-            parent.closest("bdi, .de-text, code, pre, script, style")
-          )
-            return;
-          const value = node.nodeValue;
-          latinRun.lastIndex = 0;
-          let match;
-          let lastIndex = 0;
-          const fragment = document.createDocumentFragment();
-          let changed = false;
-          while ((match = latinRun.exec(value)) !== null) {
-            if (match.index > lastIndex)
-              fragment.appendChild(
-                document.createTextNode(value.slice(lastIndex, match.index)),
-              );
-            const bdi = document.createElement("bdi");
-            bdi.setAttribute("dir", "ltr");
-            bdi.className = "mixed-ltr";
-            bdi.textContent = match[0];
-            fragment.appendChild(bdi);
-            lastIndex = match.index + match[0].length;
-            changed = true;
-          }
-          if (changed) {
-            if (lastIndex < value.length)
-              fragment.appendChild(
-                document.createTextNode(value.slice(lastIndex)),
-              );
-            node.parentNode.replaceChild(fragment, node);
-          }
-        });
+        normalizeMixedDirectionSubtree(template.content);
         return template.innerHTML;
       }
 
@@ -7966,6 +8047,7 @@ var A2_ADMIN_MENU = (function () {
     })();
 
       async function initApp() {
+        installMixedDirectionObserver();
         moveAccountActionsIntoSidebar();
         document.title = SITE_CONFIG.TITLE;
         document.getElementById("siteTitle").textContent = SITE_CONFIG.TITLE;
