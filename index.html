@@ -480,7 +480,33 @@
       }
     </style>
     <!-- TOP HEADER BAR -->
-  </head>
+  <style>
+    /* Keep table columns LTR while preserving bidi rendering inside Arabic cells. */
+    #contentViewport table, #printContent table { direction: ltr !important; }
+    #contentViewport table th, #contentViewport table td,
+    #printContent table th, #printContent table td {
+      direction: ltr !important;
+      unicode-bidi: plaintext !important;
+    }
+    #contentViewport table th, #printContent table th {
+      direction: ltr !important;
+      text-align: left !important;
+    }
+    @media print {
+      #printContent .grammar-rule-de-box {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+      }
+      #printContent table { direction: ltr !important; }
+      #printContent table th, #printContent table td {
+        direction: ltr !important;
+        unicode-bidi: plaintext !important;
+      }
+      #printContent table th { text-align: left !important; }
+    }
+</style>
+</head>
 
   <body>
     <header
@@ -3684,10 +3710,10 @@ Antwort: A"
             const tableHTML = rule.table
               ? `
           <div class="my-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <table class="w-full text-xs sm:text-sm de-text border-collapse">
+            <table dir="ltr" class="w-full text-xs sm:text-sm de-text border-collapse grammar-rule-table">
               <thead>
                 <tr class="bg-brand-800 text-white">
-                  ${rule.table.headers.map((h) => `<th class="p-3 font-bold border border-brand-700">${h}</th>`).join("")}
+                  ${rule.table.headers.map((h) => `<th dir="ltr" lang="de" class="p-3 font-bold border border-brand-700">${h}</th>`).join("")}
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
@@ -3695,7 +3721,7 @@ Antwort: A"
                   .map(
                     (r, rIdx) => `
                   <tr class="${rIdx % 2 === 0 ? "bg-white dark:bg-slate-800" : "bg-slate-50 dark:bg-slate-800/60"}">
-                    ${r.map((cell, cIdx) => `<td class="p-3 border border-slate-200 dark:border-slate-700 whitespace-pre-line ${cIdx === 0 ? "font-bold text-brand-800 dark:text-amber-400" : ""}">${cell}</td>`).join("")}
+                    ${r.map((cell, cIdx) => `<td dir="ltr" class="p-3 border border-slate-200 dark:border-slate-700 whitespace-pre-line ${cIdx === 0 ? "font-bold text-brand-800 dark:text-amber-400" : ""}">${cell}</td>`).join("")}
                   </tr>
                 `,
                   )
@@ -3733,7 +3759,7 @@ Antwort: A"
             ${
               rule.deExplanation
                 ? `
-              <div class="print-keep-together p-3.5 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border-l-4 border-brand-700 de-text text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+              <div class="print-keep-together grammar-rule-de-box p-3.5 rounded-xl bg-blue-50/70 dark:bg-slate-900/80 border-l-4 border-brand-700 de-text text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
                 <span class="font-extrabold text-brand-800 dark:text-blue-400 block mb-1"><i class="fa-solid fa-circle-info mr-1"></i>Grammatikregel (Deutsch):</span>
                 ${rule.deExplanation}
               </div>
