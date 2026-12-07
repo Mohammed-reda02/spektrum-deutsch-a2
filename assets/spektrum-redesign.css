@@ -2553,4 +2553,19 @@ header.no-print #siteBadge {
     page-break-inside: avoid !important;
   }
 }
+/* The German Grammatikregel explanation box should be easier to read. */
+#contentViewport .grammar-rule-card .grammatikregel-box {
+  font-size: .98rem !important;
+  line-height: 1.8 !important;
+  padding: 1rem 1.1rem !important;
+}
+#contentViewport .grammar-rule-card .grammatikregel-box > span {
+  font-size: 1rem !important;
+}
+@media print {
+  #printContent .grammatikregel-box {
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+  }
+}
 
