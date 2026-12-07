@@ -2200,3 +2200,59 @@ header.no-print button[onclick="toggleSidebar()"] {
 .dark .gold-highlight {
   color:var(--sp-dark-premium) !important;
 }
+
+
+/* User-requested palette balance and coordinated header controls. */
+:root {
+  /* Swap the page and reading-surface neutrals: the former card/menu tone
+     becomes the site canvas, while cards and navigation use the lighter tone. */
+  --sp-page: #F5F0EB;
+  --sp-surface: #FDFBF7;
+  --sp-paper: #F5F0EB;
+}
+html, body,
+#mainWorkspace, #mainContentShell, #mainContentArea {
+  background: var(--sp-page) !important;
+}
+#sidebarNav,
+#sidebarAccountActions,
+#sidebarFooter,
+#contentViewport .book-page,
+#contentViewport .bg-white,
+#contentViewport .bg-slate-50,
+#contentViewport .bg-slate-100,
+#contentViewport .overflow-hidden.bg-white,
+#contentViewport .grammar-rule-card,
+.exam-index-card,
+.redesign-chapter-title,
+.redesign-exam-link {
+  background: var(--sp-surface) !important;
+}
+
+/* Visit counter uses the same treatment as the dark-mode control. */
+header.no-print #visitCounterBadge {
+  background: rgba(255,255,255,.12) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+}
+header.no-print #visitCounterBadge i {
+  color: #FFFFFF !important;
+}
+
+/* The header menu control is highlighted with the selected champagne gold. */
+header.no-print button[onclick="toggleSidebar()"] {
+  background: var(--sp-premium) !important;
+  border-color: var(--sp-premium) !important;
+  color: var(--sp-primary) !important;
+}
+header.no-print button[onclick="toggleSidebar()"] i {
+  color: var(--sp-primary) !important;
+}
+.dark header.no-print button[onclick="toggleSidebar()"] {
+  background: var(--sp-dark-premium) !important;
+  border-color: var(--sp-dark-premium) !important;
+  color: #211719 !important;
+}
+.dark header.no-print button[onclick="toggleSidebar()"] i {
+  color: #211719 !important;
+}
