@@ -1542,8 +1542,8 @@ header.no-print #siteBadge {
 :root {
   --sp-primary: #5E1D24;
   --sp-secondary: #1E4D3B;
-  --sp-page: #FDFBF7;
-  --sp-surface: #F5F0EB;
+  --sp-page: #F5F0EB;
+  --sp-surface: #FDFBF7;
   --sp-text: #231C1D;
   --sp-primary-soft: #F1E5E3;
   --sp-secondary-soft: #E8F0EB;
@@ -1850,6 +1850,9 @@ header.no-print #themeIcon { color:#FFFFFF !important; }
     flex:0 0 38px !important;
     margin-right:2px !important;
   }
+  /* Keep the desktop-only collapse control out of the phone header.
+     The original HTML hamburger above is the single mobile menu button. */
+  #desktopSidebarToggle { display:none !important; }
   header.no-print #siteTitle { font-size:14px !important; white-space:nowrap !important; }
   header.no-print #siteLogo { width:34px !important; height:34px !important; }
   header.no-print button:has(#themeIcon) {
