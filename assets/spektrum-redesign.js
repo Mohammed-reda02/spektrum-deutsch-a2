@@ -1,7 +1,7 @@
 
 (function () {
   const $ = (id) => document.getElementById(id);
-  const isMobile = () => window.matchMedia("(max-width: 1023px)").matches;
+  const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
 
   function navButton(label, icon, action, extra = "") {
     const b = document.createElement("button");
@@ -106,14 +106,15 @@
       const structures = Array.isArray(chapter.structures) ? chapter.structures.length : 0;
       const dialogues = Array.isArray(chapter.dialogues) ? chapter.dialogues.length : 0;
       [
-        ["Grammatik", rules, "fa-scale-balanced"],
-        ["Redemittel", structures, "fa-comments"],
-        ["Dialoge", dialogues, "fa-message"]
-      ].forEach(([label, count, icon]) => {
+        ["G" + rules, "fa-scale-balanced", "Grammatik: " + rules],
+        ["R" + structures, "fa-comments", "Redemittel: " + structures],
+        ["Dialoge: " + dialogues, "fa-message", "Dialoge: " + dialogues]
+      ].forEach(([label, icon, description]) => {
         const metric = document.createElement("span");
         metric.className = "redesign-chapter-metric";
-        metric.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><span>' +
-          label + ': <strong>' + count + '</strong></span>';
+        metric.setAttribute("aria-label", description);
+        metric.title = description;
+        metric.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><strong>' + label + '</strong>';
         topics.appendChild(metric);
       });
       card.appendChild(topics);
