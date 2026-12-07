@@ -325,17 +325,13 @@
     const scroller = $("mainContentArea");
     if (scroller) {
       let last = scroller.scrollTop;
-      let showTimer = 0;
       scroller.addEventListener("scroll", () => {
-        if (!isMobile() || document.body.classList.contains("spektrum-embedded") ||
-            document.body.classList.contains("dock-menu-open")) return;
+        if (!isMobile() || document.body.classList.contains("dock-menu-open")) return;
         const current = scroller.scrollTop;
         const delta = current - last;
         if (current < 30 || delta < -3) dock.classList.remove("dock-hidden");
         else if (delta > 5 && current > 70) dock.classList.add("dock-hidden");
         last = current;
-        window.clearTimeout(showTimer);
-        showTimer = window.setTimeout(() => dock.classList.remove("dock-hidden"), 850);
       }, { passive: true });
     }
   }
