@@ -2569,3 +2569,151 @@ header.no-print #siteBadge {
   }
 }
 
+
+
+/* === Live lesson UI refinements: mixed Arabic/German, explanation, Satzbau, shortcuts and search === */
+/* Keep embedded German phrases as inline LTR runs inside Arabic paragraphs. */
+#contentViewport .mixed-content {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+#contentViewport .mixed-content bdi,
+#contentViewport .mixed-content bdi.mixed-ltr,
+#contentViewport .mixed-content .mixed-ltr {
+  display: inline;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: normal;
+  vertical-align: baseline;
+}
+
+/* Explanation: its own muted-green surface, clearly different from Grammatikregel. */
+#contentViewport .grammar-explanation-card {
+  background: #EAF3EF !important;
+  color: #203A32 !important;
+  border: 1px solid #B9D2C8 !important;
+  border-right: 5px solid #397565 !important;
+}
+#contentViewport .grammar-explanation-card .grammar-explanation-label {
+  color: #286251 !important;
+}
+.dark #contentViewport .grammar-explanation-card {
+  background: #202F2B !important;
+  color: #E5F1EC !important;
+  border-color: #45685D !important;
+  border-right-color: #78A996 !important;
+}
+.dark #contentViewport .grammar-explanation-card .grammar-explanation-label {
+  color: #A9D5C4 !important;
+}
+
+/* Satzbau: a separate cool-blue panel, with matching rounded token outlines. */
+#contentViewport .satzbau-card {
+  background: #EEF2FA !important;
+  border-color: #C8D3E6 !important;
+  color: #26364D !important;
+}
+.dark #contentViewport .satzbau-card {
+  background: #252E3D !important;
+  border-color: #46566F !important;
+  color: #E6EDF8 !important;
+}
+#contentViewport .satzbau-card .satzbau-example-token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .18rem .55rem;
+  border: 1.5px solid currentColor;
+  border-radius: .65rem;
+  font-weight: 800;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+#contentViewport .satzbau-card .satzbau-example-token.sb-tok-1 {
+  color: #8F4338 !important;
+  background: #F8EAE7;
+  border-color: #8F4338;
+}
+#contentViewport .satzbau-card .satzbau-example-token.sb-tok-2 {
+  color: #0F766E !important;
+  background: #E5F2EE;
+  border-color: #0F766E;
+}
+#contentViewport .satzbau-card .satzbau-example-token.sb-tok-3 {
+  color: #2563EB !important;
+  background: #EAF1FE;
+  border-color: #2563EB;
+}
+#contentViewport .satzbau-card .satzbau-example-token.sb-tok-4 {
+  color: #7C3AED !important;
+  background: #F1EBFC;
+  border-color: #7C3AED;
+}
+.dark #contentViewport .satzbau-card .satzbau-example-token.sb-tok-1 {
+  color: #FDBAAB !important; background: #482D31; border-color: #D58B7C;
+}
+.dark #contentViewport .satzbau-card .satzbau-example-token.sb-tok-2 {
+  color: #8DD4C3 !important; background: #203D38; border-color: #65B7A2;
+}
+.dark #contentViewport .satzbau-card .satzbau-example-token.sb-tok-3 {
+  color: #A9C7FF !important; background: #263B5D; border-color: #7EA8F5;
+}
+.dark #contentViewport .satzbau-card .satzbau-example-token.sb-tok-4 {
+  color: #D0B7FF !important; background: #392D53; border-color: #B69AEF;
+}
+
+/* Keep each German token and its Arabic meaning together on one line. */
+#contentViewport .satzbau-part-legend {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .4rem;
+  white-space: nowrap;
+  max-width: 100%;
+}
+#contentViewport .satzbau-part-legend .satzbau-part-label {
+  white-space: nowrap;
+}
+
+/* The rule-level Shortcut panel grows only to the height of its own content. */
+#contentViewport .rule-shortcut-card,
+#contentViewport .shortcut-card {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start;
+}
+#contentViewport .rule-shortcut-card > div:last-child,
+#contentViewport .rule-shortcut-card .mixed-content {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* Center the global search field in the visible site header on desktop/tablet. */
+@media (min-width: 768px) {
+  header.no-print #globalSearchContainer {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(360px, 30vw) !important;
+    max-width: 360px !important;
+    margin: 0 !important;
+    z-index: 2;
+  }
+}
+@media (max-width: 767px) {
+  header.no-print #globalSearchContainer {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+}
