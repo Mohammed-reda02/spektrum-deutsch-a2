@@ -12,15 +12,18 @@
     return b;
   }
 
+  function closeGuestSidebar() {
+    if (!isMobile()) return;
+    const sidebar = $("sidebarNav");
+    if (sidebar && !sidebar.classList.contains("-translate-x-full") && typeof window.toggleSidebar === "function") {
+      window.toggleSidebar();
+    }
+  }
+
   function go(mode) {
     if (typeof window.switchViewMode === "function") window.switchViewMode(mode);
     closeMenus();
-    if (isMobile()) {
-      const sidebar = $("sidebarNav");
-      if (sidebar && !sidebar.classList.contains("-translate-x-full") && typeof window.toggleSidebar === "function") {
-        window.toggleSidebar();
-      }
-    }
+    closeGuestSidebar();
   }
 
   function updateThemeIcons() {
@@ -344,6 +347,7 @@
       section.appendChild(grid);
       viewport.replaceChildren(section);
       closeMenus();
+      closeGuestSidebar();
       const scroller = $("mainContentArea");
       if (scroller) scroller.scrollTop = 0;
     };
