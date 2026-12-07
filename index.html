@@ -584,6 +584,16 @@
             <i id="themeIcon" class="fa-solid fa-moon"></i>
           </button>
           <button
+            id="mobileSearchTrigger"
+            type="button"
+            onclick="openMobileSearch()"
+            class="w-10 h-10 rounded-xl bg-brand-700 hover:bg-brand-600 text-white flex items-center justify-center shadow transition"
+            title="Suche öffnen"
+            aria-label="Suche öffnen"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <button
             id="loginBtn"
             type="button"
             onclick="window.CLOUD_SYNC?.login()"
@@ -797,6 +807,35 @@
         </div>
       </div>
     </header>
+
+    <!-- Mobile search dialog -->
+    <div
+      id="mobileSearchModal"
+      class="hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mobileSearchTitle"
+      onclick="if(event.target === this) closeMobileSearch()"
+    >
+      <div id="mobileSearchPanel">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 id="mobileSearchTitle" class="font-bold text-base">Suche</h2>
+          <button type="button" onclick="closeMobileSearch()" class="w-9 h-9 rounded-lg flex items-center justify-center" aria-label="Schließen">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input
+            id="mobileSearchInput"
+            type="search"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="Nach Grammatik, Redemitteln oder Dialogen suchen..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
 
     <!-- MAIN WORKSPACE -->
     <div id="mainWorkspace" class="flex-1 min-h-0 w-full max-w-none mx-0 flex relative overflow-hidden">
@@ -5207,10 +5246,34 @@ Antwort: A"
       `;
       }
 
+      function openMobileSearch() {
+        const modal = document.getElementById("mobileSearchModal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        document.body.classList.add("mobile-search-open");
+        const input = document.getElementById("mobileSearchInput");
+        if (input) {
+          input.value = document.getElementById("globalSearchInput")?.value || "";
+          window.requestAnimationFrame(() => input.focus());
+        }
+      }
+
+      function closeMobileSearch() {
+        document.getElementById("mobileSearchModal")?.classList.add("hidden");
+        document.body.classList.remove("mobile-search-open");
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeMobileSearch();
+      });
+
       function clearGlobalSearch() {
         const input = document.getElementById("globalSearchInput");
+        const mobileInput = document.getElementById("mobileSearchInput");
         if (input) input.value = "";
-        document.getElementById("clearSearchBtn").classList.add("hidden");
+        if (mobileInput) mobileInput.value = "";
+        document.getElementById("clearSearchBtn")?.classList.add("hidden");
+        closeMobileSearch();
         switchViewMode(currentViewMode, true);
       }
 
@@ -5347,6 +5410,67 @@ Antwort: A"
       #printContent .redemittel-print-row, #printContent .redemittel-print-row > td { break-inside: avoid-page !important; page-break-inside: avoid !important; }
       #printContent .dialogue-print-card { display: block !important; overflow: visible !important; }
       #printContent .book-page { box-shadow: none !important; }
+    }
+  </style>
+  <style>
+    /* Mobile-only header search dialog and compact branding. */
+    #mobileSearchTrigger { display: none !important; }
+    #mobileSearchModal {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 14px 18px;
+      background: rgba(15, 23, 42, .58);
+      backdrop-filter: blur(5px);
+    }
+    #mobileSearchModal.hidden { display: none !important; }
+    #mobileSearchPanel {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 7vh;
+      padding: 16px;
+      border-radius: 18px;
+      background: #FDFBF7;
+      color: #292124;
+      box-shadow: 0 18px 60px rgba(0,0,0,.24);
+    }
+    #mobileSearchPanel input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 42px 10px 42px;
+      border-radius: 12px;
+      border: 1px solid #d6c9c4;
+      background: #fff;
+      color: #292124;
+      outline: none;
+    }
+    #mobileSearchPanel input:focus {
+      border-color: #A85548;
+      box-shadow: 0 0 0 3px rgba(168,85,72,.16);
+    }
+    .dark #mobileSearchPanel {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+    .dark #mobileSearchPanel input {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+    @media (max-width: 767px) {
+      header.no-print #globalSearchContainer { display: none !important; }
+      header.no-print #siteTitle { display: none !important; }
+      header.no-print #mobileSearchTrigger {
+        display: inline-flex !important;
+        width: 38px !important;
+        height: 38px !important;
+        flex: 0 0 38px !important;
+        margin-left: 0 !important;
+      }
+      header.no-print button:has(#themeIcon) { margin-left: auto !important; }
     }
   </style>
 </head>
