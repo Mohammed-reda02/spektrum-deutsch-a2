@@ -4031,7 +4031,7 @@ Antwort: A"
 
         return `
         <article id="chapterRenderRoot_${ch.id}" ${isEditMode ? 'contenteditable="true"' : ""} class="${includePageBreak ? "print-page-break" : ""} space-y-6">
-          <div class="book-page lesson-hero rounded-3xl p-6 sm:p-8 shadow-lg">
+          <div class="book-page lesson-hero print-lesson-cover rounded-3xl p-6 sm:p-8 shadow-lg">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="lesson-hero-kicker text-xs font-extrabold uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL} • ${ch.code}</span>
               <div class="flex items-center gap-2">
@@ -5337,22 +5337,13 @@ Antwort: A"
         };
         let printTitle = "SPEKTRUM DEUTSCH A2+";
         let printMarkup = "";
-        const makePrintCover = (chapter) => `
-          <section class="print-cover">
-            <div class="print-cover-inner">
-              <div class="print-cover-kicker">${escapeA2Html(SITE_CONFIG.HERO_LABEL || "Spektrum Deutsch A2+")} · ${escapeA2Html(chapter.code || "")}</div>
-              <h1>${escapeA2Html(chapter.titleDe || chapter.title || "Lektion")}</h1>
-              ${chapter.titleAr ? `<h2 lang="ar" dir="rtl">${escapeA2Html(chapter.titleAr)}</h2>` : ""}
-            </div>
-          </section>
-        `;
 
         try {
           if (mode === "book") {
             if (isChapterIndexView) {
               printTitle += " – Gesamtbuch";
               printMarkup = bookData.map((chapter) =>
-                makePrintCover(chapter) + buildChapterHTML(chapter, false)
+                buildChapterHTML(chapter, false)
               ).join("");
             } else {
               const chapter = bookData.find((item) => item.id === currentChapterId);
@@ -5361,7 +5352,7 @@ Antwort: A"
                 return;
               }
               printTitle += " – " + (chapter.title || chapter.titleDe || chapter.code || "Kapitel");
-              printMarkup = makePrintCover(chapter) + buildChapterHTML(chapter, false);
+              printMarkup = buildChapterHTML(chapter, false);
             }
           } else if (mode === "appendix") {
             appendixFilter = "ALL";
@@ -5533,20 +5524,91 @@ Antwort: A"
       #printContent th, #printContent td { vertical-align: top !important; }
       #printContent .dialogue-print-card { display: block !important; overflow: visible !important; }
 
-      /* Keep the lesson cover identical to the live lesson-title palette. */
-      #printContent .lesson-hero .lesson-title-de,
-      #printContent .lesson-hero .lesson-title-ar { display: none !important; }
-      #printContent .book-page,
-      #printContent .grammar-rule-card { box-shadow: none !important; }
-
-      /* Match the live Erklärung panel instead of the former print-only palette. */
-      #printContent .grammar-explanation-card {
-        background: #EAF3EF !important; color: #203A32 !important;
-        border: 1px solid #B9D2C8 !important; border-right: 5px solid #397565 !important;
+      /* Use the actual lesson-title rectangle as the printed chapter cover. */
+      #printContent .print-lesson-cover {
+        box-sizing: border-box !important;
+        min-height: 273mm !important;
+        margin: -12mm -12mm 0 !important;
+        padding: 22mm 18mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        break-before: page !important;
+        page-break-before: always !important;
+        break-after: page !important;
+        page-break-after: always !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      #printContent .grammar-explanation-card .grammar-explanation-label { color: #286251 !important; }
+      #printContent article:first-child .print-lesson-cover {
+        break-before: auto !important;
+        page-break-before: auto !important;
+      }
+      #printContent .print-lesson-cover .lesson-title-de,
+      #printContent .print-lesson-cover .lesson-title-ar {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+      }
+      #printContent .print-lesson-cover .lesson-title-de {
+        font-size: 36pt !important;
+        line-height: 1.35 !important;
+        margin-top: .8rem !important;
+      }
+      #printContent .print-lesson-cover .lesson-title-ar {
+        font-size: 28pt !important;
+        line-height: 1.6 !important;
+        margin-top: .35rem !important;
+      }
+      /* Supporting introduction and curriculum keep their natural RTL/LTR alignment. */
+      #printContent .print-lesson-cover .chapter-description {
+        text-align: start !important;
+        font-size: 12pt !important;
+        line-height: 1.9 !important;
+      }
+      #printContent .print-lesson-cover .lesson-hero-kicker { font-size: 12pt !important; }
+      #printContent .print-lesson-cover .chapter-curriculum { font-size: 11pt !important; }
+
+      /* Rule cards blend into the white page; their content remains grouped. */
+      #printContent .grammar-rule-card,
+      #printContent .grammar-rule-card .grammatikregel-box,
+      #printContent .grammar-rule-card .grammar-explanation-card {
+        background: #FFFFFF !important;
+        color: #171717 !important;
+      }
+      #printContent .grammar-rule-card { box-shadow: none !important; }
+      #printContent .grammar-rule-card .grammatikregel-box {
+        border-color: #D8DDE3 !important;
+        border-left-color: #8F4338 !important;
+      }
+      #printContent .grammar-rule-card .grammar-explanation-card {
+        border: 1px solid #E1E5E9 !important;
+        border-right: 4px solid #397565 !important;
+      }
+      #printContent .grammar-rule-card .grammar-explanation-card .grammar-explanation-label {
+        color: #286251 !important;
+      }
+
+      /* No artificial gap between consecutive grammar rules. */
+      #printContent .space-y-6 > .grammar-rule-card {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* Center table content by default for a cleaner printed reference. */
+      #printContent table th,
+      #printContent table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+      }
+      #printContent table {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
       #printContent .grammatikregel-box {
-        font-size: .98rem !important; line-height: 1.8 !important;
+        font-size: .98rem !important;
+        line-height: 1.8 !important;
         padding: 1rem 1.1rem !important;
       }
     }
