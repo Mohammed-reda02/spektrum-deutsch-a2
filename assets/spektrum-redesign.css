@@ -1285,3 +1285,26 @@ header #themeIcon { color:#FCD34D !important; }
   #mainContentShell { min-width:0 !important; flex:1 1 auto !important; }
   #redesignMobileDock, #redesignMobileMenu { display:none !important; }
 }
+
+/* Restore the original grammar heading colors from the main branch.
+   Arabic rule title: brand-800 (#73332A).
+   German rule title: Tailwind teal-700 (#0F766E).
+   Keep the original dark-mode amber/teal colors as well. */
+#contentViewport .grammar-rule-card .grammar-rule-title-ar {
+  color: #73332A !important;
+}
+#contentViewport .grammar-rule-card .grammar-rule-title-de {
+  color: #0F766E !important;
+}
+#contentViewport .grammar-rule-card .grammar-rule-title-group > span {
+  background-color: #0D9488 !important;
+}
+.dark #contentViewport .grammar-rule-card .grammar-rule-title-ar {
+  color: #FBBF24 !important;
+}
+.dark #contentViewport .grammar-rule-card .grammar-rule-title-de {
+  color: #2DD4BF !important;
+}
+.dark #contentViewport .grammar-rule-card .grammar-rule-title-group > span {
+  background-color: #0D9488 !important;
+}
