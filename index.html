@@ -16,7 +16,7 @@
         COUNTER_KEY: "visits-a2v1",
       };
     </script>
-    <title>SPEKTRUM DEUTSCH A1+</title>
+    <title>SPEKTRUM DEUTSCH A2+</title>
     <link rel="icon" type="image/png" href="/icon-12.png" />
     <!-- Tailwind CSS -->
     <script>
@@ -480,6 +480,7 @@
       }
     </style>
     <!-- TOP HEADER BAR -->
+      <link rel="stylesheet" href="assets/spektrum-redesign.css" />
   </head>
 
   <body>
@@ -3349,6 +3350,8 @@ Antwort: A"
         const cardsHtml = chapters
           .map((ch) => {
             const rules = Array.isArray(ch.rules) ? ch.rules : [];
+            const structuresCount = Array.isArray(ch.structures) ? ch.structures.length : 0;
+            const dialoguesCount = Array.isArray(ch.dialogues) ? ch.dialogues.length : 0;
             const rulesListHtml = rules.length
               ? rules
                   .map(
@@ -3382,7 +3385,7 @@ Antwort: A"
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2.5 min-w-0">
                 <span class="px-2.5 py-1 rounded-lg bg-brand-800 text-white text-xs font-extrabold shrink-0">${escapeA2Html(ch.code || "")}</span>
-                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white de-text">${escapeA2Html(ch.titleDe || "")}</h3>
+                <h3 class="sp-gradient-heading font-extrabold text-base sm:text-lg de-text">${escapeA2Html(ch.titleDe || "")}</h3>
                 ${ch.titleAr ? `<span class="text-xs sm:text-sm font-bold text-brand-700 dark:text-amber-300 ar-text">(${escapeA2Html(ch.titleAr)})</span>` : ""}
               </div>
               <button type="button" onclick="openChapterFromA2Index('${escapeA2Attr(ch.id)}')"
@@ -3398,6 +3401,7 @@ Antwort: A"
                 <span>${escapeA2Html(ch.curriculumTopics)}</span>
               </div>
             ` : ""}
+            <div class="flex flex-wrap gap-2 text-[11px] font-extrabold"><span class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-100">Grammatik: ${rules.length}</span><span class="px-2.5 py-1.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-100">Redemittel: ${structuresCount}</span><span class="px-2.5 py-1.5 rounded-lg bg-pink-50 text-rose-800 border border-pink-100">Dialoge: ${dialoguesCount}</span></div>
             <div class="pt-3 border-t border-slate-100 dark:border-slate-700/70 space-y-2.5">
               <div class="text-xs font-extrabold text-slate-500 dark:text-slate-400">القواعد المشروحة (${rules.length}):</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 w-full">
@@ -3414,8 +3418,8 @@ Antwort: A"
           ${window.SPEKTRUM_AUTH_STATE === "SIGNED_OUT" ? renderPublicNav() : ""}
           <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Kapitel- und Grammatikübersicht – A1+</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Wählen Sie ein Kapitel aus, um die Grammatikregeln, Dialoge, Redemittel und Übungen anzuzeigen.</p>
+              <h2 class="sp-gradient-heading font-extrabold text-xl sm:text-2xl">Lektionen – Grammatikübersicht</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Wählen Sie eine Lektion aus, um Grammatik, Redemittel und Dialoge zu öffnen.</p>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">
               ${chapters.length} فصول
@@ -3539,7 +3543,7 @@ Antwort: A"
           {
             mode: "dialogues",
             icon: "fa-comments",
-            color: "emerald",
+            color: "dialogues",
             title: "Dialoge",
             desc: "Alltagsdialoge zum Lesen und Üben.",
             count: `${totalDialogues} Dialoge`,
@@ -3572,11 +3576,13 @@ Antwort: A"
 
         const badgeCls = {
           brand:
-            "bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-emerald-300",
+            "bg-brand-100 text-brand-800 dark:bg-transparent dark:text-emerald-300",
           orange:
-            "bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300",
+            "bg-orange-100 text-orange-800 dark:bg-transparent dark:text-orange-300",
           emerald:
             "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+          dialogues:
+            "bg-emerald-100 text-emerald-800 dark:bg-transparent dark:text-emerald-300",
           purple:
             "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300",
           amber:
@@ -3586,9 +3592,8 @@ Antwort: A"
         viewport.innerHTML = `
         <div class="space-y-6">
           ${window.SPEKTRUM_AUTH_STATE === "SIGNED_OUT" ? renderPublicNav() : ""}
-          <div class="book-page bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
-            <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL}</span>
-            <h1 class="de-text text-2xl sm:text-3xl font-extrabold mt-3">${SITE_CONFIG.TITLE}</h1>
+          <div class="book-page chapter-hero rounded-3xl p-6 sm:p-8 shadow-lg">
+            <h1 class="home-book-title de-text text-2xl sm:text-3xl font-extrabold">${SITE_CONFIG.TITLE}</h1>
             <p class="text-xs sm:text-sm text-emerald-100 mt-1">${SITE_CONFIG.SUBTITLE}</p>
           </div>
 
@@ -3720,11 +3725,11 @@ Antwort: A"
             return `
           <section class="grammar-rule-card book-page rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
             <div class="grammar-rule-heading flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
-              <div class="flex items-center gap-2.5">
+              <div class="grammar-rule-title-group flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${rule.num}</span>
-                <div>
-                  <h3 class="font-extrabold text-base sm:text-lg text-brand-800 dark:text-amber-400">${rule.titleAr}</h3>
-                  <div class="de-text text-xs sm:text-sm font-bold text-teal-700 dark:text-teal-400">${rule.titleDe}</div>
+                <div class="grammar-rule-title-stack">
+                  <h3 class="grammar-rule-title-ar" dir="rtl" lang="ar">${renderMixedDirection(escapeA2Html(rule.titleAr || ""))}</h3>
+                  <div class="grammar-rule-title-de" dir="ltr" lang="de">${escapeA2Html(rule.titleDe || "")}</div>
                 </div>
               </div>
               ${PROGRESS_APP.renderBookmarkBtn(`rule:${ch.id}:${rIdx}`, { type: "rule", chapterId: ch.id, code: ch.code, title: rule.titleDe || rule.titleAr, subtitle: rule.titleAr || "" })}
@@ -3742,7 +3747,7 @@ Antwort: A"
             }
 
             <div class="print-keep-together mixed-content text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line" dir="rtl" lang="ar">
-              <strong class="text-teal-700 dark:text-teal-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong>
+              <strong class="grammar-explanation-label text-teal-700 dark:text-teal-400 block mb-1" dir="ltr" lang="de"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong>
               ${renderMixedDirection(rule.arExplanation)}
             </div>
 
@@ -3780,6 +3785,7 @@ Antwort: A"
                       verb: "sb-tok-2",
                       rest: "sb-tok-3",
                       extra: "sb-tok-4",
+                      "verb-final": "sb-tok-4",
                     };
                     const demo =
                       rule.satzbauDemo &&
@@ -3814,9 +3820,9 @@ Antwort: A"
           ${demo.parts
             .map(
               (p) => `
-            <span class="inline-flex items-center gap-1.5 text-xs bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span class="${p.cls}">${p.de}</span>
-              <span class="ar-text text-slate-600 dark:text-slate-300">= ${p.labelAr}</span>
+            <span class="satzbau-part-legend inline-flex items-center gap-1.5 text-xs bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span class="${p.cls}" dir="ltr" lang="de">${p.de}</span>
+              <span class="satzbau-part-label ar-text text-slate-600 dark:text-slate-300" dir="rtl" lang="ar">= ${escapeA2Html(p.labelAr)}</span>
             </span>
           `,
             )
@@ -3923,9 +3929,9 @@ Antwort: A"
 
         return `
         <article id="chapterRenderRoot_${ch.id}" ${isEditMode ? 'contenteditable="true"' : ""} class="${includePageBreak ? "print-page-break" : ""} space-y-6">
-          <div class="book-page bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <div class="book-page lesson-hero rounded-3xl p-6 sm:p-8 shadow-lg">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL} • ${ch.code}</span>
+              <span class="lesson-hero-kicker text-xs font-extrabold uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL} • ${ch.code}</span>
               <div class="flex items-center gap-2">
                 <button onclick="openChapterQuizDirectly('${ch.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-amber-300 flex items-center gap-1.5 transition">
                   <i class="fa-solid fa-circle-question"></i>
@@ -3937,10 +3943,10 @@ Antwort: A"
                 </button>
               </div>
             </div>
-            <h1 class="de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
-            <h2 class="ar-text text-lg sm:text-xl font-bold text-amber-300 mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
-            <p class="mixed-content text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || "")}</p>
-            <div class="mt-4 pt-3 border-t border-white/15 de-text text-xs text-blue-200" lang="de" dir="ltr">
+            <h1 class="lesson-title-de de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
+            <h2 class="lesson-title-ar ar-text text-lg sm:text-xl font-bold mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
+            <p class="chapter-description mixed-content text-xs sm:text-sm mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || "")}</p>
+            <div class="chapter-description chapter-curriculum mt-4 pt-3 border-t border-white/15 de-text text-xs" lang="de" dir="ltr">
               <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics || ""}
             </div>
           </div>
@@ -5355,7 +5361,7 @@ Antwort: A"
     });
     window.addEventListener("afterprint", function () { window.close(); });
   <\/script>
-</body>
+   </body>
 </html>`;
 
         try {
@@ -5557,11 +5563,12 @@ Antwort: A"
         const header = document.querySelector("header.no-print");
         const sidebarFooter = document.getElementById("sidebarFooter");
 
-        // In desktop layout (including a phone's browser Desktop view), the
-        // sidebar is part of the page layout, not a dismissible drawer.
-        // Keep it visible and restore the green header if either was hidden.
+        // On desktop, the original header menu button collapses/expands
+        // the sidebar. On mobile, the same button opens/closes the drawer.
         if (window.matchMedia("(min-width: 1024px)").matches) {
-          sidebar.classList.remove("-translate-x-full", "sidebar-shifted");
+          const collapsed = document.body.classList.toggle("redesign-sidebar-collapsed");
+          const menuButton = document.querySelector('header.no-print button[onclick="toggleSidebar()"]');
+          if (menuButton) menuButton.setAttribute("aria-expanded", String(!collapsed));
           backdrop.classList.add("hidden");
           if (header) header.classList.remove("header-hidden");
           if (sidebarFooter) sidebarFooter.classList.remove("sidebar-footer-hidden");
@@ -7515,12 +7522,9 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="switchViewMode('home')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">الرئيسية</button>
               <button type="button" onclick="switchViewMode('progress')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Mein Fortschritt</button>
-              <button type="button" onclick="switchViewMode('book')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Kapitel والفهرس</button>
-              <button type="button" onclick="switchViewMode('quiz')" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold"><i class="fa-solid fa-circle-question mr-1"></i>تجربة اختبار Kapitel 1</button>
+              <button type="button" onclick="switchViewMode('book')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Kapitel</button>
+              <button type="button" onclick="switchViewMode('quiz')" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold"><i class="fa-solid fa-circle-question mr-1"></i>تجربة اختبار Prüfung K1</button>
             </div>
-            <button type="button" onclick="window.CLOUD_SYNC?.login()" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-700 text-white text-xs font-extrabold">
-              <i class="fa-brands fa-google mr-1"></i> تسجيل الدخول
-            </button>
           </nav>`;
       }
 
@@ -7622,7 +7626,9 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
       function renderPublicAuthGate(state = "SIGNED_OUT") {
         const sidebar = document.getElementById("sidebarNav");
         const search = document.getElementById("globalSearchInput");
-        if (sidebar) sidebar.style.display = "none";
+        // Visitors keep the sidebar so they can reach Login and the Admin entry.
+        // Content permissions are enforced by the guest view guards, not by hiding navigation.
+        if (sidebar) sidebar.style.display = "";
         if (search && search.parentElement) search.parentElement.style.display = "none";
 
         const viewport = document.getElementById("contentViewport");
@@ -7738,7 +7744,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           selectedQuizChapter = null;
           const sidebar = document.getElementById("sidebarNav");
           const search = document.getElementById("globalSearchInput");
-          if (sidebar) sidebar.style.display = "none";
+          if (sidebar) sidebar.style.display = "";
           if (search && search.parentElement) search.parentElement.style.display = "none";
           renderPublicAuthGate("SIGNED_OUT");
           return;
@@ -8235,5 +8241,6 @@ var A2_ADMIN_MENU = (function () {
         }
       });
     </script>
+    <script src="assets/spektrum-redesign.js"></script>
   </body>
 </html>
