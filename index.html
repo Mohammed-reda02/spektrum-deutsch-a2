@@ -3981,8 +3981,8 @@ Antwort: A"
                 (dlg) => `
               <div class="chapter-dialogue-item print-keep-together p-4 rounded-xl bg-indigo-50/40 dark:bg-slate-900/60 border border-indigo-200/60 dark:border-slate-700 space-y-3">
                 <h4 class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">${dlg.title}</h4>
-                <div class="de-text text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 whitespace-pre-line border-l-4 border-indigo-600 pl-3 leading-relaxed">${dlg.de}</div>
-                <div class="ar-text text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line border-r-2 border-indigo-400 pr-3 leading-relaxed">${dlg.ar}</div>
+                <div class="de-text text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 whitespace-pre-line border-l-4 border-indigo-600 pl-3 leading-relaxed" dir="ltr" lang="de">${dlg.de}</div>
+                <div class="ar-text text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line border-r-2 border-indigo-400 pr-3 leading-relaxed" dir="rtl" lang="ar">${dlg.ar}</div>
               </div>
             `,
               )
@@ -4011,11 +4011,11 @@ Antwort: A"
                 (st, sIdx) => `
               <div class="chapter-redemittel-item print-keep-together p-3.5 rounded-xl bg-orange-50/40 dark:bg-slate-900/60 border border-orange-200/70 dark:border-slate-700">
                 <div class="flex items-start justify-between gap-2">
-                  <div class="chapter-redemittel-title struktur-highlight text-sm sm:text-base">${st.de}</div>
+                  <div class="chapter-redemittel-title struktur-highlight text-sm sm:text-base" dir="ltr" lang="de">${st.de}</div>
                   ${PROGRESS_APP.renderBookmarkBtn(`struct:${ch.id}:${sIdx}`, { type: "structure", chapterId: ch.id, code: ch.code, title: st.de, subtitle: st.ar || "" }, true)}
                 </div>
-                <div class="chapter-redemittel-translation text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 mt-1">Übersetzung & Verwendung: <span class="font-normal">${st.ar}</span></div>
-                ${st.ex ? `<div class="chapter-redemittel-example mt-1.5 text-xs text-slate-500 dark:text-slate-400 border-r-2 border-orange-400 pr-2.5">${st.ex}</div>` : ""}
+                <div class="chapter-redemittel-translation text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 mt-1" dir="rtl" lang="ar"><bdi dir="ltr" lang="de">Übersetzung &amp; Verwendung:</bdi> <span class="font-normal" dir="rtl" lang="ar">${st.ar}</span></div>
+                ${st.ex ? `<div class="chapter-redemittel-example mt-1.5 text-xs text-slate-500 dark:text-slate-400 border-r-2 border-orange-400 pr-2.5" dir="auto">${st.ex}</div>` : ""}
               </div>
             `,
               )
@@ -4175,13 +4175,13 @@ Antwort: A"
                       <td class="p-3 font-extrabold text-brand-700 dark:text-amber-400">${item.code}</td>
                       <td class="p-3">
                         <div class="flex items-start justify-between gap-2">
-                          <span class="struktur-highlight">${item.de}</span>
+                          <span class="struktur-highlight" dir="ltr" lang="de">${item.de}</span>
                           ${PROGRESS_APP.renderBookmarkBtn(`struct:${item.chId}:${item.sIdx}`, { type: "structure", chapterId: item.chId, code: item.code, title: item.de, subtitle: item.ar || "" }, true)}
                         </div>
                       </td>
                       <td class="p-3">
-                        <div class="font-bold text-slate-800 dark:text-slate-100">${item.ar}</div>
-                        ${item.ex ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.ex}</div>` : ""}
+                        <div class="font-bold text-slate-800 dark:text-slate-100" dir="rtl" lang="ar">${item.ar}</div>
+                        ${item.ex ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" dir="auto">${item.ex}</div>` : ""}
                       </td>
                     </tr>
                   `,
@@ -4254,8 +4254,8 @@ Antwort: A"
                   <h3 class="font-extrabold text-base text-brand-800 dark:text-emerald-400">${dlg.title}</h3>
                   <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 dark:bg-slate-700 text-brand-800 dark:text-emerald-300 text-xs font-extrabold">${dlg.code}</span>
                 </div>
-                <div class="de-text text-sm font-semibold text-slate-900 dark:text-slate-100 whitespace-pre-line border-l-4 border-brand-600 pl-3 leading-relaxed">${dlg.de}</div>
-                ${dlg.ar ? `<div class="ar-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 whitespace-pre-line border-r-2 border-orange-400 pr-3 pt-1 leading-relaxed">${dlg.ar}</div>` : ""}
+                <div class="de-text text-sm font-semibold text-slate-900 dark:text-slate-100 whitespace-pre-line border-l-4 border-brand-600 pl-3 leading-relaxed" dir="ltr" lang="de">${dlg.de}</div>
+                ${dlg.ar ? `<div class="ar-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 whitespace-pre-line border-r-2 border-orange-400 pr-3 pt-1 leading-relaxed" dir="rtl" lang="ar">${dlg.ar}</div>` : ""}
               </div>
             `,
                     )
