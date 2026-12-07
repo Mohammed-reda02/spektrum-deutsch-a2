@@ -3796,12 +3796,18 @@ Antwort: A"
           const neutralHasClosing = closingPunctuation.test(pendingNeutral);
           const neutralHasQuote = quotePunctuation.test(pendingNeutral);
 
-          if (neutralHasOpening && !neutralHasClosing) {
+          if (
+            (neutralHasOpening && !neutralHasClosing) ||
+            (neutralHasQuote && currentDirection === "rtl")
+          ) {
             // Example: Arabic (GermanWord — move the opening bracket to LTR.
             flushRun();
             currentDirection = direction;
             currentText = pendingNeutral + char;
-          } else if (neutralHasClosing || neutralHasQuote) {
+          } else if (
+            neutralHasClosing ||
+            (neutralHasQuote && currentDirection === "ltr")
+          ) {
             // Example: GermanWord) Arabic — keep the closing bracket with LTR.
             currentText += pendingNeutral;
             flushRun();
