@@ -15,7 +15,12 @@
   function go(mode) {
     if (typeof window.switchViewMode === "function") window.switchViewMode(mode);
     closeMenus();
-    syncHomeLogin();
+    if (isMobile()) {
+      const sidebar = $("sidebarNav");
+      if (sidebar && !sidebar.classList.contains("-translate-x-full") && typeof window.toggleSidebar === "function") {
+        window.toggleSidebar();
+      }
+    }
   }
 
   function updateThemeIcons() {
@@ -237,6 +242,12 @@
     $("dockHomeBtn").addEventListener("click", () => go("home"));
     $("dockProgressBtn").addEventListener("click", () => go("progress"));
     $("dockContentBtn").addEventListener("click", () => {
+      if (window.SPEKTRUM_AUTH_STATE === "SIGNED_OUT") {
+        // The guest drawer contains the chapter index plus Login and Admin actions.
+        if (typeof window.toggleSidebar === "function") window.toggleSidebar();
+        dock.classList.remove("dock-hidden");
+        return;
+      }
       const open = !menu.classList.contains("menu-open");
       menu.classList.toggle("menu-open", open);
       $("dockContentBtn").setAttribute("aria-expanded", String(open));
@@ -265,33 +276,12 @@
     }
   }
 
-  function addHomeLoginButton() {
-    const viewport = $("contentViewport");
-    if (!viewport) return;
-    const heading = Array.from(viewport.querySelectorAll("h1")).find((el) =>
-      el.textContent.includes((window.SITE_CONFIG && window.SITE_CONFIG.TITLE) || "SPEKTRUM DEUTSCH")
-    );
-    if (!heading) {
-      const old = $("homeLoginBtn");
-      if (old) old.remove();
-      return;
-    }
-    if (window.SPEKTRUM_AUTH_STATE !== "SIGNED_OUT") {
-      const old = $("homeLoginBtn");
-      if (old) old.remove();
-      return;
-    }
-    if (!$("homeLoginBtn")) {
-      const btn = document.createElement("button");
-      btn.id = "homeLoginBtn";
-      btn.type = "button";
-      btn.innerHTML = '<i class="fa-brands fa-google"></i><span>Anmelden</span>';
-      btn.addEventListener("click", () => window.CLOUD_SYNC && window.CLOUD_SYNC.login());
-      heading.insertAdjacentElement("afterend", btn);
-    }
+  // Login and admin actions live only inside the sidebar account area.
+  // Do not inject a second login button into the home page.
+  function removeHomeLoginButton() {
+    const old = $("homeLoginBtn");
+    if (old) old.remove();
   }
-
-  function syncHomeLogin() { window.setTimeout(addHomeLoginButton, 80); }
 
   function installThemeTransition() {
     const original = window.toggleDarkMode;
@@ -383,10 +373,10 @@
     installThemeTransition();
     patchExistingLabels();
     updateThemeIcons();
-    syncHomeLogin();
+    removeHomeLoginButton();
     const viewport = $("contentViewport");
     if (viewport && window.MutationObserver) {
-      new MutationObserver(syncHomeLogin).observe(viewport, { childList: true, subtree: true });
+      new MutationObserver(removeHomeLoginButton).observe(viewport, { childList: true, subtree: true });
     }
     window.addEventListener("resize", () => {
       if (!isMobile()) $("redesignMobileDock")?.classList.remove("dock-hidden");
