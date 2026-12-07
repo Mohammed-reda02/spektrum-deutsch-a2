@@ -378,6 +378,32 @@
     if (title) title.textContent = (window.SITE_CONFIG && window.SITE_CONFIG.TITLE) || "SPEKTRUM DEUTSCH A2+";
   }
 
+
+
+  // Calm page-to-page motion: animate only major navigation changes,
+  // never every quiz answer or every keystroke in a form.
+  function installPageTransitions() {
+    const animateAfter = (fn) => function (...args) {
+      const viewport = $("contentViewport");
+      if (!viewport || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return fn.apply(this, args);
+      }
+      viewport.classList.remove("sp-page-enter");
+      const result = fn.apply(this, args);
+      // Reflow lets the next navigation action replay the same short entrance.
+      void viewport.offsetWidth;
+      viewport.classList.add("sp-page-enter");
+      return result;
+    };
+    ["switchViewMode", "selectChapter", "selectQuizChapter"].forEach((name) => {
+      const original = window[name];
+      if (typeof original !== "function" || original.__spektrumMotion) return;
+      const wrapped = animateAfter(original);
+      wrapped.__spektrumMotion = true;
+      window[name] = wrapped;
+    });
+  }
+
   function init() {
     if (document.body.dataset.spektrumRedesign === "ready") return;
     document.body.dataset.spektrumRedesign = "ready";
@@ -386,6 +412,7 @@
     buildMobileDock();
     addExamIndex();
     installThemeTransition();
+    installPageTransitions();
     patchExistingLabels();
     updateThemeIcons();
     removeHomeLoginButton();
