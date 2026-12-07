@@ -46,34 +46,15 @@
     nav.setAttribute("aria-label", "Hauptnavigation");
     nav.innerHTML = '<span class="redesign-nav-label">Navigation</span>';
     nav.appendChild(navButton("Startseite", "fa-house", () => go("home")));
-    const contentBtn = navButton("Inhalt", "fa-layer-group", () => {
-      const sub = $("redesignDesktopSubmenu");
-      const open = sub.hidden;
-      sub.hidden = !open;
-      contentBtn.setAttribute("aria-expanded", String(open));
-    });
-    contentBtn.id = "redesignDesktopContentBtn";
-    contentBtn.setAttribute("aria-expanded", "false");
-    contentBtn.innerHTML += '<i class="fa-solid fa-chevron-down nav-chevron"></i>';
-    nav.appendChild(contentBtn);
-
-    const submenu = document.createElement("div");
-    submenu.id = "redesignDesktopSubmenu";
-    submenu.className = "redesign-submenu";
-    submenu.hidden = true;
-    submenu.appendChild(navButton("Lektionen", "fa-book-open", () => go("book")));
-    submenu.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
-    submenu.appendChild(navButton("Shortcuts", "fa-bolt", () => go("shortcuts")));
-    submenu.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
-    submenu.appendChild(navButton("Prüfung", "fa-clipboard-check", () => {
+    nav.appendChild(navButton("Lektionen", "fa-book-open", () => go("book")));
+    nav.appendChild(navButton("Prüfungen", "fa-clipboard-check", () => {
       if (typeof window.renderExamIndexPage === "function") window.renderExamIndexPage();
       closeMenus();
     }));
-    nav.appendChild(submenu);
+    nav.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
+    nav.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
+    nav.appendChild(navButton("Shortcuts", "fa-bolt", () => go("shortcuts")));
     nav.appendChild(navButton("Fortschritt", "fa-chart-line", () => go("progress")));
-    nav.appendChild(navButton("Bearbeiten", "fa-pen-to-square", (event) => {
-      if (window.A1_ADMIN_MENU) window.A1_ADMIN_MENU.handlePenClick(event);
-    }));
     const account = $("sidebarAccountActions");
     if (account) sidebar.insertBefore(nav, account);
     else sidebar.insertBefore(nav, sidebar.firstChild);
@@ -101,7 +82,6 @@
     dock.innerHTML = [
       '<button class="dock-action" id="dockHomeBtn" type="button" title="Startseite" aria-label="Startseite"><i class="fa-solid fa-house"></i></button>',
       '<button class="dock-action" id="dockProgressBtn" type="button" title="Fortschritt" aria-label="Fortschritt"><i class="fa-solid fa-chart-line"></i></button>',
-      '<button class="dock-action" id="dockEditBtn" type="button" title="Bearbeiten" aria-label="Bearbeiten"><i class="fa-solid fa-pen-to-square"></i></button>',
       '<button class="dock-action" id="dockContentBtn" type="button" title="Inhalt" aria-label="Inhalt" aria-expanded="false"><i class="fa-solid fa-layer-group"></i></button>',
       '<button class="dock-action" id="dockThemeBtn" type="button" title="Dunkelmodus" aria-label="Dunkelmodus"><i class="fa-solid fa-moon"></i></button>'
     ].join("");
@@ -112,22 +92,19 @@
     menu.setAttribute("role", "menu");
     const items = [
       ["Lektionen", "fa-book-open", () => go("book")],
-      ["Redemittel", "fa-comments", () => go("appendix")],
-      ["Shortcuts", "fa-bolt", () => go("shortcuts")],
-      ["Dialoge", "fa-message", () => go("dialogues")],
-      ["Prüfung", "fa-clipboard-check", () => {
+      ["Prüfungen", "fa-clipboard-check", () => {
         if (typeof window.renderExamIndexPage === "function") window.renderExamIndexPage();
         closeMenus();
-      }]
+      }],
+      ["Dialoge", "fa-message", () => go("dialogues")],
+      ["Redemittel", "fa-comments", () => go("appendix")],
+      ["Shortcuts", "fa-bolt", () => go("shortcuts")]
     ];
     items.forEach(([label, icon, action]) => menu.appendChild(navButton(label, icon, action)));
     document.body.appendChild(menu);
 
     $("dockHomeBtn").addEventListener("click", () => go("home"));
     $("dockProgressBtn").addEventListener("click", () => go("progress"));
-    $("dockEditBtn").addEventListener("click", (event) => {
-      if (window.A1_ADMIN_MENU) window.A1_ADMIN_MENU.handlePenClick(event);
-    });
     $("dockContentBtn").addEventListener("click", () => {
       const open = !menu.classList.contains("menu-open");
       menu.classList.toggle("menu-open", open);
@@ -185,40 +162,16 @@
 
   function syncHomeLogin() { window.setTimeout(addHomeLoginButton, 80); }
 
-  function installThemeReveal() {
+  function installThemeTransition() {
     const original = window.toggleDarkMode;
-    if (typeof original !== "function" || original.__spektrumReveal) return;
-    const wrapped = function (event) {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced || !document.body.animate) return original();
-      const darkNow = document.documentElement.classList.contains("dark");
-      const targetColor = darkNow ? "#FFFAF8" : "#1D0C11";
-      const trigger = event && event.currentTarget ? event.currentTarget :
-        (document.activeElement && document.activeElement.getBoundingClientRect ? document.activeElement : $("themeIcon")?.parentElement);
-      const rect = trigger && trigger.getBoundingClientRect ? trigger.getBoundingClientRect() : {left: innerWidth - 70, top: 20, width: 44, height: 44};
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 80;
-      const overlay = document.createElement("div");
-      overlay.id = "themeReveal";
-      overlay.style.background = targetColor;
-      document.body.appendChild(overlay);
-      const animation = overlay.animate(
-        [{ clipPath: "circle(0px at " + x + "px " + y + "px)" }, { clipPath: "circle(" + radius + "px at " + x + "px " + y + "px)" }],
-        { duration: 620, easing: "cubic-bezier(.22,.8,.25,1)", fill: "forwards" }
-      );
-      animation.finished.then(() => {
-        original();
-        updateThemeIcons();
-        overlay.animate([{opacity:1},{opacity:0}], {duration:110, easing:"ease-out"}).finished
-          .then(() => overlay.remove()).catch(() => overlay.remove());
-      }).catch(() => {
-        original();
-        updateThemeIcons();
-        overlay.remove();
-      });
+    if (typeof original !== "function" || original.__spektrumTransition) return;
+    const wrapped = function () {
+      // Toggle the real document theme immediately; CSS transitions animate
+      // the surfaces in place without an overlay or a page reload.
+      original();
+      updateThemeIcons();
     };
-    wrapped.__spektrumReveal = true;
+    wrapped.__spektrumTransition = true;
     window.toggleDarkMode = wrapped;
   }
 
@@ -296,7 +249,7 @@
     buildDesktopToggle();
     buildMobileDock();
     addExamIndex();
-    installThemeReveal();
+    installThemeTransition();
     patchExistingLabels();
     updateThemeIcons();
     syncHomeLogin();
