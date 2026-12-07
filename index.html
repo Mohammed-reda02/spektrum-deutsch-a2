@@ -3926,9 +3926,9 @@ Antwort: A"
 
         return `
         <article id="chapterRenderRoot_${ch.id}" ${isEditMode ? 'contenteditable="true"' : ""} class="${includePageBreak ? "print-page-break" : ""} space-y-6">
-          <div class="book-page bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <div class="book-page lesson-hero rounded-3xl p-6 sm:p-8 shadow-lg">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL} • ${ch.code}</span>
+              <span class="lesson-hero-kicker text-xs font-extrabold uppercase tracking-wider">${SITE_CONFIG.HERO_LABEL} • ${ch.code}</span>
               <div class="flex items-center gap-2">
                 <button onclick="openChapterQuizDirectly('${ch.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-amber-300 flex items-center gap-1.5 transition">
                   <i class="fa-solid fa-circle-question"></i>
@@ -3940,8 +3940,8 @@ Antwort: A"
                 </button>
               </div>
             </div>
-            <h1 class="chapter-title-de de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
-            <h2 class="chapter-title-ar ar-text text-lg sm:text-xl font-bold mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
+            <h1 class="lesson-title-de de-text text-2xl sm:text-3xl font-extrabold tracking-tight">${ch.titleDe}</h1>
+            <h2 class="lesson-title-ar ar-text text-lg sm:text-xl font-bold mt-1" lang="ar" dir="rtl">${ch.titleAr || ""}</h2>
             <p class="chapter-description mixed-content text-xs sm:text-sm mt-3 leading-relaxed" lang="ar" dir="rtl">${renderMixedDirection(ch.introAr || "")}</p>
             <div class="chapter-description chapter-curriculum mt-4 pt-3 border-t border-white/15 de-text text-xs" lang="de" dir="ltr">
               <strong>Grammatik-Übersicht:</strong> ${ch.curriculumTopics || ""}
@@ -7519,8 +7519,8 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="switchViewMode('home')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">الرئيسية</button>
               <button type="button" onclick="switchViewMode('progress')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Mein Fortschritt</button>
-              <button type="button" onclick="switchViewMode('book')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Kapitel والفهرس</button>
-              <button type="button" onclick="switchViewMode('quiz')" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold"><i class="fa-solid fa-circle-question mr-1"></i>تجربة اختبار Kapitel 1</button>
+              <button type="button" onclick="switchViewMode('book')" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-slate-900 text-brand-800 dark:text-amber-300 text-xs font-extrabold">Kapitel</button>
+              <button type="button" onclick="switchViewMode('quiz')" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold"><i class="fa-solid fa-circle-question mr-1"></i>تجربة اختبار Prüfung K1</button>
             </div>
           </nav>`;
       }
