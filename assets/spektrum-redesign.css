@@ -2354,3 +2354,19 @@ header.no-print #siteBadge {
   color: var(--sp-dark-text) !important;
   box-shadow: none !important;
 }
+
+
+/* Dark mode: remove the green-tinted fill behind each chapter heading and
+   its grammar / Redemittel / dialogue counts. Keep text and icon colors. */
+.dark #redesignSidebarNav .redesign-chapter-group,
+.dark #redesignMobileMenu .redesign-chapter-group,
+.dark .redesign-chapter-group,
+.dark #redesignSidebarNav .redesign-chapter-title,
+.dark #redesignMobileMenu .redesign-chapter-title,
+.dark .redesign-chapter-title,
+.dark .redesign-chapter-metrics,
+.dark .redesign-chapter-metric {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
