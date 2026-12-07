@@ -286,3 +286,27 @@ body:has(#adminDropdownMenu:not(.hidden))::before {
 @media (max-width: 1023px) {
   #redesignMobileMenu { grid-template-columns: 1fr; }
 }
+
+/* The admin popover lives inside the transformed sidebar. Lift that sidebar
+   above the backdrop and remove its transform while the dialog is open, so
+   the fixed dialog is centered against the actual viewport. */
+body:has(#adminPasscodeBox:not(.hidden)) #sidebarNav,
+body:has(#adminDropdownMenu:not(.hidden)) #sidebarNav {
+  z-index: 10000 !important;
+  transform: none !important;
+  background: rgba(29, 12, 17, .92) !important;
+}
+body:has(#adminPasscodeBox:not(.hidden))::before,
+body:has(#adminDropdownMenu:not(.hidden))::before {
+  z-index: 9999;
+}
+body:has(#adminPasscodeBox:not(.hidden)) #sidebarNav > *:not(#sidebarAccountActions),
+body:has(#adminDropdownMenu:not(.hidden)) #sidebarNav > *:not(#sidebarAccountActions),
+body:has(#adminPasscodeBox:not(.hidden)) #sidebarAccountActions > *:not(#adminMenuContainer),
+body:has(#adminDropdownMenu:not(.hidden)) #sidebarAccountActions > *:not(#adminMenuContainer) {
+  filter: blur(3px);
+  opacity: .28;
+  pointer-events: none;
+}
+#adminPasscodeBox,
+#adminDropdownMenu { z-index: 10002 !important; }
