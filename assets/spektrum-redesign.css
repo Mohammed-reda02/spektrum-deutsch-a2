@@ -362,7 +362,11 @@ body { background: #F4EFEA !important; color: #403331 !important; }
   margin:0 0 4px 7px; border-left:2px solid #D9C5BC;
 }
 .redesign-section-submenu[hidden] { display:none !important; }
-.redesign-chapter-group { display:flex; flex-direction:column; gap:4px; }
+.redesign-chapter-group {
+  display:flex; flex-direction:column; gap:2px;
+  padding:5px 6px 6px; border:1px solid #E6D8D0; border-radius:12px;
+  background:#F1E8E2;
+}
 .redesign-index-link {
   display:flex; align-items:center; justify-content:space-between; width:100%; min-width:0;
   padding:8px 9px; border:1px solid transparent; border-radius:11px;
@@ -375,7 +379,10 @@ body { background: #F4EFEA !important; color: #403331 !important; }
 .redesign-index-link-text { display:flex; flex-direction:column; min-width:0; }
 .redesign-index-link-title { font-weight:750; overflow-wrap:anywhere; }
 .redesign-index-link-meta { margin-top:2px; color:#927E78; font-size:10px; }
-.redesign-chapter-title { background:#F1E8E2; border-color:#E6D8D0; color:#493538; font-size:11px; }
+.redesign-chapter-title {
+  background:transparent; border-color:transparent; color:#493538;
+  font-size:11px; padding:5px 4px 3px;
+}
 .redesign-chapter-topics { display:grid; gap:2px; padding-left:14px; }
 .redesign-chapter-topics .redesign-index-link { padding:6px 8px; }
 .redesign-exam-link { background:#F8F4F0; border-color:#E9DFD8; }
@@ -385,15 +392,15 @@ body { background: #F4EFEA !important; color: #403331 !important; }
 #redesignMobileMenu .redesign-section-main { color:#FFF3EE; }
 #redesignMobileMenu .redesign-nav-arrow { background:rgba(255,255,255,.08); border-color:rgba(255,230,220,.16); color:#F0DCD4; }
 #redesignMobileMenu .redesign-index-link { color:#F3E7E1; }
-#redesignMobileMenu .redesign-index-link:hover,
-#redesignMobileMenu .redesign-chapter-title { background:#493438; border-color:#65464A; color:#FFF7F1; }
+#redesignMobileMenu .redesign-index-link:hover { background:#493438; border-color:#65464A; color:#FFF7F1; }
+#redesignMobileMenu .redesign-chapter-group:hover { border-color:#65464A; }
 #redesignMobileMenu .redesign-index-link-meta { color:#C9AAA0; }
 .dark .redesign-nav-arrow { background:#352629; border-color:#584247; color:#E8CFC7; }
 .dark .redesign-nav-arrow:hover, .dark .redesign-nav-arrow[aria-expanded="true"] { background:#493438; color:#FFF4EE; }
 .dark .redesign-section-submenu { border-color:#65464A; }
 .dark .redesign-index-link { color:#E9DDD7; }
 .dark .redesign-index-link:hover { background:#493438; border-color:#65464A; color:#FFF7F1; }
-.dark .redesign-chapter-title, .dark .redesign-exam-link { background:#382A2D; border-color:#584247; color:#F4E9E3; }
+.dark .redesign-exam-link { background:#382A2D; border-color:#584247; color:#F4E9E3; }
 .dark .redesign-index-link-meta, .dark .redesign-index-empty { color:#C7AAA1; }
 @media (max-width:767px) {
   #redesignMobileMenu { grid-template-columns:1fr; max-height:min(72vh,620px); overflow-y:auto; }
@@ -463,23 +470,27 @@ body { background: #F4EFEA !important; color: #403331 !important; }
 
 /* Lesson index: counts are informational labels, never navigation controls. */
 .redesign-chapter-metrics {
-  display:flex; flex-wrap:wrap; align-items:center; gap:5px;
-  padding:2px 5px 7px 12px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  padding:1px 8px 3px 31px;
 }
 .redesign-chapter-metric {
-  display:inline-flex; align-items:center; gap:5px;
-  padding:5px 7px; border:1px solid #E7DDD5; border-radius:8px;
-  background:#FBF8F4; color:#554542; font-size:10px; line-height:1.35;
+  display:inline-flex; align-items:center; gap:4px;
+  padding:0; border:0; border-radius:0;
+  background:transparent; color:#765F59; font-size:10px; line-height:1.4;
   white-space:nowrap; pointer-events:none; cursor:default;
 }
 .redesign-chapter-metric i { color:#94666A; font-size:10px; }
 .redesign-chapter-metric strong { color:#3A2023; font-weight:850; }
-#redesignMobileMenu .redesign-chapter-metric {
-  background:rgba(255,255,255,.07); border-color:rgba(255,230,220,.14); color:#F3E7E1;
+#redesignMobileMenu .redesign-chapter-group {
+  background:rgba(255,255,255,.07); border-color:rgba(255,230,220,.14);
 }
+#redesignMobileMenu .redesign-chapter-title { color:#FFF7F1; }
+#redesignMobileMenu .redesign-chapter-metric { color:#F3E7E1; }
 #redesignMobileMenu .redesign-chapter-metric i,
 #redesignMobileMenu .redesign-chapter-metric strong { color:#F0C9BC; }
-.dark .redesign-chapter-metric { background:#352629; border-color:#584247; color:#E9DDD7; }
+.dark .redesign-chapter-group { background:#382A2D; border-color:#584247; }
+.dark .redesign-chapter-title { color:#F4E9E3; }
+.dark .redesign-chapter-metric { color:#E9DDD7; }
 .dark .redesign-chapter-metric i, .dark .redesign-chapter-metric strong { color:#E8CFC7; }
 
 /* Restore reliable vertical scrolling in the content viewport, including touch devices. */
