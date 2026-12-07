@@ -267,11 +267,46 @@
     const menu = document.createElement("div");
     menu.id = "redesignMobileMenu";
     menu.setAttribute("role", "menu");
-    menu.appendChild(expandableNavItem("Lektionen", "fa-book-open", () => go("book"), buildLessonIndex, "mobileLessons"));
-    menu.appendChild(expandableNavItem("Prüfungen", "fa-clipboard-check", () => {
-      if (typeof window.renderExamIndexPage === "function") window.renderExamIndexPage();
-      closeMenus();
-    }, buildExamIndex, "mobileExams"));
+    const addMobileHeading = (label, icon) => {
+      const heading = document.createElement("div");
+      heading.className = "redesign-mobile-group-title";
+      heading.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><span>' + label + '</span>';
+      menu.appendChild(heading);
+    };
+
+    // Flat mobile navigation: every lesson and exam is a direct, one-tap item.
+    addMobileHeading("Lektionen", "fa-book-open");
+    getChapters().forEach((chapter) => {
+      menu.appendChild(makeIndexButton(
+        chapter.code + " · " + chapterTitle(chapter),
+        "Lektion öffnen",
+        "fa-book-open",
+        () => {
+          if (typeof window.selectChapter === "function") window.selectChapter(chapter.id);
+          closeMenus();
+          closeGuestSidebar();
+        },
+        "redesign-mobile-direct-link"
+      ));
+    });
+
+    addMobileHeading("Prüfungen", "fa-clipboard-check");
+    getChapters().forEach((chapter) => {
+      const count = typeof quizBank !== "undefined" && Array.isArray(quizBank[chapter.id])
+        ? quizBank[chapter.id].length : 0;
+      menu.appendChild(makeIndexButton(
+        chapter.code + " · " + chapterTitle(chapter),
+        count + " Fragen",
+        "fa-clipboard-check",
+        () => {
+          if (typeof window.selectQuizChapter === "function") window.selectQuizChapter(chapter.id);
+          closeMenus();
+          closeGuestSidebar();
+        },
+        "redesign-mobile-direct-link"
+      ));
+    });
+
     menu.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
     menu.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
     menu.appendChild(navButton("Shortcuts", "fa-bolt", () => go("shortcuts")));
