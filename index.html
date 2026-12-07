@@ -3912,9 +3912,8 @@ Antwort: A"
                 : ""
             }
 
-            <div class="print-keep-together grammar-explanation-card mixed-content text-sm sm:text-base leading-relaxed whitespace-pre-line" dir="rtl" lang="ar">
-              <strong class="grammar-explanation-label text-teal-700 dark:text-teal-400 block mb-1" dir="ltr" lang="de"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong>
-              ${renderMixedDirection(rule.arExplanation)}
+            <div class="print-keep-together grammar-explanation-card text-sm sm:text-base leading-relaxed" dir="rtl" lang="ar">
+              <strong class="grammar-explanation-label text-teal-700 dark:text-teal-400 block mb-1" dir="ltr" lang="de"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong><div class="mixed-content whitespace-pre-line" dir="rtl" lang="ar">${renderMixedDirection(rule.arExplanation)}</div>
             </div>
 
             ${
@@ -4008,12 +4007,12 @@ Antwort: A"
             ${
               rule.shortcut
                 ? `
-              <div class="print-keep-together rule-shortcut-card p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-500/40 border-l-4 border-l-teal-600 text-xs sm:text-sm whitespace-pre-line">
+              <div class="print-keep-together rule-shortcut-card p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-500/40 border-l-4 border-l-teal-600 text-xs sm:text-sm">
                 <div class="font-extrabold text-teal-800 dark:text-teal-300 mb-1 flex items-center gap-1.5">
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                   <span>Shortcut / Merktipp (Merkhilfe für Prüfungen):</span>
                 </div>
-                <div class="mixed-content text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(rule.shortcut)}</div>
+                <div class="mixed-content whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(rule.shortcut)}</div>
               </div>
             `
                 : ""
