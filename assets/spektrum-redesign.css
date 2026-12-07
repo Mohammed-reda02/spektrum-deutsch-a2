@@ -2856,3 +2856,10 @@ header.no-print #siteBadge {
   direction: ltr !important;
   unicode-bidi: plaintext !important;
 }
+
+
+/* Restore a clear, consistent gap between the German Grammatikregel box
+   and the following Arabic Erklärung card in the live lesson layout. */
+#contentViewport .grammar-rule-card > .grammatikregel-box + .grammar-explanation-card {
+  margin-top: .75rem !important;
+}
