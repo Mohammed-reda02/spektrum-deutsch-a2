@@ -7219,8 +7219,8 @@ Antwort: A"
         const list = isShortcut ? (shortcutsBank[chapterId] || []) : ((ch && ch[prop]) || []);
         const item = list[index];
         if (!item) return showToast("العنصر المطلوب تعديله غير موجود.");
-        editingContentTarget = { type: type, chapterId: chapterId, index: index };
         openAddLessonModal();
+        editingContentTarget = { type: type, chapterId: chapterId, index: index };
         document.getElementById("addContentType").value = type;
         refreshAddTargetSelectForType();
         document.getElementById("addTargetChapterSelect").value = chapterId;
