@@ -108,7 +108,7 @@
       [
         ["G" + rules, "fa-scale-balanced", "Grammatik: " + rules],
         ["R" + structures, "fa-comments", "Redemittel: " + structures],
-        ["Dialoge: " + dialogues, "fa-message", "Dialoge: " + dialogues]
+        ["D" + dialogues, "fa-message", "Dialoge: " + dialogues]
       ].forEach(([label, icon, description]) => {
         const metric = document.createElement("span");
         metric.className = "redesign-chapter-metric";
