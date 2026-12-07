@@ -298,6 +298,29 @@
           break-inside: avoid;
           page-break-inside: avoid;
         }
+
+        /* Keep the same Arabic RTL / German LTR behavior in every print mode. */
+        #mainContentArea [dir="rtl"],
+        #singleChapterPrintRoot [dir="rtl"] {
+          direction: rtl !important;
+          text-align: right !important;
+          unicode-bidi: plaintext !important;
+        }
+        #mainContentArea [dir="ltr"],
+        #singleChapterPrintRoot [dir="ltr"] {
+          direction: ltr !important;
+          unicode-bidi: plaintext !important;
+        }
+        #mainContentArea bdi[dir="rtl"],
+        #singleChapterPrintRoot bdi[dir="rtl"] {
+          direction: rtl !important;
+          unicode-bidi: isolate !important;
+        }
+        #mainContentArea bdi[dir="ltr"],
+        #singleChapterPrintRoot bdi[dir="ltr"] {
+          direction: ltr !important;
+          unicode-bidi: isolate !important;
+        }
       }
 
       /* Facebook-style scroll chrome: hide the full top bar while moving down,
@@ -1412,6 +1435,7 @@ Antwort: A"
 
           <!-- 2. Regel (+ JSON / Text Import) -->
           <div id="addPane_rule" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل الحقول مباشرة، أو عدّل JSON بالأسفل للحقول المتقدمة. عند تعديل JSON سيُعتمد محتواه.</p>
             <div
               class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-2"
             >
@@ -1501,6 +1525,7 @@ Antwort: A"
 
           <!-- 3. Redemittel (+ JSON / Text Import) -->
           <div id="addPane_structure" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل الحقول مباشرة، أو عدّل JSON بالأسفل للحقول المتقدمة. عند تعديل JSON سيُعتمد محتواه.</p>
             <div
               class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-2"
             >
@@ -1568,6 +1593,7 @@ Antwort: A"
 
           <!-- 4. Dialog (+ JSON / Text Import) -->
           <div id="addPane_dialogue" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل الحقول مباشرة، أو عدّل JSON بالأسفل للحقول المتقدمة. عند تعديل JSON سيُعتمد محتواه.</p>
             <div
               class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-2"
             >
@@ -1636,6 +1662,7 @@ Antwort: A"
 
           <!-- 5. Shortcut / Lern-Hack (+ JSON / Text Import & File Upload) -->
           <div id="addPane_shortcut" class="hidden space-y-3">
+            <p class="edit-json-hint hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-2">وضع التعديل: عدّل الحقول مباشرة، أو عدّل JSON بالأسفل للحقول المتقدمة. عند تعديل JSON سيُعتمد محتواه.</p>
             <div
               class="p-3.5 rounded-xl bg-purple-50 dark:bg-slate-900 border border-purple-200 dark:border-slate-700 space-y-2.5"
             >
@@ -2039,6 +2066,7 @@ Antwort: A"
         });
       }
       let isEditMode = false;
+      let editingContentTarget = null;
 
       let selectedQuizChapter = "k1";
       let activeQuizQuestions = [];
@@ -3641,6 +3669,39 @@ Antwort: A"
         return "ltr";
       }
 
+      // Assign a base direction to text blocks that do not already declare one.
+      // This also covers Arabic-only or German-only text, not just mixed text nodes.
+      function applyAutomaticTextDirection(root) {
+        if (!root) return;
+        const selector = [
+          "p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "td", "th",
+          "label", "blockquote", "dd", "dt", "figcaption",
+          "span", "b", "strong", "em", "a", "small",
+          ".grammar-explanation-card", ".shortcut-card", ".rule-shortcut-card",
+          ".chapter-redemittel-title", ".chapter-redemittel-translation",
+          ".chapter-redemittel-example", "div"
+        ].join(",");
+        const elements = [];
+        if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector))
+          elements.push(root);
+        if (root.querySelectorAll)
+          elements.push(...root.querySelectorAll(selector));
+
+        elements.forEach((el) => {
+          if (el.hasAttribute("dir") ||
+              el.matches("bdi, code, pre, script, style, textarea, input, select, option, .de-text, .ar-text, .mixed-content, .struktur-highlight, [contenteditable='true']"))
+            return;
+          // A wrapper containing other block elements should not receive its own
+          // direction; its actual text blocks will be handled individually.
+          if (el.tagName === "DIV" &&
+              el.querySelector("p,h1,h2,h3,h4,h5,h6,li,td,th,blockquote,dd,dt,figcaption,div"))
+            return;
+          const value = el.textContent || "";
+          if (!/[\p{Script=Arabic}\p{Script=Latin}]/u.test(value)) return;
+          el.setAttribute("dir", firstStrongTextDirection(value));
+        });
+      }
+
       function isolateMixedDirectionTextNode(node) {
         if (!node || node.nodeType !== Node.TEXT_NODE || !node.parentNode)
           return;
@@ -3737,6 +3798,7 @@ Antwort: A"
         if (!root) return;
         if (root.nodeType === Node.TEXT_NODE) {
           isolateMixedDirectionTextNode(root);
+          applyAutomaticTextDirection(root.parentElement);
           return;
         }
         if (
@@ -3749,6 +3811,7 @@ Antwort: A"
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         nodes.forEach(isolateMixedDirectionTextNode);
+        applyAutomaticTextDirection(root);
       }
 
       let mixedDirectionObserverInstalled = false;
@@ -3759,8 +3822,10 @@ Antwort: A"
         normalizeMixedDirectionSubtree(viewport);
         const observer = new MutationObserver((records) => {
           records.forEach((record) => {
-            if (record.type === "characterData")
+            if (record.type === "characterData") {
               isolateMixedDirectionTextNode(record.target);
+              applyAutomaticTextDirection(record.target.parentElement);
+            }
             record.addedNodes.forEach((node) => normalizeMixedDirectionSubtree(node));
           });
         });
@@ -3833,6 +3898,7 @@ Antwort: A"
                 </div>
               </div>
               ${PROGRESS_APP.renderBookmarkBtn(`rule:${ch.id}:${rIdx}`, { type: "rule", chapterId: ch.id, code: ch.code, title: rule.titleDe || rule.titleAr, subtitle: rule.titleAr || "" })}
+              ${isEditMode ? '<div class="no-print flex items-center gap-1"><button type="button" onclick="openEditContentModal(\'rule\',\'' + ch.id + '\',' + rIdx + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="openDeleteSpecificContent(\'rule\',\'' + ch.id + '\',' + rIdx + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> حذف</button></div>' : ""}
             </div>
 
             ${
@@ -3846,9 +3912,8 @@ Antwort: A"
                 : ""
             }
 
-            <div class="print-keep-together grammar-explanation-card mixed-content text-sm sm:text-base leading-relaxed whitespace-pre-line" dir="rtl" lang="ar">
-              <strong class="grammar-explanation-label text-teal-700 dark:text-teal-400 block mb-1" dir="ltr" lang="de"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong>
-              ${renderMixedDirection(rule.arExplanation)}
+            <div class="print-keep-together grammar-explanation-card text-sm sm:text-base leading-relaxed" dir="rtl" lang="ar">
+              <strong class="grammar-explanation-label text-teal-700 dark:text-teal-400 block mb-1" dir="ltr" lang="de"><i class="fa-solid fa-lightbulb mr-1"></i>Erklärung:</strong><div class="mixed-content whitespace-pre-line" dir="rtl" lang="ar">${renderMixedDirection(rule.arExplanation)}</div>
             </div>
 
             ${
@@ -3942,12 +4007,12 @@ Antwort: A"
             ${
               rule.shortcut
                 ? `
-              <div class="print-keep-together rule-shortcut-card p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-500/40 border-l-4 border-l-teal-600 text-xs sm:text-sm whitespace-pre-line">
+              <div class="print-keep-together rule-shortcut-card p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-500/40 border-l-4 border-l-teal-600 text-xs sm:text-sm">
                 <div class="font-extrabold text-teal-800 dark:text-teal-300 mb-1 flex items-center gap-1.5">
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                   <span>Shortcut / Merktipp (Merkhilfe für Prüfungen):</span>
                 </div>
-                <div class="mixed-content text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(rule.shortcut)}</div>
+                <div class="mixed-content whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(rule.shortcut)}</div>
               </div>
             `
                 : ""
@@ -3980,7 +4045,7 @@ Antwort: A"
               .map(
                 (dlg) => `
               <div class="chapter-dialogue-item print-keep-together p-4 rounded-xl bg-indigo-50/40 dark:bg-slate-900/60 border border-indigo-200/60 dark:border-slate-700 space-y-3">
-                <h4 class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">${dlg.title}</h4>
+                <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">${dlg.title}</h4>${isEditMode ? '<div class="no-print flex items-center gap-1"><button type="button" onclick="openEditContentModal(\'dialogue\',\'' + ch.id + '\',' + ch.dialogues.indexOf(dlg) + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="openDeleteSpecificContent(\'dialogue\',\'' + ch.id + '\',' + ch.dialogues.indexOf(dlg) + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> حذف</button></div>' : ""}</div>
                 <div class="de-text text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 whitespace-pre-line border-l-4 border-indigo-600 pl-3 leading-relaxed" dir="ltr" lang="de">${dlg.de}</div>
                 <div class="ar-text text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line border-r-2 border-indigo-400 pr-3 leading-relaxed" dir="rtl" lang="ar">${dlg.ar}</div>
               </div>
@@ -4013,6 +4078,7 @@ Antwort: A"
                 <div class="flex items-start justify-between gap-2">
                   <div class="chapter-redemittel-title struktur-highlight text-sm sm:text-base" dir="ltr" lang="de">${st.de}</div>
                   ${PROGRESS_APP.renderBookmarkBtn(`struct:${ch.id}:${sIdx}`, { type: "structure", chapterId: ch.id, code: ch.code, title: st.de, subtitle: st.ar || "" }, true)}
+                  ${isEditMode ? '<div class="no-print flex items-center gap-1"><button type="button" onclick="openEditContentModal(\'structure\',\'' + ch.id + '\',' + sIdx + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="openDeleteSpecificContent(\'structure\',\'' + ch.id + '\',' + sIdx + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-trash"></i> حذف</button></div>' : ""}
                 </div>
                 <div class="chapter-redemittel-translation text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 mt-1" dir="rtl" lang="ar"><bdi dir="ltr" lang="de">Übersetzung &amp; Verwendung:</bdi> <span class="font-normal" dir="rtl" lang="ar">${st.ar}</span></div>
                 ${st.ex ? `<div class="chapter-redemittel-example mt-1.5 text-xs text-slate-500 dark:text-slate-400 border-r-2 border-orange-400 pr-2.5" dir="auto">${st.ex}</div>` : ""}
@@ -4319,6 +4385,23 @@ Antwort: A"
         showToast("Lerntipp gelöscht.");
       }
 
+      // Render shortcut content one line at a time so Arabic and German
+      // lines get independent writing directions. Mixed-language lines are
+      // then isolated by renderMixedDirection without changing their wording.
+      function renderShortcutMixedText(rawText) {
+        return String(rawText ?? "")
+          .split(/\r?\n/)
+          .map((line) => {
+            if (!line.trim()) {
+              return '<div class="shortcut-line shortcut-line-spacer" aria-hidden="true">&nbsp;</div>';
+            }
+            const direction = firstStrongTextDirection(line);
+            const lang = direction === "rtl" ? "ar" : "de";
+            return `<div class="shortcut-line" dir="${direction}" lang="${lang}">${renderMixedDirection(escapeA2Html(line))}</div>`;
+          })
+          .join("");
+      }
+
       function renderShortcutsView() {
         const viewport = document.getElementById("contentViewport");
         const generalList = shortcutsBank.general || [];
@@ -4389,6 +4472,7 @@ Antwort: A"
                 <div class="flex items-center gap-1.5">
                   ${!isGeneral ? `<span class="px-2 py-0.5 rounded-lg bg-purple-100 dark:bg-slate-700 text-purple-800 dark:text-purple-300 text-xs font-extrabold">${sc.code}</span>` : ""}
                   ${PROGRESS_APP.renderBookmarkBtn(`sc:${targetBucket || "ch"}:${isGeneral ? i : sc.code + "_" + i}`, { type: "shortcut", chapterId: isGeneral ? "general" : sc.bucket || "", code: isGeneral ? "Allgemein" : sc.code, title: sc.title || "", subtitle: (sc.body || "").slice(0, 120) }, true)}
+                  ${isEditMode && (isGeneral || sc.reorderable) ? '<button type="button" onclick="openEditContentModal(\'shortcut\',\'' + targetBucket + '\',' + targetIdx + ')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold" title="Bearbeiten"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="openDeleteSpecificContent(\'shortcut\',\'' + targetBucket + '\',' + targetIdx + ')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold" title="Löschen"><i class="fa-solid fa-trash"></i></button>' : ""}
                   ${
                     isEditMode && (isGeneral || sc.reorderable)
                       ? `
@@ -4404,8 +4488,8 @@ Antwort: A"
                   ${isEditMode && (isGeneral || sc.deletable) ? `<button onclick="deleteShortcutItem('${targetBucket}', ${targetIdx}, this)" class="text-slate-400 hover:text-red-600 text-xs px-1.5" title="Löschen"><i class="fa-solid fa-trash-can"></i></button>` : ""}
                 </div>
               </div>
-              <p class="mixed-content text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(sc.body)}</p>
-              ${sc.ex ? `<div class="mixed-content text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1" dir="rtl" lang="ar">${renderMixedDirection(sc.ex)}</div>` : ""}
+              <div class="mixed-content shortcut-body text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${renderShortcutMixedText(sc.body)}</div>
+              ${sc.ex ? `<div class="mixed-content shortcut-example text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1">${renderShortcutMixedText(sc.ex)}</div>` : ""}
             </div>
           `;
                 })
@@ -5392,6 +5476,13 @@ Antwort: A"
           else if (mode === "shortcuts") renderShortcutsView();
         }
 
+        // Normalize the exact print snapshot independently from the live page.
+        // This keeps Arabic/German direction correct for every section and future edits.
+        const printNormalizer = document.createElement("div");
+        printNormalizer.innerHTML = printMarkup;
+        normalizeMixedDirectionSubtree(printNormalizer);
+        printMarkup = printNormalizer.innerHTML;
+
         if (!printMarkup.trim()) {
           showToast("لا يوجد محتوى متاح للطباعة في هذا القسم.");
           return;
@@ -5441,7 +5532,7 @@ Antwort: A"
 
     .print-cover {
       box-sizing: border-box;
-      min-height: 273mm;
+      min-height: 100vh;
       margin: -12mm;
       padding: 12mm;
       display: flex;
@@ -5481,7 +5572,7 @@ Antwort: A"
     }
 
     @media print {
-      @page { size: A4; margin: 12mm; }
+      @page { size: auto; margin: 12mm; }
       html, body { height: auto !important; overflow: visible !important; background: #FFFFFF !important; }
       body { display: block !important; padding: 0 !important; }
       *, *::before, *::after {
@@ -5504,7 +5595,7 @@ Antwort: A"
       #printContent .chapter-redemittel-item,
       #printContent .redemittel-print-row,
       #printContent .redemittel-print-row > td,
-      #printContent .grammar-rule-card,
+      #printContent .grammar-rule-heading,
       #printContent .grammar-explanation-card,
       #printContent .satzbau-card,
       #printContent .rule-shortcut-card,
@@ -5524,12 +5615,37 @@ Antwort: A"
       #printContent th, #printContent td { vertical-align: top !important; }
       #printContent .dialogue-print-card { display: block !important; overflow: visible !important; }
 
+      /* Match the live bilingual layout in the generated PDF snapshot. */
+      #printContent [dir="rtl"] {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: plaintext !important;
+      }
+      #printContent [dir="ltr"] {
+        direction: ltr !important;
+        unicode-bidi: plaintext !important;
+      }
+      #printContent bdi[dir="rtl"] {
+        direction: rtl !important;
+        unicode-bidi: isolate !important;
+      }
+      #printContent bdi[dir="ltr"] {
+        direction: ltr !important;
+        unicode-bidi: isolate !important;
+      }
+      #printContent .mixed-content {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: isolate !important;
+      }
+
       /* Use the actual lesson-title rectangle as the printed chapter cover. */
       #printContent .print-lesson-cover {
         box-sizing: border-box !important;
-        min-height: 273mm !important;
-        margin: -12mm -12mm 0 !important;
-        padding: 22mm 18mm !important;
+        min-height: 0 !important;
+        margin: 0 0 1.5rem !important;
+        padding: 1.5rem !important;
+        border-radius: 1.5rem !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: center !important;
@@ -5551,28 +5667,27 @@ Antwort: A"
         text-align: center !important;
       }
       #printContent .print-lesson-cover .lesson-title-de {
-        font-size: 36pt !important;
+        font-size: 22pt !important;
         line-height: 1.35 !important;
         margin-top: .8rem !important;
       }
       #printContent .print-lesson-cover .lesson-title-ar {
-        font-size: 28pt !important;
+        font-size: 16pt !important;
         line-height: 1.6 !important;
         margin-top: .35rem !important;
       }
       /* Supporting introduction and curriculum keep their natural RTL/LTR alignment. */
       #printContent .print-lesson-cover .chapter-description {
         text-align: start !important;
-        font-size: 12pt !important;
-        line-height: 1.9 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.7 !important;
       }
-      #printContent .print-lesson-cover .lesson-hero-kicker { font-size: 12pt !important; }
-      #printContent .print-lesson-cover .chapter-curriculum { font-size: 11pt !important; }
+      #printContent .print-lesson-cover .lesson-hero-kicker { font-size: 9pt !important; }
+      #printContent .print-lesson-cover .chapter-curriculum { font-size: 9pt !important; }
 
       /* Rule cards blend into the white page; their content remains grouped. */
       #printContent .grammar-rule-card,
-      #printContent .grammar-rule-card .grammatikregel-box,
-      #printContent .grammar-rule-card .grammar-explanation-card {
+      #printContent .grammar-rule-card .grammatikregel-box {
         background: #FFFFFF !important;
         color: #171717 !important;
       }
@@ -5581,18 +5696,51 @@ Antwort: A"
         border-color: #D8DDE3 !important;
         border-left-color: #8F4338 !important;
       }
+
+      /* Preserve the live site's muted-green Erklärung card in print. */
       #printContent .grammar-rule-card .grammar-explanation-card {
-        border: 1px solid #E1E5E9 !important;
-        border-right: 4px solid #397565 !important;
+        background: #EAF3EF !important;
+        background-color: #EAF3EF !important;
+        color: #203A32 !important;
+        border: 1px solid #B9D2C8 !important;
+        border-right: 5px solid #397565 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       #printContent .grammar-rule-card .grammar-explanation-card .grammar-explanation-label {
         color: #286251 !important;
       }
 
-      /* No artificial gap between consecutive grammar rules. */
+      /* Let each grammar rule flow naturally after the previous one.
+         Keep its individual components intact instead of moving the whole
+         rule to a new page when only part of it would fit. */
+      #printContent .grammar-rule-card {
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+      #printContent .grammar-rule-heading {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+      }
+      #printContent .grammar-rule-card > .print-keep-together,
+      #printContent .grammar-rule-card .grammar-explanation-card,
+      #printContent .grammar-rule-card .grammatikregel-box {
+        break-before: auto !important;
+        break-after: auto !important;
+      }
       #printContent .space-y-6 > .grammar-rule-card {
         margin-top: 0 !important;
         margin-bottom: 0 !important;
+      }
+
+      /* Avoid splitting ordinary paragraphs across pages in any print section. */
+      #printContent p {
+        orphans: 3;
+        widows: 3;
       }
 
       /* Center table content by default for a cleaner printed reference. */
@@ -7063,7 +7211,70 @@ Antwort: A"
         } catch (e) {}
       }
 
+      function setContentModalMode(isEditing) {
+        const heading = document.querySelector("#addLessonModalBackdrop h3");
+        const submit = document.querySelector("#addLessonModalBackdrop button[onclick='submitAddContent()']");
+        if (heading) heading.textContent = isEditing ? "تعديل المحتوى" : "Neuen Inhalt hinzufügen";
+        if (submit) submit.innerHTML = isEditing
+          ? '<i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات'
+          : '<i class="fa-solid fa-check-double"></i> Speichern &amp; hinzufügen';
+        document.querySelectorAll(".edit-json-hint").forEach((hint) => hint.classList.toggle("hidden", !isEditing));
+      }
+
+      function openEditContentModal(type, chapterId, index) {
+        const isShortcut = type === "shortcut";
+        const ch = bookData.find((item) => item.id === chapterId);
+        const prop = { rule: "rules", structure: "structures", dialogue: "dialogues" }[type];
+        const list = isShortcut ? (shortcutsBank[chapterId] || []) : ((ch && ch[prop]) || []);
+        const item = list[index];
+        if (!item) return showToast("العنصر المطلوب تعديله غير موجود.");
+        openAddLessonModal();
+        editingContentTarget = { type: type, chapterId: chapterId, index: index };
+        document.getElementById("addContentType").value = type;
+        refreshAddTargetSelectForType();
+        document.getElementById("addTargetChapterSelect").value = chapterId;
+        toggleAddContentType();
+        const rawId = { rule: "rawRuleJsonText", structure: "rawStructureJsonText", dialogue: "rawDialogueJsonText", shortcut: "rawShortcutJsonText" }[type];
+        const originalJson = JSON.stringify(item, null, 2);
+        document.getElementById(rawId).value = originalJson;
+        editingContentTarget.originalJson = originalJson;
+        if (type === "rule") {
+          document.getElementById("addRuleTitleDe").value = item.titleDe || "";
+          document.getElementById("addRuleTitleAr").value = item.titleAr || "";
+          document.getElementById("addRuleExp").value = item.arExplanation || "";
+          document.getElementById("addRuleShortcut").value = item.shortcut || "";
+          const firstExample = (item.examples || [])[0] || {};
+          document.getElementById("addRuleExDe").value = firstExample.de || "";
+          document.getElementById("addRuleExAr").value = firstExample.ar || "";
+        } else if (type === "structure") {
+          document.getElementById("addStructDe").value = item.de || "";
+          document.getElementById("addStructAr").value = item.ar || "";
+          document.getElementById("addStructEx").value = item.ex || "";
+        } else if (type === "dialogue") {
+          document.getElementById("addDlgTitle").value = item.title || "";
+          document.getElementById("addDlgDe").value = item.de || "";
+          document.getElementById("addDlgAr").value = item.ar || "";
+        } else if (type === "shortcut") {
+          document.getElementById("addScTitle").value = item.title || "";
+          document.getElementById("addScBody").value = item.body || "";
+          document.getElementById("addScEx").value = item.ex || "";
+        }
+        setContentModalMode(true);
+      }
+
+      function openDeleteSpecificContent(type, chapterId, index) {
+        openDeleteChapterModal();
+        document.getElementById("deleteContentType").value = type;
+        onDeleteTypeChange();
+        document.getElementById("deleteChapterSelect").value = chapterId;
+        renderDeleteItemOptions();
+        document.getElementById("deleteItemSelect").value = String(index);
+        resetDeleteConfirm();
+      }
+
       function openAddLessonModal() {
+        editingContentTarget = null;
+        setContentModalMode(false);
         document.getElementById("addContentType").value = "chapter";
         refreshAddTargetSelectForType();
         toggleAddContentType();
@@ -7083,6 +7294,8 @@ Antwort: A"
         document
           .getElementById("addLessonModalBackdrop")
           .classList.add("hidden");
+        editingContentTarget = null;
+        setContentModalMode(false);
       }
 
       function handleLessonFileUpload(event) {
@@ -7482,6 +7695,80 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           closeAddLessonModal();
           openQuizModal("single");
           return;
+        }
+
+        if (editingContentTarget) {
+          const target = editingContentTarget;
+          if (target.type !== type || target.chapterId !== targetChapterId) return showToast("نوع المحتوى أو الدرس المستهدف غير مطابق.");
+          const rawId = { rule: "rawRuleJsonText", structure: "rawStructureJsonText", dialogue: "rawDialogueJsonText", shortcut: "rawShortcutJsonText" }[type];
+          let updatedItem;
+          const rawValue = document.getElementById(rawId).value.trim();
+          if (rawValue !== target.originalJson) {
+            try {
+              const parsed = JSON.parse(rawValue);
+              updatedItem = Array.isArray(parsed) ? parsed[0] : parsed;
+              if (!updatedItem || typeof updatedItem !== "object" || Array.isArray(updatedItem)) throw new Error("Invalid item");
+            } catch (error) {
+              return showToast("راجع صيغة JSON؛ لازم يكون عنصر واحد صحيح.");
+            }
+          } else {
+            const sourceList = type === "shortcut"
+              ? (shortcutsBank[target.chapterId] || [])
+              : ((bookData.find((item) => item.id === target.chapterId) || {})[{ rule: "rules", structure: "structures", dialogue: "dialogues" }[type]] || []);
+            updatedItem = { ...(sourceList[target.index] || {}) };
+            if (type === "rule") {
+              updatedItem.titleDe = document.getElementById("addRuleTitleDe").value.trim();
+              updatedItem.titleAr = document.getElementById("addRuleTitleAr").value.trim();
+              updatedItem.arExplanation = document.getElementById("addRuleExp").value.trim();
+              updatedItem.shortcut = document.getElementById("addRuleShortcut").value.trim();
+              const exDe = document.getElementById("addRuleExDe").value.trim();
+              const exAr = document.getElementById("addRuleExAr").value.trim();
+              if (exDe) {
+                const examples = Array.isArray(updatedItem.examples) ? [...updatedItem.examples] : [];
+                if (examples.length) examples[0] = { ...examples[0], de: exDe, ar: exAr };
+                else examples.push({ de: exDe, ar: exAr });
+                updatedItem.examples = examples;
+              }
+            } else if (type === "structure") {
+              updatedItem.de = document.getElementById("addStructDe").value.trim();
+              updatedItem.ar = document.getElementById("addStructAr").value.trim();
+              updatedItem.ex = document.getElementById("addStructEx").value.trim();
+            } else if (type === "dialogue") {
+              updatedItem.title = document.getElementById("addDlgTitle").value.trim();
+              updatedItem.de = document.getElementById("addDlgDe").value.trim();
+              updatedItem.ar = document.getElementById("addDlgAr").value.trim();
+            } else if (type === "shortcut") {
+              updatedItem.title = document.getElementById("addScTitle").value.trim();
+              updatedItem.body = document.getElementById("addScBody").value.trim();
+              updatedItem.ex = document.getElementById("addScEx").value.trim();
+            }
+          }
+          if (!updatedItem || typeof updatedItem !== "object" || Array.isArray(updatedItem)) {
+            return showToast("بيانات العنصر غير صالحة.");
+          }
+          if (type === "shortcut") {
+            const list = shortcutsBank[target.chapterId] || [];
+            if (!list[target.index]) return showToast("الاختصار لم يعد موجوداً.");
+            list[target.index] = updatedItem;
+            shortcutsBank[target.chapterId] = list;
+            saveShortcutsBank();
+          } else {
+            const targetChapter = bookData.find((item) => item.id === target.chapterId);
+            const prop = { rule: "rules", structure: "structures", dialogue: "dialogues" }[type];
+            if (!targetChapter || !Array.isArray(targetChapter[prop]) || !targetChapter[prop][target.index]) return showToast("العنصر المطلوب تعديله لم يعد موجوداً.");
+            targetChapter[prop][target.index] = updatedItem;
+            if (type === "rule") targetChapter.rules.forEach((rule, idx) => rule.num = idx + 1);
+            if (customChapterHTML[target.chapterId]) {
+              delete customChapterHTML[target.chapterId];
+              try { localStorage.setItem(EDITED_HTML_CHAPS_KEY, JSON.stringify(customChapterHTML)); } catch (error) {}
+            }
+            saveBookData();
+          }
+          closeAddLessonModal();
+          renderSidebarChapters();
+          renderMainViewport();
+          if (currentViewMode === "shortcuts") renderShortcutsView();
+          return showToast("تم حفظ تعديل العنصر بنجاح.");
         }
 
         if (type === "shortcut") {
