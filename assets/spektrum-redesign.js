@@ -156,35 +156,42 @@
     group.className = "redesign-section-group";
     const row = document.createElement("div");
     row.className = "redesign-section-row";
-    const main = navButton(label, icon, () => {
-      openPage();
-      closeMenus();
-      closeGuestSidebar();
-    }, "redesign-section-main");
+    const main = navButton(label, icon, () => toggleSubmenu(), "redesign-section-main");
     const arrow = document.createElement("button");
     arrow.type = "button";
     arrow.className = "redesign-nav-arrow";
     arrow.id = id + "Arrow";
     arrow.setAttribute("aria-label", "Inhaltsverzeichnis " + label + " öffnen");
+    arrow.setAttribute("aria-controls", id + "Index");
     arrow.setAttribute("aria-expanded", "false");
     arrow.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
     const submenu = document.createElement("div");
     submenu.className = "redesign-section-submenu";
     submenu.id = id + "Index";
     submenu.hidden = true;
+    submenu.setAttribute("aria-label", label);
     makeIndex(submenu);
-    arrow.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const open = submenu.hidden;
-      if (open) makeIndex(submenu);
+
+    function toggleSubmenu() {
+      const shouldOpen = submenu.hidden;
       document.querySelectorAll(".redesign-section-submenu").forEach((other) => {
         other.hidden = true;
         const otherArrow = other.closest(".redesign-section-group")?.querySelector(".redesign-nav-arrow");
         if (otherArrow) otherArrow.setAttribute("aria-expanded", "false");
       });
-      submenu.hidden = !open;
-      arrow.setAttribute("aria-expanded", String(open));
+      if (shouldOpen) makeIndex(submenu);
+      submenu.hidden = !shouldOpen;
+      arrow.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    main.setAttribute("aria-controls", id + "Index");
+    main.setAttribute("aria-expanded", "false");
+    main.addEventListener("click", () => main.setAttribute("aria-expanded", String(!submenu.hidden)));
+    arrow.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleSubmenu();
+      main.setAttribute("aria-expanded", String(!submenu.hidden));
     });
     row.append(main, arrow);
     group.append(row, submenu);
@@ -278,7 +285,8 @@
       let last = scroller.scrollTop;
       let showTimer = 0;
       scroller.addEventListener("scroll", () => {
-        if (!isMobile() || document.body.classList.contains("dock-menu-open")) return;
+        if (!isMobile() || document.body.classList.contains("spektrum-embedded") ||
+            document.body.classList.contains("dock-menu-open")) return;
         const current = scroller.scrollTop;
         const delta = current - last;
         if (current < 30 || delta < -3) dock.classList.remove("dock-hidden");
@@ -425,6 +433,7 @@
   function init() {
     if (document.body.dataset.spektrumRedesign === "ready") return;
     document.body.dataset.spektrumRedesign = "ready";
+    document.body.classList.toggle("spektrum-embedded", window.self !== window.top);
     buildDesktopNav();
     buildDesktopToggle();
     buildMobileDock();
