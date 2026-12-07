@@ -5595,7 +5595,7 @@ Antwort: A"
       #printContent .chapter-redemittel-item,
       #printContent .redemittel-print-row,
       #printContent .redemittel-print-row > td,
-      #printContent .grammar-rule-card,
+      #printContent .grammar-rule-heading,
       #printContent .grammar-explanation-card,
       #printContent .satzbau-card,
       #printContent .rule-shortcut-card,
@@ -5704,15 +5704,18 @@ Antwort: A"
         color: #286251 !important;
       }
 
-      /* Keep each complete grammar rule together when it fits, but never
-         force a new page before/after every rule. Consecutive rules flow
-         naturally on the same page; only a rule that cannot fit in the
-         remaining space moves as one block to the next page. */
+      /* Let each grammar rule flow naturally after the previous one.
+         Keep its individual components intact instead of moving the whole
+         rule to a new page when only part of it would fit. */
       #printContent .grammar-rule-card {
         break-before: auto !important;
         page-break-before: auto !important;
         break-after: auto !important;
         page-break-after: auto !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+      #printContent .grammar-rule-heading {
         break-inside: avoid-page !important;
         page-break-inside: avoid !important;
       }
