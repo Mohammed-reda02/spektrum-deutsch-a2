@@ -247,20 +247,6 @@
     else sidebar.insertBefore(nav, sidebar.firstChild);
   }
 
-  function buildDesktopToggle() {
-    if ($("desktopSidebarToggle")) return;
-    const headerGroup = document.querySelector("header.no-print .max-w-7xl > div:first-child");
-    if (!headerGroup) return;
-    const btn = document.createElement("button");
-    btn.id = "desktopSidebarToggle";
-    btn.type = "button";
-    btn.title = "Seitenleiste ein- oder ausblenden";
-    btn.setAttribute("aria-label", btn.title);
-    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    btn.addEventListener("click", () => document.body.classList.toggle("redesign-sidebar-collapsed"));
-    headerGroup.insertBefore(btn, headerGroup.firstChild);
-  }
-
   function buildMobileDock() {
     if ($("redesignMobileDock")) return;
     const dock = document.createElement("nav");
@@ -518,7 +504,6 @@
     document.body.classList.toggle("spektrum-embedded", window.self !== window.top);
     moveAccountControlsToSidebar();
     buildDesktopNav();
-    buildDesktopToggle();
     // Mobile navigation reuses the desktop sidebar drawer; no separate bottom dock.
     addExamIndex();
     installThemeTransition();
