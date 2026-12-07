@@ -1369,3 +1369,109 @@ header #themeIcon { color:#FCD34D !important; }
 .dark #contentViewport .grammar-rule-card .sb-tok-2 { color: #5EEAD4 !important; }
 .dark #contentViewport .grammar-rule-card .sb-tok-3 { color: #93C5FD !important; }
 .dark #contentViewport .grammar-rule-card .sb-tok-4 { color: #C4B5FD !important; }
+
+
+/* Balanced identity palette: wine remains primary; muted green is a restrained accent. */
+:root {
+  --sp-accent-green: #397565;
+  --sp-accent-green-soft: #E8F1ED;
+  --sp-accent-green-border: #B9D2C8;
+}
+
+/* Header brand blocks: remove the amber/teal clash and use a crisp wine treatment. */
+header.no-print #siteLogo {
+  background: #73332A !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255,255,255,.92) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 3px 10px rgba(0,0,0,.16) !important;
+}
+header.no-print #siteBadge {
+  background: #73332A !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  border-radius: 7px !important;
+  padding: 4px 9px !important;
+  letter-spacing: .01em;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12) !important;
+}
+
+/* A quiet green counterpoint across navigation and small interface accents. */
+.redesign-nav-btn i,
+.redesign-index-link-main > i,
+.redesign-chapter-metric i,
+.redesign-chapter-metric strong {
+  color: var(--sp-accent-green) !important;
+}
+.redesign-nav-btn:hover,
+.redesign-nav-btn.is-active {
+  background: var(--sp-accent-green-soft) !important;
+  border-color: var(--sp-accent-green-border) !important;
+  color: #294E44 !important;
+}
+.redesign-nav-btn:hover i,
+.redesign-nav-btn.is-active i {
+  color: var(--sp-accent-green) !important;
+}
+.redesign-index-link:hover {
+  background: var(--sp-accent-green-soft) !important;
+  color: #294E44 !important;
+}
+.redesign-nav-arrow:hover,
+.redesign-nav-arrow[aria-expanded="true"] {
+  background: var(--sp-accent-green-soft) !important;
+  border-color: var(--sp-accent-green-border) !important;
+  color: var(--sp-accent-green) !important;
+}
+#desktopSidebarToggle {
+  border-color: rgba(185,210,200,.55) !important;
+}
+#desktopSidebarToggle:hover {
+  background: rgba(57,117,101,.20) !important;
+  color: #FFFFFF !important;
+}
+
+/* Keep the mobile navigation consistent with the same wine + muted-green balance. */
+.dock-action:hover,
+.dock-action[aria-expanded="true"] {
+  background: var(--sp-accent-green) !important;
+  color: #FFFFFF !important;
+}
+.dock-action.dock-active {
+  background: #2F6657 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark mode: retain readable white lettering and soften the green accent. */
+.dark header.no-print #siteLogo,
+.dark header.no-print #siteBadge {
+  background: #73332A !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.92) !important;
+}
+.dark .redesign-nav-btn i,
+.dark .redesign-index-link-main > i,
+.dark .redesign-chapter-metric i,
+.dark .redesign-chapter-metric strong {
+  color: #79AD9A !important;
+}
+.dark .redesign-nav-btn:hover,
+.dark .redesign-nav-btn.is-active,
+.dark .redesign-index-link:hover,
+.dark .redesign-nav-arrow:hover,
+.dark .redesign-nav-arrow[aria-expanded="true"] {
+  background: rgba(57,117,101,.22) !important;
+  border-color: rgba(121,173,154,.45) !important;
+  color: #EAF4EF !important;
+}
+.dark .redesign-nav-btn:hover i,
+.dark .redesign-nav-btn.is-active i,
+.dark .redesign-nav-arrow:hover,
+.dark .redesign-nav-arrow[aria-expanded="true"] {
+  color: #9AC8B7 !important;
+}
+.dark .dock-action:hover,
+.dark .dock-action[aria-expanded="true"],
+.dark .dock-action.dock-active {
+  background: #397565 !important;
+  color: #FFFFFF !important;
+}
