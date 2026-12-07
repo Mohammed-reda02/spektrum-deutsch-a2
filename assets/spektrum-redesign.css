@@ -1551,31 +1551,41 @@ header.no-print #siteBadge {
    Dark: soft burgundy / sage emerald / wine charcoal
    ========================================================== */
 :root {
+  /* Light mode: warm ivory, premium burgundy, olive and sage. */
   --sp-primary: #5E1D24;
-  --sp-secondary: #1E4D3B;
-  --sp-page: #F5F0EB;
-  --sp-surface: #FDFBF7;
-  --sp-text: #231C1D;
+  --sp-secondary: #3D4A3E;
+  --sp-accent: #6B8E7B;
+  --sp-premium: #C5A059;
+  --sp-page: #FDFBF7;
+  --sp-surface: #F5F0EB;
+  --sp-text: #1C241E;
   --sp-primary-soft: #F1E5E3;
-  --sp-secondary-soft: #E8F0EB;
-  --sp-border: #DED4CC;
-  --sp-dark-primary: #B34B56;
-  --sp-dark-secondary: #4E9A7B;
-  --sp-dark-page: #120A0C;
-  --sp-dark-surface: #1E1215;
-  --sp-dark-text: #F5EBE9;
+  --sp-secondary-soft: #E9EEE9;
+  --sp-accent-soft: #EAF0EC;
+  --sp-border: #D9DED8;
+
+  /* Dark mode: deep wine-charcoal with softened burgundy and sage. */
+  --sp-dark-primary: #A84854;
+  --sp-dark-secondary: #7AA38E;
+  --sp-dark-accent: #7AA38E;
+  --sp-dark-premium: #C5A059;
+  --sp-dark-page: #140A0C;
+  --sp-dark-surface: #221216;
+  --sp-dark-text: #F5F0EB;
   --sp-dark-primary-soft: #3B2025;
-  --sp-dark-secondary-soft: #1D382E;
+  --sp-dark-secondary-soft: #26382F;
+  --sp-dark-accent-soft: #293D33;
   --sp-dark-border: #493238;
+
   --sp-wine: #5E1D24;
   --sp-crimson: #5E1D24;
-  --sp-coral: #B34B56;
-  --sp-bright: #B34B56;
+  --sp-coral: #A84854;
+  --sp-bright: #A84854;
   --sp-light: #E6C9C7;
   --sp-pink: #F1E5E3;
   --sp-paper: #FDFBF7;
-  --sp-ink: #231C1D;
-  --sp-dark-bg: #120A0C;
+  --sp-ink: #1C241E;
+  --sp-dark-bg: #140A0C;
 }
 html, body { background:var(--sp-page) !important; color:var(--sp-text) !important; }
 body { background-color:var(--sp-page) !important; color:var(--sp-text) !important; }
@@ -2090,3 +2100,103 @@ header.no-print button[onclick="toggleSidebar()"] {
   border-color:rgba(255,230,220,.14) !important;
 }
 .dark .redesign-chapter-group { background:transparent !important; }
+
+
+/* Premium palette refinement: sage for interaction, champagne gold for
+   exceptional highlights, and the specified ivory/wine surfaces in both modes. */
+.redesign-nav-btn:hover,
+.redesign-nav-btn.is-active,
+.redesign-index-link:hover,
+.redesign-nav-arrow:hover,
+.redesign-nav-arrow[aria-expanded="true"] {
+  background:var(--sp-accent-soft) !important;
+  border-color:var(--sp-accent) !important;
+  color:var(--sp-secondary) !important;
+}
+.redesign-nav-btn:hover i,
+.redesign-nav-btn.is-active i,
+.redesign-index-link-main > i,
+.redesign-nav-arrow {
+  color:var(--sp-secondary) !important;
+}
+.redesign-chapter-metric,
+.redesign-chapter-metric i {
+  color:var(--sp-secondary) !important;
+}
+.redesign-chapter-metric strong {
+  color:var(--sp-premium) !important;
+}
+.redesign-chapter-group {
+  border-color:var(--sp-border) !important;
+}
+.redesign-section-submenu {
+  border-left-color:var(--sp-accent) !important;
+}
+.exam-index-count {
+  background:var(--sp-accent-soft) !important;
+  color:var(--sp-secondary) !important;
+}
+#siteBadge,
+.premium-badge,
+.membership-badge,
+.gold-highlight {
+  border-color:rgba(197,160,89,.42) !important;
+}
+.premium-badge,
+.membership-badge,
+.gold-highlight {
+  color:var(--sp-premium) !important;
+}
+#contentViewport .book-page.lesson-hero {
+  background-color:var(--sp-primary) !important;
+  background-image:linear-gradient(
+    112deg,
+    var(--sp-primary) 0%,
+    var(--sp-secondary) 58%,
+    var(--sp-accent) 100%
+  ) !important;
+}
+.dark #contentViewport .book-page.lesson-hero {
+  background-color:var(--sp-dark-primary) !important;
+  background-image:linear-gradient(
+    112deg,
+    var(--sp-dark-primary) 0%,
+    #69434B 48%,
+    var(--sp-dark-secondary) 100%
+  ) !important;
+}
+.dark .redesign-nav-btn:hover,
+.dark .redesign-nav-btn.is-active,
+.dark .redesign-index-link:hover,
+.dark .redesign-nav-arrow:hover,
+.dark .redesign-nav-arrow[aria-expanded="true"] {
+  background:var(--sp-dark-accent-soft) !important;
+  border-color:var(--sp-dark-secondary) !important;
+  color:var(--sp-dark-text) !important;
+}
+.dark .redesign-nav-btn:hover i,
+.dark .redesign-nav-btn.is-active i,
+.dark .redesign-index-link-main > i,
+.dark .redesign-nav-arrow,
+.dark .redesign-chapter-metric,
+.dark .redesign-chapter-metric i {
+  color:var(--sp-dark-secondary) !important;
+}
+.dark .redesign-chapter-metric strong {
+  color:var(--sp-dark-premium) !important;
+}
+.dark .redesign-chapter-group {
+  border-color:var(--sp-dark-border) !important;
+}
+.dark .redesign-section-submenu {
+  border-left-color:var(--sp-dark-secondary) !important;
+}
+.dark .exam-index-count {
+  background:var(--sp-dark-accent-soft) !important;
+  color:var(--sp-dark-text) !important;
+}
+.dark .premium-badge,
+.dark .membership-badge,
+.dark .gold-highlight {
+  color:var(--sp-dark-premium) !important;
+}
