@@ -18,18 +18,27 @@
           "parts": [
             {
               "role": "subjekt",
+              "cls": "sb-tok-1",
               "de": "Ich",
-              "labelAr": "الفاعل (أنا)"
+              "labelAr": "الفاعل (Subjekt)"
             },
             {
               "role": "verb",
+              "cls": "sb-tok-2",
               "de": "möchte",
-              "labelAr": "فعل رغبة مهذبة (Pos. 2)"
+              "labelAr": "الفعل الناقص المصرف في المركز الثاني (Modalverb – Pos. 2)"
             },
             {
               "role": "rest",
-              "de": "gut Deutsch sprechen",
-              "labelAr": "بقية الجملة + مصدر الفعل في النهاية"
+              "cls": "sb-tok-3",
+              "de": "gut Deutsch",
+              "labelAr": "بقية الجملة"
+            },
+            {
+              "role": "extra",
+              "cls": "sb-tok-4",
+              "de": "sprechen.",
+              "labelAr": "المصدر في نهاية الجملة (Infinitiv – Satzende)"
             }
           ],
           "ar": "أودّ أن أتحدث الألمانية بشكل جيد."
