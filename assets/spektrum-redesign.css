@@ -2256,3 +2256,23 @@ header.no-print button[onclick="toggleSidebar()"] i {
 .dark header.no-print button[onclick="toggleSidebar()"] i {
   color: #211719 !important;
 }
+
+
+/* Header brand mark and course badge: champagne gold with burgundy text. */
+header.no-print #siteLogo {
+  background: var(--sp-premium) !important;
+  color: var(--sp-primary) !important;
+  border: 1px solid var(--sp-premium) !important;
+  box-shadow: 0 4px 12px rgba(197,160,89,.22) !important;
+}
+header.no-print #siteBadge {
+  background: var(--sp-premium) !important;
+  color: var(--sp-primary) !important;
+  border: 1px solid var(--sp-premium) !important;
+}
+.dark header.no-print #siteLogo,
+.dark header.no-print #siteBadge {
+  background: var(--sp-dark-premium) !important;
+  color: #211719 !important;
+  border-color: var(--sp-dark-premium) !important;
+}
