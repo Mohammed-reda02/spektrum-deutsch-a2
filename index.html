@@ -549,7 +549,7 @@
           ></i>
           <input
             id="globalSearchInput"
-            type="text"
+            type="search"
             oninput="handleGlobalSearch(this.value)"
             placeholder="Nach Grammatik, Redemitteln oder Dialogen suchen..."
             class="w-full pl-10 pr-8 py-2 rounded-xl bg-brand-900/80 dark:bg-slate-900 border border-brand-600 dark:border-slate-700 text-sm text-white placeholder-blue-200/70 focus:outline-none focus:ring-2 focus:ring-amber-400"
@@ -582,16 +582,6 @@
             title="Dunkelmodus umschalten"
           >
             <i id="themeIcon" class="fa-solid fa-moon"></i>
-          </button>
-          <button
-            id="mobileSearchTrigger"
-            type="button"
-            onclick="openMobileSearch()"
-            class="w-10 h-10 rounded-xl bg-brand-700 hover:bg-brand-600 text-white flex items-center justify-center shadow transition"
-            title="Suche öffnen"
-            aria-label="Suche öffnen"
-          >
-            <i class="fa-solid fa-magnifying-glass"></i>
           </button>
           <button
             id="loginBtn"
@@ -807,35 +797,6 @@
         </div>
       </div>
     </header>
-
-    <!-- Mobile search dialog -->
-    <div
-      id="mobileSearchModal"
-      class="hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="mobileSearchTitle"
-      onclick="if(event.target === this) closeMobileSearch()"
-    >
-      <div id="mobileSearchPanel">
-        <div class="flex items-center justify-between gap-3 mb-4">
-          <h2 id="mobileSearchTitle" class="font-bold text-base">Suche</h2>
-          <button type="button" onclick="closeMobileSearch()" class="w-9 h-9 rounded-lg flex items-center justify-center" aria-label="Schließen">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input
-            id="mobileSearchInput"
-            type="search"
-            oninput="handleGlobalSearch(this.value)"
-            placeholder="Nach Grammatik, Redemitteln oder Dialogen suchen..."
-            autocomplete="off"
-          />
-        </div>
-      </div>
-    </div>
 
     <!-- MAIN WORKSPACE -->
     <div id="mainWorkspace" class="flex-1 min-h-0 w-full max-w-none mx-0 flex relative overflow-hidden">
@@ -5246,34 +5207,10 @@ Antwort: A"
       `;
       }
 
-      function openMobileSearch() {
-        const modal = document.getElementById("mobileSearchModal");
-        if (!modal) return;
-        modal.classList.remove("hidden");
-        document.body.classList.add("mobile-search-open");
-        const input = document.getElementById("mobileSearchInput");
-        if (input) {
-          input.value = document.getElementById("globalSearchInput")?.value || "";
-          window.requestAnimationFrame(() => input.focus());
-        }
-      }
-
-      function closeMobileSearch() {
-        document.getElementById("mobileSearchModal")?.classList.add("hidden");
-        document.body.classList.remove("mobile-search-open");
-      }
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeMobileSearch();
-      });
-
       function clearGlobalSearch() {
         const input = document.getElementById("globalSearchInput");
-        const mobileInput = document.getElementById("mobileSearchInput");
         if (input) input.value = "";
-        if (mobileInput) mobileInput.value = "";
         document.getElementById("clearSearchBtn")?.classList.add("hidden");
-        closeMobileSearch();
         switchViewMode(currentViewMode, true);
       }
 
@@ -5413,64 +5350,110 @@ Antwort: A"
     }
   </style>
   <style>
-    /* Mobile-only header search dialog and compact branding. */
-    #mobileSearchTrigger { display: none !important; }
-    #mobileSearchModal {
-      position: fixed;
-      inset: 0;
-      z-index: 20000;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: max(18px, env(safe-area-inset-top)) 14px 18px;
-      background: rgba(15, 23, 42, .58);
-      backdrop-filter: blur(5px);
+    /* Keep the brand, flexible search field and action controls on one row. */
+    header.no-print > div {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 12px !important;
     }
-    #mobileSearchModal.hidden { display: none !important; }
-    #mobileSearchPanel {
-      width: 100%;
-      max-width: 560px;
-      margin-top: 7vh;
-      padding: 16px;
-      border-radius: 18px;
-      background: #FDFBF7;
-      color: #292124;
-      box-shadow: 0 18px 60px rgba(0,0,0,.24);
+    header.no-print > div > div:first-child {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
     }
-    #mobileSearchPanel input {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 42px 10px 42px;
-      border-radius: 12px;
-      border: 1px solid #d6c9c4;
-      background: #fff;
-      color: #292124;
-      outline: none;
+    header.no-print #globalSearchContainer {
+      display: block !important;
+      flex: 1 1 260px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      margin: 0 !important;
     }
-    #mobileSearchPanel input:focus {
-      border-color: #A85548;
-      box-shadow: 0 0 0 3px rgba(168,85,72,.16);
+    header.no-print #globalSearchInput {
+      width: 100% !important;
+      min-width: 0 !important;
     }
-    .dark #mobileSearchPanel {
-      background: #1e293b;
-      color: #f1f5f9;
-    }
-    .dark #mobileSearchPanel input {
-      background: #0f172a;
-      color: #f8fafc;
-      border-color: #475569;
+    header.no-print > div > div:last-child {
+      flex: 0 0 auto !important;
+      align-items: center !important;
+      white-space: nowrap !important;
     }
     @media (max-width: 767px) {
-      header.no-print #globalSearchContainer { display: none !important; }
-      header.no-print #siteTitle { display: none !important; }
-      header.no-print #mobileSearchTrigger {
-        display: inline-flex !important;
-        width: 38px !important;
-        height: 38px !important;
-        flex: 0 0 38px !important;
-        margin-left: 0 !important;
+      header.no-print > div {
+        padding: 8px 10px !important;
+        gap: 7px !important;
       }
-      header.no-print button:has(#themeIcon) { margin-left: auto !important; }
+      header.no-print > div > div:first-child {
+        flex: 0 1 auto !important;
+        gap: 6px !important;
+      }
+      header.no-print button[onclick="toggleSidebar()"] {
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      header.no-print #siteLogo {
+        width: 32px !important;
+        height: 32px !important;
+        flex: 0 0 32px !important;
+        font-size: 14px !important;
+      }
+      header.no-print #siteTitle {
+        display: inline !important;
+        font-size: 10px !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        max-width: 92px !important;
+      }
+      header.no-print #siteBadge,
+      header.no-print #siteSubtitle,
+      header.no-print #visitCounterBadge {
+        display: none !important;
+      }
+      header.no-print #globalSearchContainer {
+        flex: 1 1 70px !important;
+        min-width: 55px !important;
+        max-width: none !important;
+      }
+      header.no-print #globalSearchInput {
+        height: 36px !important;
+        padding: 7px 25px 7px 30px !important;
+        font-size: 11px !important;
+      }
+      header.no-print #globalSearchContainer > i {
+        left: 10px !important;
+        font-size: 11px !important;
+      }
+      header.no-print #clearSearchBtn {
+        right: 7px !important;
+      }
+      header.no-print > div > div:last-child {
+        gap: 5px !important;
+      }
+      header.no-print button:has(#themeIcon),
+      header.no-print #loginBtn,
+      header.no-print #penAdminBtn {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        padding: 0 !important;
+        flex: 0 0 34px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      header.no-print #loginBtn span {
+        display: none !important;
+      }
+    }
+    @media (max-width: 370px) {
+      header.no-print #siteTitle { display: none !important; }
+      header.no-print > div { gap: 5px !important; }
+      header.no-print #globalSearchContainer { min-width: 48px !important; }
     }
   </style>
 </head>
