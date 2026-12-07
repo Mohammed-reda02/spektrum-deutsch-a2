@@ -3628,8 +3628,8 @@ Antwort: A"
       // Isolate Arabic and Latin runs in mixed-language text without
       // changing, translating, correcting, or reordering the stored wording.
       function getStrongTextDirection(char) {
-        if (/\\p{Script=Arabic}/u.test(char)) return "rtl";
-        if (/\\p{Script=Latin}/u.test(char)) return "ltr";
+        if (/\p{Script=Arabic}/u.test(char)) return "rtl";
+        if (/\p{Script=Latin}/u.test(char)) return "ltr";
         return null;
       }
 
@@ -3649,8 +3649,8 @@ Antwort: A"
           return;
 
         const value = node.nodeValue || "";
-        const hasArabic = /\\p{Script=Arabic}/u.test(value);
-        const hasLatin = /\\p{Script=Latin}/u.test(value);
+        const hasArabic = /\p{Script=Arabic}/u.test(value);
+        const hasLatin = /\p{Script=Latin}/u.test(value);
         if (!hasArabic && !hasLatin) return;
 
         const explicit = parent.closest('[dir="rtl"], [dir="ltr"], [dir="auto"]');
