@@ -2717,3 +2717,41 @@ header.no-print #siteBadge {
     margin: 0 !important;
   }
 }
+
+
+/* Live UI: compact Erklärung spacing and let Shortcut panels size to content. */
+#contentViewport .grammar-explanation-card {
+  padding: .45rem .75rem !important;
+  line-height: 1.55 !important;
+  margin-block: .45rem !important;
+}
+#contentViewport .grammar-explanation-card .grammar-explanation-label {
+  margin: 0 0 .15rem !important;
+  line-height: 1.35 !important;
+}
+#contentViewport .grammar-explanation-card > :not(.grammar-explanation-label) {
+  margin-block: .12rem !important;
+}
+#contentViewport .rule-shortcut-card,
+#contentViewport .shortcut-card {
+  display: flow-root !important;
+  box-sizing: border-box !important;
+  height: fit-content !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+#contentViewport .rule-shortcut-card > *,
+#contentViewport .shortcut-card > * {
+  min-height: 0 !important;
+  max-height: none !important;
+}
+#contentViewport .rule-shortcut-card .mixed-content,
+#contentViewport .shortcut-card > p,
+#contentViewport .shortcut-card > div {
+  height: auto !important;
+  min-height: 0 !important;
+}
