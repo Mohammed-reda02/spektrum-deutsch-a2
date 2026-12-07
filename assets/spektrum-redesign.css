@@ -2960,3 +2960,20 @@ header.no-print #siteBadge {
     unicode-bidi: isolate !important;
   }
 }
+
+
+/* Shortcut text: each source line has its own Arabic/German direction. */
+.shortcut-body .shortcut-line,
+.shortcut-example .shortcut-line {
+  display: block;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+.shortcut-body .shortcut-line + .shortcut-line,
+.shortcut-example .shortcut-line + .shortcut-line {
+  margin-top: 0.2rem;
+}
+.shortcut-body .shortcut-line-spacer,
+.shortcut-example .shortcut-line-spacer {
+  min-height: 0.45rem;
+}
