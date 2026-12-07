@@ -665,3 +665,255 @@ body { background:#FFFFFF !important; color:#171717 !important; }
 #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r span {
   color:#FFFFFF !important;
 }
+
+
+/* =========================================================
+   SPEKTRUM DESIGN SYSTEM — canonical wine / coral palette
+   One coherent palette for navigation, cards and reading UI.
+   ========================================================= */
+:root {
+  --sp-wine: #351016;
+  --sp-crimson: #A52E36;
+  --sp-coral: #E25454;
+  --sp-bright: #FF806A;
+  --sp-light: #FFB29D;
+  --sp-pink: #FFE5DE;
+  --sp-paper: #FFFAF8;
+  --sp-ink: #171717;
+  --sp-dark-bg: #101010;
+  --sp-dark-surface: #1B1B1B;
+  --sp-dark-surface-raised: #242424;
+  --sp-border: #F0DFDC;
+  --sp-muted: #725B5D;
+}
+
+/* Typography: Cairo for Arabic UI, Inter for German text. */
+html, body, button, input, textarea, select {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+}
+.de-text, [lang="de"], .grammar-rule-title-de {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* Light surfaces and readable near-black typography. */
+body { background:var(--sp-paper) !important; color:var(--sp-ink) !important; }
+#sidebarNav, #sidebarAccountActions, #sidebarFooter {
+  background:#FFFFFF !important;
+  border-color:var(--sp-border) !important;
+}
+#sidebarNav { box-shadow:8px 0 28px rgba(53,16,22,.06) !important; }
+header.no-print {
+  background:var(--sp-wine) !important;
+  border-color:var(--sp-crimson) !important;
+}
+#siteLogo, #siteBadge {
+  background:#FFFFFF !important;
+  color:var(--sp-wine) !important;
+  border-color:rgba(255,255,255,.22) !important;
+}
+.redesign-nav-btn { color:#292020 !important; }
+.redesign-nav-btn i { color:var(--sp-crimson) !important; }
+.redesign-nav-btn:hover, .redesign-nav-btn.is-active {
+  background:var(--sp-pink) !important;
+  color:var(--sp-wine) !important;
+  border-color:#F1C9C1 !important;
+}
+.redesign-nav-btn.is-active i { color:var(--sp-crimson) !important; }
+.redesign-nav-arrow {
+  background:#FFF5F1 !important;
+  border-color:#F0D8D1 !important;
+  color:var(--sp-crimson) !important;
+}
+.redesign-nav-arrow:hover, .redesign-nav-arrow[aria-expanded="true"] {
+  background:var(--sp-pink) !important;
+  color:var(--sp-wine) !important;
+}
+.redesign-section-submenu { border-color:#E8B9AD !important; }
+.redesign-index-link { color:#292020 !important; }
+.redesign-index-link:hover {
+  background:#FFF0EC !important;
+  border-color:#F1C9C1 !important;
+  color:var(--sp-wine) !important;
+}
+.redesign-index-link-main > i { color:var(--sp-crimson) !important; }
+.redesign-index-link-meta { color:#80696A !important; }
+
+/* Chapter title chips: solid dark wine, never a pale fill or gradient. */
+#redesignSidebarNav .redesign-chapter-title,
+#redesignMobileMenu .redesign-chapter-title {
+  background:var(--sp-wine) !important;
+  background-image:none !important;
+  border-color:var(--sp-wine) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 3px 9px rgba(53,16,22,.12);
+}
+#redesignSidebarNav .redesign-chapter-title *,
+#redesignMobileMenu .redesign-chapter-title * { color:#FFFFFF !important; }
+#redesignSidebarNav .redesign-chapter-title:hover,
+#redesignMobileMenu .redesign-chapter-title:hover {
+  background:var(--sp-crimson) !important;
+  background-image:none !important;
+  border-color:var(--sp-crimson) !important;
+}
+
+/* Home hero: a single, consistent dark-wine surface. */
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
+  background:var(--sp-wine) !important;
+  background-image:none !important;
+  border:1px solid var(--sp-wine) !important;
+  color:#FFFFFF !important;
+}
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r * { color:#FFFFFF !important; }
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r > span {
+  background:var(--sp-crimson) !important;
+  color:#FFFFFF !important;
+}
+
+/* Dashboard cards and exam cards: neutral surfaces, wine/coral accents only. */
+#contentViewport .book-page,
+#contentViewport .bg-white,
+#contentViewport .bg-slate-50,
+.exam-index-card {
+  background:#FFFFFF !important;
+  color:var(--sp-ink) !important;
+  border-color:var(--sp-border) !important;
+}
+#contentViewport .text-slate-900,
+#contentViewport .text-slate-800,
+#contentViewport .text-slate-700,
+#contentViewport .text-slate-600 { color:var(--sp-ink) !important; }
+#contentViewport .text-slate-500,
+#contentViewport .text-slate-400 { color:#725B5D !important; }
+#contentViewport .text-brand-700,
+#contentViewport .text-brand-800 { color:var(--sp-crimson) !important; }
+.exam-index-card:hover {
+  border-color:var(--sp-coral) !important;
+  box-shadow:0 10px 24px rgba(53,16,22,.08) !important;
+}
+.exam-index-count {
+  background:var(--sp-pink) !important;
+  color:var(--sp-wine) !important;
+}
+.redesign-chapter-metric {
+  background:#FFFFFF !important;
+  border-color:#F0DFDC !important;
+  color:#514143 !important;
+}
+.redesign-chapter-metric i,
+.redesign-chapter-metric strong { color:var(--sp-crimson) !important; }
+
+/* Mobile navigation uses the same dark-wine identity. */
+#redesignMobileDock {
+  background:rgba(53,16,22,.97) !important;
+  border-color:rgba(255,229,222,.2) !important;
+  color:var(--sp-pink) !important;
+}
+.dock-action { color:var(--sp-pink) !important; }
+.dock-action:hover, .dock-action[aria-expanded="true"] {
+  background:var(--sp-crimson) !important;
+  color:#FFFFFF !important;
+}
+.dock-action.dock-active { background:var(--sp-coral) !important; color:#FFFFFF !important; }
+#redesignMobileMenu { background:rgba(53,16,22,.985) !important; }
+#redesignMobileMenu .redesign-nav-btn,
+#redesignMobileMenu .redesign-index-link { color:#FFFFFF !important; }
+#redesignMobileMenu .redesign-nav-btn i,
+#redesignMobileMenu .redesign-index-link-main > i { color:var(--sp-light) !important; }
+#redesignMobileMenu .redesign-nav-btn:hover,
+#redesignMobileMenu .redesign-index-link:hover {
+  background:#542027 !important;
+  border-color:#7D2A35 !important;
+  color:#FFFFFF !important;
+}
+#redesignMobileMenu .redesign-chapter-metric {
+  background:rgba(255,255,255,.08) !important;
+  border-color:rgba(255,229,222,.16) !important;
+  color:#FFFFFF !important;
+}
+
+/* Dark mode: true charcoal surfaces with the same wine/coral accents. */
+.dark body { background:#101010 !important; color:#F5F5F5 !important; }
+.dark header.no-print { background:#171012 !important; border-color:#492027 !important; }
+.dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:var(--sp-wine) !important; }
+.dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter {
+  background:#181818 !important; border-color:#333333 !important;
+}
+.dark .redesign-nav-btn { color:#F2EEEE !important; }
+.dark .redesign-nav-btn i { color:var(--sp-bright) !important; }
+.dark .redesign-nav-btn:hover, .dark .redesign-nav-btn.is-active {
+  background:#3A171D !important; color:#FFFFFF !important; border-color:#64232D !important;
+}
+.dark .redesign-nav-arrow {
+  background:#211719 !important; border-color:#492027 !important; color:var(--sp-light) !important;
+}
+.dark .redesign-nav-arrow:hover, .dark .redesign-nav-arrow[aria-expanded="true"] {
+  background:#3A171D !important; color:#FFFFFF !important;
+}
+.dark .redesign-section-submenu { border-color:#64232D !important; }
+.dark .redesign-index-link { color:#F2EEEE !important; }
+.dark .redesign-index-link:hover { background:#3A171D !important; color:#FFFFFF !important; }
+.dark #redesignSidebarNav .redesign-chapter-title,
+.dark #redesignMobileMenu .redesign-chapter-title {
+  background:var(--sp-wine) !important;
+  background-image:none !important;
+  border-color:var(--sp-crimson) !important;
+  color:#FFFFFF !important;
+}
+.dark #contentViewport .book-page,
+.dark #contentViewport .bg-white,
+.dark #contentViewport .bg-slate-50,
+.dark #contentViewport .bg-slate-100,
+.dark #contentViewport .bg-slate-800,
+.dark .exam-index-card {
+  background:#1B1B1B !important;
+  color:#F5F5F5 !important;
+  border-color:#383838 !important;
+}
+.dark #contentViewport .text-slate-900,
+.dark #contentViewport .text-slate-800,
+.dark #contentViewport .text-slate-700,
+.dark #contentViewport .text-slate-600,
+.dark #contentViewport .text-slate-500,
+.dark #contentViewport .text-slate-400 { color:#EAEAEA !important; }
+.dark .exam-index-count,
+.dark .redesign-chapter-metric {
+  background:#2A171B !important;
+  border-color:#54232B !important;
+  color:#FFFFFF !important;
+}
+.dark .exam-index-count,
+.dark .redesign-chapter-metric i,
+.dark .redesign-chapter-metric strong { color:var(--sp-light) !important; }
+.dark #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
+  background:var(--sp-wine) !important;
+  background-image:none !important;
+}
+.dark #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r * { color:#FFFFFF !important; }
+
+/* Small, calm page transitions — fade + a short upward settle, no dramatic zoom. */
+#contentViewport.sp-page-enter > :first-child {
+  animation:sp-page-enter .26s cubic-bezier(.22,.7,.25,1) both;
+}
+@keyframes sp-page-enter {
+  from { opacity:0; transform:translate3d(0,9px,0); }
+  to   { opacity:1; transform:translate3d(0,0,0); }
+}
+.redesign-section-submenu:not([hidden]) {
+  animation:sp-menu-enter .2s ease-out both;
+}
+@keyframes sp-menu-enter {
+  from { opacity:0; transform:translateY(-5px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+#contentViewport .exam-index-card,
+#contentViewport .redesign-nav-btn,
+#contentViewport button,
+#contentViewport a {
+  transition-duration:.2s !important;
+  transition-timing-function:cubic-bezier(.22,.7,.25,1) !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  #contentViewport.sp-page-enter > :first-child,
+  .redesign-section-submenu:not([hidden]) { animation:none !important; }
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
+}
