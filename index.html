@@ -3659,27 +3659,34 @@ Antwort: A"
         const explicit = parent
           ? parent.closest('[dir="rtl"], [dir="ltr"], [dir="auto"]')
           : null;
-        let baseDirection =
-          explicit && explicit.getAttribute("dir") !== "auto"
-            ? explicit.getAttribute("dir")
-            : explicit && explicit.getAttribute("dir") === "auto"
+        let baseDirection = null;
+        if (explicit) {
+          baseDirection =
+            explicit.getAttribute("dir") === "auto"
               ? firstStrongTextDirection(explicit.textContent || value)
-              : null;
+              : explicit.getAttribute("dir");
+          if (explicit.getAttribute("dir") === "auto")
+            explicit.setAttribute("dir", baseDirection);
+        }
 
         if (!baseDirection && parent) {
           const context = parent.closest(".mixed-content, .ar-text, .de-text");
           if (context) {
-            baseDirection = context.classList.contains("de-text") ? "ltr" : "rtl";
+            baseDirection = context.classList.contains("de-text")
+              ? firstStrongTextDirection(context.textContent || value)
+              : "rtl";
+            if (!context.hasAttribute("dir"))
+              context.setAttribute("dir", baseDirection);
           } else {
             const textBlock =
               parent.closest(
                 "p, h1, h2, h3, h4, h5, h6, li, td, th, label, .chapter-redemittel-title, .chapter-redemittel-translation, .chapter-redemittel-example, .struktur-highlight",
               ) || (parent.children.length === 0 ? parent : null);
-            if (textBlock && !textBlock.hasAttribute("dir"))
-              textBlock.setAttribute("dir", "auto");
             baseDirection = firstStrongTextDirection(
               textBlock ? textBlock.textContent : value,
             );
+            if (textBlock && !textBlock.hasAttribute("dir"))
+              textBlock.setAttribute("dir", baseDirection);
           }
         }
         if (!baseDirection) baseDirection = firstStrongTextDirection(value);
