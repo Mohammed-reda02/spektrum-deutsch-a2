@@ -329,8 +329,8 @@
         if (!isMobile() || document.body.classList.contains("dock-menu-open")) return;
         const current = scroller.scrollTop;
         const delta = current - last;
-        if (current < 30 || delta < -3) dock.classList.remove("dock-hidden");
-        else if (delta > 5 && current > 70) dock.classList.add("dock-hidden");
+        if (current < 30 || (delta > 5 && current > 70)) dock.classList.remove("dock-hidden");
+        else if (delta < -3 && current > 30) dock.classList.add("dock-hidden");
         last = current;
       }, { passive: true });
     }
