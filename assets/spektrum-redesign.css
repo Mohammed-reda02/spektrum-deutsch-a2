@@ -2844,3 +2844,15 @@ header.no-print #siteBadge {
   font-size: inherit !important;
   line-height: 1.35 !important;
 }
+
+
+/* Honor Arabic direction on bilingual nodes originally marked as de-text. */
+#contentViewport .de-text[dir="rtl"] {
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  text-align: right !important;
+}
+#contentViewport .de-text[dir="ltr"] {
+  direction: ltr !important;
+  unicode-bidi: plaintext !important;
+}
