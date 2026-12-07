@@ -4384,7 +4384,7 @@ Antwort: A"
       // then isolated by renderMixedDirection without changing their wording.
       function renderShortcutMixedText(rawText) {
         return String(rawText ?? "")
-          .split(/\\r?\\n/)
+          .split(/\r?\n/)
           .map((line) => {
             if (!line.trim()) {
               return '<div class="shortcut-line shortcut-line-spacer" aria-hidden="true">&nbsp;</div>';
