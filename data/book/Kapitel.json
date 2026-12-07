@@ -2246,9 +2246,9 @@
         },
         "table": {
           "headers": [
-            "Nominativ (فاعل)",
-            "Akkusativ (مفعول منصوب)",
-            "Dativ (مجرور Dativ)"
+            "Nominativ",
+            "Akkusativ",
+            "Dativ"
           ],
           "rows": [
             [
@@ -4507,8 +4507,8 @@
         },
         "table": {
           "headers": [
-            "Verbale Struktur (فعلية)",
-            "Nominalstruktur (اسمية رسمية)",
+            "Verbale Struktur",
+            "Nominalstruktur",
             "Bedeutung auf Arabisch"
           ],
           "rows": [
@@ -5211,9 +5211,9 @@
         "table": {
           "headers": [
             "Verb + Präposition",
-            "Frage nach Sache (غير عاقل)",
+            "Frage nach Sachen (unbelebte Dinge)",
             "Pronominaladverb (da-)",
-            "Frage nach Person (عاقل)"
+            "Frage nach Personen (Personen)"
           ],
           "rows": [
             [
@@ -5325,7 +5325,7 @@
         },
         "table": {
           "headers": [
-            "Auslöser (المحفز)",
+            "Auslöser",
             "Beispielstruktur",
             "Beispielsatz mit zu + Infinitiv"
           ],
