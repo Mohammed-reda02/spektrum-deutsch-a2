@@ -310,3 +310,92 @@ body:has(#adminDropdownMenu:not(.hidden)) #sidebarAccountActions > *:not(#adminM
 }
 #adminPasscodeBox,
 #adminDropdownMenu { z-index: 10002 !important; }
+
+
+/* Softer warm-neutral palette: coordinated with the existing cocoa/wine brand. */
+:root {
+  --sp-paper: #F4EFEA;
+  --sp-ink: #403331;
+  --sp-wine: #3A2023;
+  --sp-crimson: #805057;
+  --sp-coral: #B87570;
+  --sp-bright: #C98A7F;
+  --sp-light: #DDB4A8;
+  --sp-pink: #E9D8D0;
+  --sp-dark-bg: #211719;
+  --sp-dark-surface: #302528;
+  --sp-dark-surface-raised: #3A2D30;
+}
+body { background: #F4EFEA !important; color: #403331 !important; }
+#sidebarNav { background: #F8F4F0 !important; border-color: #E3D8D1 !important; }
+#sidebarAccountActions, #sidebarFooter { background: #F5EFEB !important; border-color: #E3D8D1 !important; }
+.redesign-nav-btn { color: #554542; }
+.redesign-nav-btn i { color: #8A5A5D; }
+.redesign-nav-btn:hover, .redesign-nav-btn.is-active { background: #EDE1DA; color: #3A2023; border-color: #DCC7BE; }
+.exam-index-card { background: #FAF7F3; border-color: #E5DAD2; color: #403331; }
+.exam-index-count { background: #EDE1DA; color: #56363A; }
+.dark body { background: #211719 !important; color: #F0E7E1 !important; }
+.dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter { background: #291D20 !important; border-color: #49363A !important; }
+.dark .redesign-nav-btn { color: #E9DDD7; }
+.dark .redesign-nav-btn i { color: #C98A7F; }
+.dark .redesign-nav-btn:hover, .dark .redesign-nav-btn.is-active { background: #493438; color: #FFF7F1; border-color: #65464A; }
+.dark #sidebarAccountActions #penAdminBtn { background: #493438 !important; color: #F1DFD7 !important; border-color: #65464A; }
+.dark .exam-index-card { background: #302528; border-color: #49363A; color: #F1E8E2; }
+.dark .exam-index-count { background: #493438; color: #F1DFD7; }
+
+
+/* Expandable lesson and exam indexes in desktop sidebar and mobile menu. */
+.redesign-section-group { display:flex; flex-direction:column; gap:3px; }
+.redesign-section-row { display:flex; align-items:center; gap:4px; }
+.redesign-section-main { flex:1 1 auto; min-width:0; }
+.redesign-nav-arrow {
+  flex:0 0 36px; width:36px; height:42px; display:flex; align-items:center; justify-content:center;
+  border:1px solid #E4D8D1; border-radius:12px; background:#F5EFEB; color:#76585A;
+  transition:background .18s ease,transform .2s ease,color .18s ease;
+}
+.redesign-nav-arrow:hover { background:#EDE1DA; color:#56363A; }
+.redesign-nav-arrow[aria-expanded="true"] { background:#E7D7CF; color:#56363A; }
+.redesign-nav-arrow[aria-expanded="true"] i { transform:rotate(180deg); }
+.redesign-nav-arrow i { transition:transform .2s ease; font-size:11px; }
+.redesign-section-submenu {
+  display:flex; flex-direction:column; gap:5px; padding:7px 6px 9px 12px;
+  margin:0 0 4px 7px; border-left:2px solid #D9C5BC;
+}
+.redesign-section-submenu[hidden] { display:none !important; }
+.redesign-chapter-group { display:flex; flex-direction:column; gap:4px; }
+.redesign-index-link {
+  display:flex; align-items:center; justify-content:space-between; width:100%; min-width:0;
+  padding:8px 9px; border:1px solid transparent; border-radius:11px;
+  background:transparent; color:#554542; text-align:left; font-size:11px; line-height:1.4;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.redesign-index-link:hover { background:#EFE5DF; border-color:#E1D1C8; color:#3A2023; }
+.redesign-index-link-main { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+.redesign-index-link-main > i { width:15px; margin-top:2px; color:#94666A; text-align:center; flex:0 0 15px; }
+.redesign-index-link-text { display:flex; flex-direction:column; min-width:0; }
+.redesign-index-link-title { font-weight:750; overflow-wrap:anywhere; }
+.redesign-index-link-meta { margin-top:2px; color:#927E78; font-size:10px; }
+.redesign-chapter-title { background:#F1E8E2; border-color:#E6D8D0; color:#493538; font-size:11px; }
+.redesign-chapter-topics { display:grid; gap:2px; padding-left:14px; }
+.redesign-chapter-topics .redesign-index-link { padding:6px 8px; }
+.redesign-exam-link { background:#F8F4F0; border-color:#E9DFD8; }
+.redesign-exam-link .redesign-index-link { flex:1; }
+.redesign-index-empty { padding:10px; color:#927E78; font-size:11px; }
+#redesignMobileMenu .redesign-section-submenu { max-height:42vh; overflow-y:auto; }
+#redesignMobileMenu .redesign-section-main { color:#FFF3EE; }
+#redesignMobileMenu .redesign-nav-arrow { background:rgba(255,255,255,.08); border-color:rgba(255,230,220,.16); color:#F0DCD4; }
+#redesignMobileMenu .redesign-index-link { color:#F3E7E1; }
+#redesignMobileMenu .redesign-index-link:hover,
+#redesignMobileMenu .redesign-chapter-title { background:#493438; border-color:#65464A; color:#FFF7F1; }
+#redesignMobileMenu .redesign-index-link-meta { color:#C9AAA0; }
+.dark .redesign-nav-arrow { background:#352629; border-color:#584247; color:#E8CFC7; }
+.dark .redesign-nav-arrow:hover, .dark .redesign-nav-arrow[aria-expanded="true"] { background:#493438; color:#FFF4EE; }
+.dark .redesign-section-submenu { border-color:#65464A; }
+.dark .redesign-index-link { color:#E9DDD7; }
+.dark .redesign-index-link:hover { background:#493438; border-color:#65464A; color:#FFF7F1; }
+.dark .redesign-chapter-title, .dark .redesign-exam-link { background:#382A2D; border-color:#584247; color:#F4E9E3; }
+.dark .redesign-index-link-meta, .dark .redesign-index-empty { color:#C7AAA1; }
+@media (max-width:1023px) {
+  #redesignMobileMenu { grid-template-columns:1fr; max-height:min(72vh,620px); overflow-y:auto; }
+  #redesignMobileMenu .redesign-section-submenu { max-height:38vh; }
+}
