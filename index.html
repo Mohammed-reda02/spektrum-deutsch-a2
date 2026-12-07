@@ -4379,6 +4379,23 @@ Antwort: A"
         showToast("Lerntipp gelöscht.");
       }
 
+      // Render shortcut content one line at a time so Arabic and German
+      // lines get independent writing directions. Mixed-language lines are
+      // then isolated by renderMixedDirection without changing their wording.
+      function renderShortcutMixedText(rawText) {
+        return String(rawText ?? "")
+          .split(/\\r?\\n/)
+          .map((line) => {
+            if (!line.trim()) {
+              return '<div class="shortcut-line shortcut-line-spacer" aria-hidden="true">&nbsp;</div>';
+            }
+            const direction = firstStrongTextDirection(line);
+            const lang = direction === "rtl" ? "ar" : "de";
+            return `<div class="shortcut-line" dir="${direction}" lang="${lang}">${renderMixedDirection(escapeA2Html(line))}</div>`;
+          })
+          .join("");
+      }
+
       function renderShortcutsView() {
         const viewport = document.getElementById("contentViewport");
         const generalList = shortcutsBank.general || [];
@@ -4464,8 +4481,8 @@ Antwort: A"
                   ${isEditMode && (isGeneral || sc.deletable) ? `<button onclick="deleteShortcutItem('${targetBucket}', ${targetIdx}, this)" class="text-slate-400 hover:text-red-600 text-xs px-1.5" title="Löschen"><i class="fa-solid fa-trash-can"></i></button>` : ""}
                 </div>
               </div>
-              <p class="mixed-content text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="rtl" lang="ar">${renderMixedDirection(sc.body)}</p>
-              ${sc.ex ? `<div class="mixed-content text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1" dir="rtl" lang="ar">${renderMixedDirection(sc.ex)}</div>` : ""}
+              <div class="mixed-content shortcut-body text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${renderShortcutMixedText(sc.body)}</div>
+              ${sc.ex ? `<div class="mixed-content shortcut-example text-xs text-slate-500 dark:text-slate-400 border-r-2 border-purple-400 pr-2.5 pt-1">${renderShortcutMixedText(sc.ex)}</div>` : ""}
             </div>
           `;
                 })
