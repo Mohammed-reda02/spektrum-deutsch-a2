@@ -5532,7 +5532,7 @@ Antwort: A"
 
     .print-cover {
       box-sizing: border-box;
-      min-height: 273mm;
+      min-height: 100vh;
       margin: -12mm;
       padding: 12mm;
       display: flex;
@@ -5572,7 +5572,7 @@ Antwort: A"
     }
 
     @media print {
-      @page { size: A4; margin: 12mm; }
+      @page { size: auto; margin: 12mm; }
       html, body { height: auto !important; overflow: visible !important; background: #FFFFFF !important; }
       body { display: block !important; padding: 0 !important; }
       *, *::before, *::after {
@@ -5642,7 +5642,7 @@ Antwort: A"
       /* Use the actual lesson-title rectangle as the printed chapter cover. */
       #printContent .print-lesson-cover {
         box-sizing: border-box !important;
-        min-height: 273mm !important;
+        min-height: 100vh !important;
         margin: -12mm -12mm 0 !important;
         padding: 22mm 18mm !important;
         display: flex !important;
