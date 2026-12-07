@@ -142,7 +142,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
 .dark .text-brand-800, .dark .text-brand-700 { color:#FFB29D !important; }
 .dark .border-brand-700 { border-color:#A52E36 !important; }
 
-@media (max-width:1023px) {
+@media (max-width:767px) {
   header.no-print button[onclick="toggleDarkMode()"] { display:none !important; }
   #sidebarNav, #sidebarBackdrop { display:none !important; }
   #desktopSidebarToggle { display:none !important; }
@@ -185,7 +185,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
   #mainContentArea { padding:14px 14px 104px !important; }
   #contentViewport { padding-bottom:12px; }
 }
-@media (min-width:1024px) {
+@media (min-width:768px) {
   #redesignMobileDock, #redesignMobileMenu { display:none !important; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -283,7 +283,7 @@ body:has(#adminDropdownMenu:not(.hidden))::before {
   from { opacity: 0; transform: translate(-50%, -47%) scale(.97); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   #redesignMobileMenu { grid-template-columns: 1fr; }
 }
 
@@ -395,7 +395,7 @@ body { background: #F4EFEA !important; color: #403331 !important; }
 .dark .redesign-index-link:hover { background:#493438; border-color:#65464A; color:#FFF7F1; }
 .dark .redesign-chapter-title, .dark .redesign-exam-link { background:#382A2D; border-color:#584247; color:#F4E9E3; }
 .dark .redesign-index-link-meta, .dark .redesign-index-empty { color:#C7AAA1; }
-@media (max-width:1023px) {
+@media (max-width:767px) {
   #redesignMobileMenu { grid-template-columns:1fr; max-height:min(72vh,620px); overflow-y:auto; }
   #redesignMobileMenu .redesign-section-submenu { max-height:38vh; }
 }
@@ -627,7 +627,7 @@ body { background:#FFFFFF !important; color:#171717 !important; }
   overscroll-behavior-y:contain !important;
   touch-action:pan-y !important;
 }
-@media (max-width:1023px) {
+@media (max-width:767px) {
   #redesignMobileMenu { max-height:calc(100dvh - 120px) !important; }
 }
 
@@ -947,7 +947,7 @@ header.no-print {
 /* Mobile + Google Sites iframe navigation reliability.
    Keep the dock attached to the embedded viewport and make both the label and
    chevron open the lesson/exam submenus. */
-@media (max-width:1023px) {
+@media (max-width:767px) {
   #redesignMobileDock {
     position:fixed !important;
     z-index:2147483000 !important;
@@ -1009,7 +1009,7 @@ header.no-print {
 
 
 /* Robust touch behavior for expandable navigation inside mobile embeds. */
-@media (max-width:1023px) {
+@media (max-width:767px) {
   #redesignMobileMenu .redesign-section-row {
     display:flex !important;
     align-items:stretch !important;
@@ -1049,7 +1049,7 @@ header.no-print {
 
 
 /* Flat mobile content menu: lesson and exam entries are all directly visible. */
-@media (max-width:1023px) {
+@media (max-width:767px) {
   #redesignMobileMenu .redesign-mobile-group-title {
     display:flex !important;
     align-items:center !important;
@@ -1104,4 +1104,184 @@ header.no-print {
     background:#542027 !important;
     border-color:#A52E36 !important;
   }
+}
+
+
+/* Original Spektrum A2 palette restored from the original main branch. */
+:root {
+  --sp-wine: #73332A;
+  --sp-crimson: #8F4338;
+  --sp-coral: #A85548;
+  --sp-bright: #B96B5B;
+  --sp-light: #F0C7A5;
+  --sp-pink: #F5E6E3;
+  --sp-paper: #FAF7F6;
+  --sp-ink: #1E293B;
+  --sp-dark-bg: #0F172A;
+  --sp-dark-surface: #1E293B;
+  --sp-dark-surface-raised: #27364B;
+}
+body { background:#FAF7F6 !important; color:#1E293B !important; }
+header.no-print {
+  background:#73332A !important;
+  border-color:#8F4338 !important;
+  box-shadow:0 8px 28px rgba(84,35,28,.14) !important;
+}
+#siteLogo { background:#F59E0B !important; color:#0F172A !important; }
+#siteBadge { background:#0D9488 !important; }
+#globalSearchInput {
+  background:rgba(84,35,28,.78) !important;
+  border-color:#A85548 !important;
+}
+header #themeIcon { color:#FCD34D !important; }
+#desktopSidebarToggle {
+  border-color:rgba(255,255,255,.22) !important;
+  color:#FCD34D !important;
+  background:rgba(255,255,255,.08) !important;
+}
+#desktopSidebarToggle:hover { background:rgba(255,255,255,.16) !important; }
+#sidebarNav {
+  background:#FFFFFF !important;
+  border-color:#E2E8F0 !important;
+  box-shadow:8px 0 30px rgba(84,35,28,.05) !important;
+}
+#sidebarAccountActions, #sidebarFooter {
+  background:#FFFFFF !important;
+  border-color:#E2E8F0 !important;
+}
+.redesign-nav-btn { color:#334155 !important; }
+.redesign-nav-btn i { color:#8F4338 !important; }
+.redesign-nav-btn:hover,
+.redesign-nav-btn.is-active {
+  background:#F5E6E3 !important;
+  color:#54231C !important;
+  border-color:#E8C9C3 !important;
+}
+.redesign-nav-btn.is-active i { color:#007A3D !important; }
+.redesign-nav-arrow {
+  background:#F5E6E3 !important;
+  border-color:#E8C9C3 !important;
+  color:#73332A !important;
+}
+.redesign-section-submenu { border-left-color:#A85548 !important; }
+.redesign-index-link { color:#334155 !important; }
+.redesign-index-link:hover {
+  background:#F5E6E3 !important;
+  border-color:#E8C9C3 !important;
+  color:#54231C !important;
+}
+.redesign-index-link-main > i { color:#007A3D !important; }
+.redesign-index-link-meta { color:#64748B !important; }
+.redesign-chapter-title {
+  background:#73332A !important;
+  border-color:#8F4338 !important;
+  color:#FFFFFF !important;
+}
+.redesign-chapter-title .redesign-index-link-title,
+.redesign-chapter-title .redesign-index-link-main > i { color:#FFFFFF !important; }
+.redesign-chapter-title:hover {
+  background:#8F4338 !important;
+  border-color:#A85548 !important;
+}
+.redesign-chapter-metric {
+  background:#ECFDF5 !important;
+  border-color:#A7F3D0 !important;
+  color:#065F46 !important;
+}
+.redesign-chapter-metric i { color:#007A3D !important; }
+.redesign-chapter-metric strong { color:#065F46 !important; }
+#contentViewport .book-page {
+  background:#FFFFFF !important;
+  border-color:#E2E8F0 !important;
+  box-shadow:0 8px 24px rgba(115,51,42,.08) !important;
+  color:#1E293B !important;
+}
+#contentViewport .text-slate-900,
+#contentViewport .text-slate-800 { color:#1E293B !important; }
+#contentViewport .text-slate-700 { color:#334155 !important; }
+#contentViewport .text-slate-600,
+#contentViewport .text-slate-500 { color:#475569 !important; }
+.dark body { background:#0F172A !important; color:#E2E8F0 !important; }
+.dark header.no-print { background:#0F172A !important; border-color:#1E293B !important; }
+.dark #sidebarNav,
+.dark #sidebarAccountActions,
+.dark #sidebarFooter { background:#1E293B !important; border-color:#334155 !important; }
+.dark .redesign-nav-btn { color:#E2E8F0 !important; }
+.dark .redesign-nav-btn i { color:#10B981 !important; }
+.dark .redesign-nav-btn:hover,
+.dark .redesign-nav-btn.is-active {
+  background:#334155 !important;
+  color:#FFFFFF !important;
+  border-color:#475569 !important;
+}
+.dark .redesign-nav-btn.is-active i { color:#34D399 !important; }
+.dark .redesign-nav-arrow {
+  background:#27364B !important;
+  border-color:#475569 !important;
+  color:#E2E8F0 !important;
+}
+.dark .redesign-section-submenu { border-left-color:#10B981 !important; }
+.dark .redesign-index-link { color:#E2E8F0 !important; }
+.dark .redesign-index-link:hover {
+  background:#334155 !important;
+  border-color:#475569 !important;
+  color:#FFFFFF !important;
+}
+.dark .redesign-index-link-main > i { color:#34D399 !important; }
+.dark .redesign-index-link-meta { color:#94A3B8 !important; }
+.dark .redesign-chapter-title {
+  background:#54231C !important;
+  border-color:#8F4338 !important;
+  color:#FFFFFF !important;
+}
+.dark .redesign-chapter-metric {
+  background:#064E3B !important;
+  border-color:#047857 !important;
+  color:#D1FAE5 !important;
+}
+.dark .redesign-chapter-metric i,
+.dark .redesign-chapter-metric strong { color:#A7F3D0 !important; }
+.dark #contentViewport .book-page,
+.dark #contentViewport .bg-white,
+.dark #contentViewport .bg-slate-50,
+.dark #contentViewport .bg-slate-100,
+.dark #contentViewport .bg-slate-800 {
+  background:#1E293B !important;
+  border-color:#334155 !important;
+  color:#E2E8F0 !important;
+}
+.dark #contentViewport .text-slate-900,
+.dark #contentViewport .text-slate-800,
+.dark #contentViewport .text-slate-700,
+.dark #contentViewport .text-slate-600,
+.dark #contentViewport .text-slate-500 { color:#E2E8F0 !important; }
+.dark #contentViewport input,
+.dark #contentViewport textarea,
+.dark #contentViewport select {
+  background:#0F172A !important;
+  color:#E2E8F0 !important;
+  border-color:#475569 !important;
+}
+
+/* Tablets use the same desktop workspace and sidebar as laptops. */
+@media (min-width:768px) and (max-width:1023px) {
+  header.no-print > div { flex-wrap:wrap !important; }
+  #sidebarNav {
+    display:flex !important;
+    position:sticky !important;
+    top:0 !important;
+    left:auto !important;
+    height:100% !important;
+    min-height:0 !important;
+    flex:0 0 17.5rem !important;
+    width:17.5rem !important;
+    transform:none !important;
+    visibility:visible !important;
+    z-index:30 !important;
+  }
+  #sidebarNav > div:first-child { display:none !important; }
+  #sidebarBackdrop { display:none !important; }
+  #mainWorkspace { flex-direction:row !important; }
+  #mainContentShell { min-width:0 !important; flex:1 1 auto !important; }
+  #redesignMobileDock, #redesignMobileMenu { display:none !important; }
 }
