@@ -579,3 +579,54 @@ body { background:#FFFFFF !important; color:#171717 !important; }
   color:#F5F5F5 !important;
 }
 .dark .exam-index-card { background:#1B1B1B !important; color:#F5F5F5 !important; border-color:#383838 !important; }
+
+
+/* Restore scrolling for the redesigned lesson/exam navigation lists.
+   The original chapter list is intentionally hidden; #redesignSidebarNav is
+   the active desktop navigation scroll container. */
+#sidebarNav {
+  min-height:0 !important;
+  height:100% !important;
+  overflow:hidden !important;
+}
+#redesignSidebarNav {
+  display:flex !important;
+  flex:1 1 0% !important;
+  min-height:0 !important;
+  height:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  overscroll-behavior-y:contain !important;
+  touch-action:pan-y !important;
+  scrollbar-gutter:stable;
+  padding-bottom:18px !important;
+}
+#redesignSidebarNav .redesign-section-submenu {
+  max-height:min(48vh,420px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+}
+#redesignMobileMenu {
+  max-height:calc(100dvh - 120px) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  overscroll-behavior-y:contain !important;
+  touch-action:pan-y !important;
+  scrollbar-gutter:stable;
+}
+#redesignMobileMenu .redesign-section-submenu {
+  max-height:min(42dvh,320px) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  overscroll-behavior-y:contain !important;
+  touch-action:pan-y !important;
+}
+@media (max-width:1023px) {
+  #redesignMobileMenu { max-height:calc(100dvh - 120px) !important; }
+}
