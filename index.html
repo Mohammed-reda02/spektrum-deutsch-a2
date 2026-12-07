@@ -298,6 +298,29 @@
           break-inside: avoid;
           page-break-inside: avoid;
         }
+
+        /* Keep the same Arabic RTL / German LTR behavior in every print mode. */
+        #mainContentArea [dir="rtl"],
+        #singleChapterPrintRoot [dir="rtl"] {
+          direction: rtl !important;
+          text-align: right !important;
+          unicode-bidi: plaintext !important;
+        }
+        #mainContentArea [dir="ltr"],
+        #singleChapterPrintRoot [dir="ltr"] {
+          direction: ltr !important;
+          unicode-bidi: plaintext !important;
+        }
+        #mainContentArea bdi[dir="rtl"],
+        #singleChapterPrintRoot bdi[dir="rtl"] {
+          direction: rtl !important;
+          unicode-bidi: isolate !important;
+        }
+        #mainContentArea bdi[dir="ltr"],
+        #singleChapterPrintRoot bdi[dir="ltr"] {
+          direction: ltr !important;
+          unicode-bidi: isolate !important;
+        }
       }
 
       /* Facebook-style scroll chrome: hide the full top bar while moving down,
@@ -3641,6 +3664,38 @@ Antwort: A"
         return "ltr";
       }
 
+      // Assign a base direction to text blocks that do not already declare one.
+      // This also covers Arabic-only or German-only text, not just mixed text nodes.
+      function applyAutomaticTextDirection(root) {
+        if (!root) return;
+        const selector = [
+          "p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "td", "th",
+          "label", "blockquote", "dd", "dt", "figcaption",
+          ".grammar-explanation-card", ".shortcut-card", ".rule-shortcut-card",
+          ".chapter-redemittel-title", ".chapter-redemittel-translation",
+          ".chapter-redemittel-example", "div"
+        ].join(",");
+        const elements = [];
+        if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector))
+          elements.push(root);
+        if (root.querySelectorAll)
+          elements.push(...root.querySelectorAll(selector));
+
+        elements.forEach((el) => {
+          if (el.hasAttribute("dir") ||
+              el.matches("bdi, code, pre, script, style, textarea, input, select, option, .de-text, .ar-text, .mixed-content, .struktur-highlight, [contenteditable='true']"))
+            return;
+          // A wrapper containing other block elements should not receive its own
+          // direction; its actual text blocks will be handled individually.
+          if (el.tagName === "DIV" &&
+              el.querySelector("p,h1,h2,h3,h4,h5,h6,li,td,th,blockquote,dd,dt,figcaption,div"))
+            return;
+          const value = el.textContent || "";
+          if (!/[\\p{Script=Arabic}\\p{Script=Latin}]/u.test(value)) return;
+          el.setAttribute("dir", firstStrongTextDirection(value));
+        });
+      }
+
       function isolateMixedDirectionTextNode(node) {
         if (!node || node.nodeType !== Node.TEXT_NODE || !node.parentNode)
           return;
@@ -3737,6 +3792,7 @@ Antwort: A"
         if (!root) return;
         if (root.nodeType === Node.TEXT_NODE) {
           isolateMixedDirectionTextNode(root);
+          applyAutomaticTextDirection(root.parentElement);
           return;
         }
         if (
@@ -3749,6 +3805,7 @@ Antwort: A"
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         nodes.forEach(isolateMixedDirectionTextNode);
+        applyAutomaticTextDirection(root);
       }
 
       let mixedDirectionObserverInstalled = false;
@@ -3759,8 +3816,10 @@ Antwort: A"
         normalizeMixedDirectionSubtree(viewport);
         const observer = new MutationObserver((records) => {
           records.forEach((record) => {
-            if (record.type === "characterData")
+            if (record.type === "characterData") {
               isolateMixedDirectionTextNode(record.target);
+              applyAutomaticTextDirection(record.target.parentElement);
+            }
             record.addedNodes.forEach((node) => normalizeMixedDirectionSubtree(node));
           });
         });
