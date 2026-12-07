@@ -216,6 +216,15 @@
     return group;
   }
 
+  function moveAccountControlsToSidebar() {
+    const account = $("sidebarAccountActions");
+    if (!account) return;
+    ["loginBtn", "userBox", "adminMenuContainer"].forEach((id) => {
+      const control = $(id);
+      if (control && control.parentElement !== account) account.appendChild(control);
+    });
+  }
+
   function buildDesktopNav() {
     const sidebar = $("sidebarNav");
     if (!sidebar || $("redesignSidebarNav")) return;
@@ -472,6 +481,7 @@
     if (document.body.dataset.spektrumRedesign === "ready") return;
     document.body.dataset.spektrumRedesign = "ready";
     document.body.classList.toggle("spektrum-embedded", window.self !== window.top);
+    moveAccountControlsToSidebar();
     buildDesktopNav();
     buildDesktopToggle();
     // Mobile navigation reuses the desktop sidebar drawer; no separate bottom dock.
