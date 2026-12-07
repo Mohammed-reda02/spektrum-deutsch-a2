@@ -3724,11 +3724,11 @@ Antwort: A"
             return `
           <section class="grammar-rule-card book-page rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
             <div class="grammar-rule-heading flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
-              <div class="flex items-center gap-2.5">
+              <div class="grammar-rule-title-group flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${rule.num}</span>
-                <div>
-                  <h3 class="font-extrabold text-base sm:text-lg text-brand-800 dark:text-amber-400">${rule.titleAr}</h3>
-                  <div class="de-text text-xs sm:text-sm font-bold text-teal-700 dark:text-teal-400">${rule.titleDe}</div>
+                <div class="grammar-rule-title-stack">
+                  <h3 class="grammar-rule-title-ar" dir="rtl" lang="ar">${renderMixedDirection(escapeA2Html(rule.titleAr || ""))}</h3>
+                  <div class="grammar-rule-title-de" dir="ltr" lang="de">${escapeA2Html(rule.titleDe || "")}</div>
                 </div>
               </div>
               ${PROGRESS_APP.renderBookmarkBtn(`rule:${ch.id}:${rIdx}`, { type: "rule", chapterId: ch.id, code: ch.code, title: rule.titleDe || rule.titleAr, subtitle: rule.titleAr || "" })}
