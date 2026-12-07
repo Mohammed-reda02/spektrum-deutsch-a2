@@ -630,3 +630,38 @@ body { background:#FFFFFF !important; color:#171717 !important; }
 @media (max-width:1023px) {
   #redesignMobileMenu { max-height:calc(100dvh - 120px) !important; }
 }
+
+
+/* Restore the original dark Spektrum panels; only change their typography to white.
+   Keep the panel backgrounds intact instead of turning them into pale cards. */
+#redesignSidebarNav .redesign-chapter-title,
+#redesignMobileMenu .redesign-chapter-title {
+  background:#351016 !important;
+  border-color:#A52E36 !important;
+  color:#FFFFFF !important;
+}
+#redesignSidebarNav .redesign-chapter-title .redesign-index-link-title,
+#redesignSidebarNav .redesign-chapter-title .redesign-index-link-main > i,
+#redesignMobileMenu .redesign-chapter-title .redesign-index-link-title,
+#redesignMobileMenu .redesign-chapter-title .redesign-index-link-main > i {
+  color:#FFFFFF !important;
+}
+#redesignSidebarNav .redesign-chapter-title:hover,
+#redesignMobileMenu .redesign-chapter-title:hover {
+  background:#A52E36 !important;
+  border-color:#E25454 !important;
+  color:#FFFFFF !important;
+}
+
+/* The home/dashboard hero keeps its original dark wine-to-red gradient.
+   White text is applied without recoloring the surrounding lesson cards. */
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
+  background:linear-gradient(105deg,#351016 0%,#A52E36 58%,#E25454 100%) !important;
+  border-color:#A52E36 !important;
+  color:#FFFFFF !important;
+}
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r h1,
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r p,
+#contentViewport > .space-y-6 > .book-page.bg-gradient-to-r span {
+  color:#FFFFFF !important;
+}
