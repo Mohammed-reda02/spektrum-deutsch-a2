@@ -497,3 +497,85 @@ body { background: #F4EFEA !important; color: #403331 !important; }
   touch-action:pan-y !important;
   overscroll-behavior-y:contain !important;
 }
+
+
+/* Restore the original high-contrast Spektrum identity and near-black reading text. */
+:root {
+  --sp-wine:#351016;
+  --sp-crimson:#A52E36;
+  --sp-coral:#E25454;
+  --sp-bright:#FF806A;
+  --sp-light:#FFB29D;
+  --sp-pink:#FFE5DE;
+  --sp-paper:#FFFFFF;
+  --sp-ink:#171717;
+  --sp-dark-bg:#101010;
+  --sp-dark-surface:#1B1B1B;
+  --sp-dark-surface-raised:#242424;
+}
+#siteLogo, #siteBadge {
+  background:#FFFFFF !important;
+  color:#351016 !important;
+  border:1px solid rgba(53,16,22,.12) !important;
+}
+header.no-print { background:#351016 !important; border-color:#A52E36 !important; }
+body { background:#FFFFFF !important; color:#171717 !important; }
+#sidebarNav { background:#FFFFFF !important; border-color:#E5E7EB !important; }
+#sidebarAccountActions, #sidebarFooter { background:#FFFFFF !important; border-color:#E5E7EB !important; }
+.redesign-nav-btn { color:#202020 !important; }
+.redesign-nav-btn i { color:#A52E36 !important; }
+.redesign-nav-btn:hover, .redesign-nav-btn.is-active {
+  background:#FFE5DE !important; color:#351016 !important; border-color:#F1C9C1 !important;
+}
+.redesign-index-link { color:#202020 !important; }
+.redesign-index-link:hover { background:#FFF0EC !important; color:#351016 !important; }
+.redesign-chapter-title, .exam-index-card { color:#171717 !important; }
+#contentViewport .book-page,
+#contentViewport .grammar-rule-card,
+#contentViewport .bg-white,
+#contentViewport .bg-slate-50 {
+  background:#FFFFFF !important; color:#171717 !important; border-color:#E5E7EB !important;
+}
+#contentViewport .text-slate-900,
+#contentViewport .text-slate-800,
+#contentViewport .text-slate-700,
+#contentViewport .text-slate-600,
+#contentViewport .grammar-rule-title-ar,
+#contentViewport .grammar-rule-title-de {
+  color:#171717 !important;
+}
+#contentViewport a, #contentViewport .text-brand-700,
+#contentViewport .text-brand-800 { color:#8F2630; }
+
+/* Dark mode stays genuinely dark, with the original wine/red accents. */
+.dark body { background:#101010 !important; color:#F5F5F5 !important; }
+.dark header.no-print { background:#171012 !important; border-color:#492027 !important; }
+.dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:#351016 !important; }
+.dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter {
+  background:#181818 !important; border-color:#333333 !important;
+}
+.dark .redesign-nav-btn { color:#F0F0F0 !important; }
+.dark .redesign-nav-btn i { color:#FF806A !important; }
+.dark .redesign-nav-btn:hover, .dark .redesign-nav-btn.is-active {
+  background:#3A171D !important; color:#FFFFFF !important; border-color:#64232D !important;
+}
+.dark .redesign-index-link { color:#F0F0F0 !important; }
+.dark .redesign-index-link:hover,
+.dark .redesign-chapter-title { background:#3A171D !important; color:#FFFFFF !important; border-color:#64232D !important; }
+.dark #contentViewport .book-page,
+.dark #contentViewport .grammar-rule-card,
+.dark #contentViewport .bg-white,
+.dark #contentViewport .bg-slate-50,
+.dark #contentViewport .bg-slate-100,
+.dark #contentViewport .bg-slate-800 {
+  background:#1B1B1B !important; color:#F5F5F5 !important; border-color:#383838 !important;
+}
+.dark #contentViewport .text-slate-900,
+.dark #contentViewport .text-slate-800,
+.dark #contentViewport .text-slate-700,
+.dark #contentViewport .text-slate-600,
+.dark #contentViewport .grammar-rule-title-ar,
+.dark #contentViewport .grammar-rule-title-de {
+  color:#F5F5F5 !important;
+}
+.dark .exam-index-card { background:#1B1B1B !important; color:#F5F5F5 !important; border-color:#383838 !important; }
