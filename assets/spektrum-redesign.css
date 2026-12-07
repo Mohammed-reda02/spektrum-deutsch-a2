@@ -1308,3 +1308,64 @@ header #themeIcon { color:#FCD34D !important; }
 .dark #contentViewport .grammar-rule-card .grammar-rule-title-group > span {
   background-color: #0D9488 !important;
 }
+
+
+/* Restore the grammar typography accents from the original main-branch lesson UI.
+   Keep body copy dark/readable, but do not flatten semantic heading colors. */
+#contentViewport .grammar-rule-card .grammar-rule-title-ar,
+#contentViewport .grammar-rule-card .text-brand-800 {
+  color: #73332A !important;
+}
+#contentViewport .grammar-rule-card .grammar-rule-title-de,
+#contentViewport .grammar-rule-card .text-teal-700 {
+  color: #0F766E !important;
+}
+#contentViewport .grammar-rule-card .text-brand-700 {
+  color: #8F4338 !important;
+}
+#contentViewport .grammar-rule-card .text-teal-800 {
+  color: #115E59 !important;
+}
+#contentViewport .grammar-rule-card .grammar-explanation-label {
+  color: #0F766E !important;
+}
+#contentViewport .grammar-rule-card .grammar-rule-title-ar {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+#contentViewport .grammar-rule-card .grammar-rule-title-de {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+#contentViewport .grammar-rule-card .grammar-explanation-label {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+#contentViewport .grammar-rule-card .satzbau-part-legend {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#contentViewport .grammar-rule-card .satzbau-part-label {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+}
+#contentViewport .grammar-rule-card .sb-tok-1 { color: #8F4338 !important; font-weight: 800; }
+#contentViewport .grammar-rule-card .sb-tok-2 { color: #0F766E !important; font-weight: 800; }
+#contentViewport .grammar-rule-card .sb-tok-3 { color: #2563EB !important; font-weight: 800; }
+#contentViewport .grammar-rule-card .sb-tok-4 { color: #7C3AED !important; font-weight: 800; }
+.dark #contentViewport .grammar-rule-card .grammar-rule-title-ar,
+.dark #contentViewport .grammar-rule-card .text-brand-800 { color: #FBBF24 !important; }
+.dark #contentViewport .grammar-rule-card .grammar-rule-title-de,
+.dark #contentViewport .grammar-rule-card .text-teal-700,
+.dark #contentViewport .grammar-rule-card .grammar-explanation-label { color: #2DD4BF !important; }
+.dark #contentViewport .grammar-rule-card .text-brand-700 { color: #FDBA74 !important; }
+.dark #contentViewport .grammar-rule-card .text-teal-800 { color: #5EEAD4 !important; }
+.dark #contentViewport .grammar-rule-card .sb-tok-1 { color: #FDBA74 !important; }
+.dark #contentViewport .grammar-rule-card .sb-tok-2 { color: #5EEAD4 !important; }
+.dark #contentViewport .grammar-rule-card .sb-tok-3 { color: #93C5FD !important; }
+.dark #contentViewport .grammar-rule-card .sb-tok-4 { color: #C4B5FD !important; }
