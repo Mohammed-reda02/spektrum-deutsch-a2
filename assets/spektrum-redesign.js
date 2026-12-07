@@ -18,6 +18,14 @@
     syncHomeLogin();
   }
 
+  function updateThemeIcons() {
+    const dark = document.documentElement.classList.contains("dark");
+    const headerIcon = $("themeIcon");
+    const dockIcon = $("dockThemeBtn") && $("dockThemeBtn").querySelector("i");
+    if (headerIcon) headerIcon.className = dark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    if (dockIcon) dockIcon.className = dark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  }
+
   function closeMenus() {
     const sub = $("redesignDesktopSubmenu");
     const desktop = $("redesignDesktopContentBtn");
@@ -201,10 +209,12 @@
       );
       animation.finished.then(() => {
         original();
+        updateThemeIcons();
         overlay.animate([{opacity:1},{opacity:0}], {duration:110, easing:"ease-out"}).finished
           .then(() => overlay.remove()).catch(() => overlay.remove());
       }).catch(() => {
         original();
+        updateThemeIcons();
         overlay.remove();
       });
     };
@@ -218,27 +228,52 @@
       if (!viewport) return;
       const chapters = Array.isArray(bookData) ? bookData : [];
       const quizData = typeof quizBank !== "undefined" ? quizBank : {};
-      const cards = chapters.map((ch) => {
+      const section = document.createElement("section");
+      section.className = "space-y-5";
+      const heading = document.createElement("header");
+      heading.className = "rounded-2xl p-5 sm:p-6 bg-white border border-slate-200 shadow-sm";
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "text-xs font-extrabold uppercase tracking-wider text-rose-700";
+      eyebrow.textContent = "Prüfung";
+      const title = document.createElement("h1");
+      title.className = "text-2xl font-extrabold mt-2";
+      title.textContent = "Wähle eine Lektion";
+      const description = document.createElement("p");
+      description.className = "text-sm text-slate-500 mt-1";
+      description.textContent = "Die Anzahl der verfügbaren Fragen wird neben jeder Lektion angezeigt.";
+      heading.append(eyebrow, title, description);
+      section.appendChild(heading);
+      const grid = document.createElement("div");
+      grid.className = "exam-index-grid";
+      chapters.forEach((ch) => {
         const count = Array.isArray(quizData[ch.id]) ? quizData[ch.id].length : 0;
-        const title = String(ch.titleDe || ch.code || "Lektion");
-        const safeId = String(ch.id).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        return '<button class="exam-index-card" type="button" data-exam-chapter="' + safeId + '">' +
-          '<span><strong class="block text-sm font-extrabold">' + title + '</strong><span class="block mt-1 text-xs text-slate-500">Prüfung für ' + (ch.code || "") + '</span></span>' +
-          '<span class="exam-index-count">' + count + ' Fragen</span></button>';
-      }).join("");
-      viewport.innerHTML = '<section class="space-y-5"><header class="rounded-2xl p-5 sm:p-6 bg-white border border-slate-200 shadow-sm"><span class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Prüfung</span><h1 class="text-2xl font-extrabold mt-2">Wähle eine Lektion</h1><p class="text-sm text-slate-500 mt-1">Die Anzahl der verfügbaren Fragen wird neben jeder Lektion angezeigt.</p></header><div class="exam-index-grid">' + cards + '</div></section>';
-      viewport.querySelectorAll("[data-exam-chapter]").forEach((button) => {
-        button.addEventListener("click", () => {
-          if (typeof window.selectQuizChapter === "function") window.selectQuizChapter(button.getAttribute("data-exam-chapter"));
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "exam-index-card";
+        const titleWrap = document.createElement("span");
+        const lessonTitle = document.createElement("strong");
+        lessonTitle.className = "block text-sm font-extrabold";
+        lessonTitle.textContent = String(ch.titleDe || ch.code || "Lektion");
+        const sub = document.createElement("span");
+        sub.className = "block mt-1 text-xs text-slate-500";
+        sub.textContent = "Prüfung für " + String(ch.code || "");
+        titleWrap.append(lessonTitle, sub);
+        const badge = document.createElement("span");
+        badge.className = "exam-index-count";
+        badge.textContent = count + " Fragen";
+        card.append(titleWrap, badge);
+        card.addEventListener("click", () => {
+          if (typeof window.selectQuizChapter === "function") window.selectQuizChapter(ch.id);
         });
+        grid.appendChild(card);
       });
+      section.appendChild(grid);
+      viewport.replaceChildren(section);
       closeMenus();
-      if (typeof window.saveNavigationState === "function") window.saveNavigationState();
       const scroller = $("mainContentArea");
       if (scroller) scroller.scrollTop = 0;
     };
   }
-
   function patchExistingLabels() {
     const login = $("loginBtn");
     if (login) {
@@ -263,6 +298,7 @@
     addExamIndex();
     installThemeReveal();
     patchExistingLabels();
+    updateThemeIcons();
     syncHomeLogin();
     const viewport = $("contentViewport");
     if (viewport && window.MutationObserver) {
