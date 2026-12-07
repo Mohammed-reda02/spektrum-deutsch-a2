@@ -1475,3 +1475,60 @@ header.no-print #siteBadge {
   background: #397565 !important;
   color: #FFFFFF !important;
 }
+
+
+/* Mobile dock v2: seven icon-only destinations, with Home centered. */
+@media (max-width:767px) {
+  header.no-print { position:relative !important; }
+  header.no-print button:has(#themeIcon) {
+    position:absolute !important;
+    left:50% !important;
+    top:8px !important;
+    transform:translateX(-50%) !important;
+    z-index:20 !important;
+    width:38px !important;
+    height:38px !important;
+    border:1px solid rgba(255,255,255,.30) !important;
+    background:rgba(255,255,255,.10) !important;
+    color:#FFFFFF !important;
+    box-shadow:0 3px 12px rgba(0,0,0,.16) !important;
+  }
+  header.no-print button:has(#themeIcon) #themeIcon { color:#FFFFFF !important; }
+  #redesignMobileDock {
+    width:calc(100vw - 12px) !important;
+    max-width:520px !important;
+    min-height:58px !important;
+    padding:5px 4px !important;
+    gap:1px !important;
+    justify-content:space-between !important;
+    border-radius:19px !important;
+    transform:translate(-50%,0) !important;
+    transition:transform .24s ease,opacity .2s ease !important;
+  }
+  #redesignMobileDock.dock-hidden {
+    transform:translate(-50%,135%) !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+  }
+  #redesignMobileDock .dock-action {
+    width:clamp(36px,12vw,46px) !important;
+    height:44px !important;
+    min-width:0 !important;
+    flex:1 1 0 !important;
+    padding:0 !important;
+    border-radius:13px !important;
+    font-size:17px !important;
+  }
+  #redesignMobileDock .dock-home-action {
+    flex:1.12 1 0 !important;
+    height:48px !important;
+    border-radius:15px !important;
+    background:var(--sp-wine) !important;
+    color:#FFFFFF !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.18) !important;
+  }
+  #redesignMobileDock .dock-home-action i { font-size:19px !important; }
+  #redesignMobileMenu {
+    bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
