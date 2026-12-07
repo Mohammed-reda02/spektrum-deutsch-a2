@@ -2309,3 +2309,48 @@ header.no-print #siteBadge {
 .dark #contentViewport .grammar-rule-card .sb-tok-4 {
   color: #D8B4FE !important;
 }
+
+
+/* Dark sidebar category navigation: remove the filled highlight behind
+   category icons/buttons while keeping the icons themselves readable. */
+.dark #redesignSidebarNav .redesign-nav-btn,
+.dark #redesignMobileMenu .redesign-nav-btn,
+.dark .redesign-nav-btn,
+.dark .redesign-nav-btn:hover,
+.dark .redesign-nav-btn.is-active {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+.dark #redesignSidebarNav .redesign-nav-btn i,
+.dark #redesignMobileMenu .redesign-nav-btn i,
+.dark .redesign-nav-btn i {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Softer burgundy chapter-title chips in light mode only. */
+#redesignSidebarNav .redesign-chapter-title,
+#redesignMobileMenu .redesign-chapter-title,
+.redesign-chapter-title {
+  background: #8A4A50 !important;
+  background-image: none !important;
+  border-color: #A96B70 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 7px rgba(80, 35, 40, .09) !important;
+}
+#redesignSidebarNav .redesign-chapter-title:hover,
+#redesignMobileMenu .redesign-chapter-title:hover,
+.redesign-chapter-title:hover {
+  background: #9A5A60 !important;
+  border-color: #B77A7F !important;
+}
+/* Preserve the existing dark-mode chapter-title treatment. */
+.dark #redesignSidebarNav .redesign-chapter-title,
+.dark #redesignMobileMenu .redesign-chapter-title,
+.dark .redesign-chapter-title {
+  background: var(--sp-dark-secondary-soft) !important;
+  border-color: var(--sp-dark-border) !important;
+  color: var(--sp-dark-text) !important;
+  box-shadow: none !important;
+}
