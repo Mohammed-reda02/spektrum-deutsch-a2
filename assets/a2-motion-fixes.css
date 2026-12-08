@@ -183,15 +183,15 @@ html.sp-theme-changing * {
 }
 
 
-/* The full outer grammar card must stay pure white in both themes.
-   This targets only the enclosing rule card, not its inner explanation/rule boxes. */
+/* The full outer grammar card is pure white in Light Mode.
+   Dark Mode keeps the original theme surface. */
 #contentViewport .grammar-rule-card.book-page {
   background:#FFFFFF !important;
   background-color:#FFFFFF !important;
 }
 .dark #contentViewport .grammar-rule-card.book-page {
-  background:#FFFFFF !important;
-  background-color:#FFFFFF !important;
+  background:var(--dark-card-bg) !important;
+  background-color:var(--dark-card-bg) !important;
 }
 
 
