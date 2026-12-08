@@ -2882,7 +2882,7 @@
         "titleDe": "Reflexive und teilreflexive Verben",
         "titleAr": "الأفعال الانعكاسية (Reflexive Verben) وشبه الانعكاسية (Teilreflexive Verben)",
         "deExplanation": "Reflexive Verben sind Verben, bei denen sich die Handlung auf das Subjekt zurückbezieht. Das Reflexivpronomen steht im Aussagesatz direkt nach dem konjugierten Verb (Position 2) und im Perfekt direkt nach dem Hilfsverb „haben“ (Partizip II am Satzende). In Nebensätzen (z. B. mit dass) rückt das konjugierte Verb ans Ende, während das Reflexivpronomen meist nach der Konjunktion oder dem Subjekt steht. Teilreflexive Verben können entweder mit einem Reflexivpronomen oder mit einem anderen Akkusativobjekt stehen.",
-        "arExplanation": "الأفعال الانعكاسية (Reflexive Verben) تحتاج ضميرًا يعود على الفاعل: ich mich، du dich، er/sie/es sich، wir uns، ihr euch، sie/Sie sich.\nبعض الأفعال انعكاسية دائمًا مثل sich bewerben، sich freuen، sich interessieren. وأفعال أخرى شبه انعكاسية (teilreflexiv) يمكن أن يأتي معها الضمير إذا عاد الفعل على الفاعل: Ich wasche mich، أو مفعول آخر: Ich wasche meine Hose.\nفي الجملة الخبرية يأتي الضمير الانعكاسي بعد الفعل المُصرّف: Ich freue mich. وفي Perfekt تستخدم هذه الأفعال haben، ويأتي الضمير بعده وPartizip II في النهاية: Ich habe mich gefreut. وفي جملة dass يأتي الفعل المُصرّف في النهاية: dass du dich freust.",
+        "arExplanation": "يأتي مع الفعل الانعكاسي ضمير يعود على الفاعل، ويتغير حسب الضمير: ich mich، du dich، er/sie/es sich، wir uns، ihr euch، sie/Sie sich.\nبعض الأفعال انعكاسية دائمًا، مثل sich bewerben وsich freuen. وأفعال أخرى قد تكون انعكاسية أو لا، حسب المعنى: Ich wasche mich (أغتسل)، وIch wasche meine Hose (أغسل سروالي).\nيأتي الضمير عادةً بعد الفعل المُصرّف: Ich freue mich. وفي Perfekt نستخدم غالبًا haben، ويأتي الضمير بعده وPartizip II في نهاية الجملة: Ich habe mich gefreut. وفي جملة dass ينتقل الفعل المُصرّف إلى النهاية.",
         "satzbau": "Aussagesatz: Subjekt + Verb (Pos. 2) + Reflexivpronomen + ... | Perfekt: Subjekt + haben (Pos. 2) + Reflexivpronomen + ... + Partizip II (Ende)",
         "satzbauDemo": {
           "parts": [
@@ -2961,7 +2961,7 @@
             ]
           ]
         },
-        "shortcut": "mich / dich / sich / uns / euch / sich؛ وفي Perfekt دائمًا haben + Reflexivpronomen + Partizip II في الآخر.",
+        "shortcut": "mich / dich / sich / uns / euch / sich حسب الفاعل. وفي Perfekt نستخدم غالبًا haben + الضمير الانعكاسي + Partizip II.",
         "examples": [
           {
             "de": "Ich **freue mich** sehr und **habe mich** gestern sehr **gefreut**.",
@@ -2986,7 +2986,7 @@
         "titleDe": "Verben mit Präpositionen (1)",
         "titleAr": "الأفعال المرتبطة بحروف جر محددة وحالاتها الإعرابية (Akkusativ أو Dativ)",
         "deExplanation": "Viele Verben – besonders reflexive Verben – verbinden sich mit einer festen Präposition, die entweder den Akkusativ oder den Dativ verlangt (z. B. sich vorbereiten auf + Akk., sich interessieren für + Akk., sich bewerben um + Akk., sich ärgern über + Akk., sich erinnern an + Akk., sich freuen auf + Akk., sich verlieben in + Akk.; sowie sich unterhalten mit + Dat., telefonieren mit + Dat., sich treffen mit + Dat., sich beschäftigen mit + Dat., sich bedanken bei + Dat.).",
-        "arExplanation": "يجب حفظ الفعل مع حرف الجر والحالة التي يطلبها؛ فالترجمة وحدها لا تكفي.\n**Akkusativ:** sich vorbereiten auf، sich interessieren für، sich bewerben um، sich ärgern über، sich erinnern an، sich freuen auf، sich verlieben in.\n**Dativ:** sich unterhalten mit، telefonieren mit، sich treffen mit، sich beschäftigen mit، sich bedanken bei.\nأمثلة: Ich bereite mich auf die Prüfung vor. / Er telefoniert mit seiner Mutter. احفظ كل تركيب مع حرف الجر والحالة الإعرابية.",
+        "arExplanation": "احفظ كل فعل مع حرف الجر والحالة الإعرابية التي يطلبها؛ فلا يكفي حفظ الترجمة وحدها.\n**Akkusativ:** sich vorbereiten auf، sich interessieren für، sich bewerben um، sich ärgern über، sich erinnern an، sich freuen auf، sich verlieben in.\n**Dativ:** sich unterhalten mit، telefonieren mit، sich treffen mit، sich beschäftigen mit، sich bedanken bei.\nأمثلة: Ich bereite mich auf die Prüfung vor. / Er telefoniert mit seiner Mutter.",
         "satzbau": "Subjekt + Verb (+ Reflexivpronomen) + Präposition + [Akkusativ oder Dativ]",
         "satzbauDemo": {
           "parts": [
@@ -3095,7 +3095,7 @@
             ]
           ]
         },
-        "shortcut": "احفظ الفعل مع حرف الجر وحالته معًا: mit/bei = Dativ؛ für/um/über/auf/an/in = Akkusativ.",
+        "shortcut": "احفظ التركيب كاملًا: الأفعال المذكورة مع mit/bei تأخذ Dativ، أما auf/für/um/über/an/in في هذه الأمثلة فتأخذ Akkusativ.",
         "examples": [
           {
             "de": "Ich **bereite mich auf** die Prüfung **vor**.",
@@ -3120,7 +3120,7 @@
         "titleDe": "Konditionale Nebensätze mit „wenn“",
         "titleAr": "الجمل الشرطية التابعة المبدوءة بـ wenn (صياغة الشروط والحالات)",
         "deExplanation": "Sätze mit „wenn“ geben eine Bedingung an. „Wenn“ ist eine Subjunktion und leitet einen Nebensatz ein, in dem das konjugierte Verb an letzter Stelle steht. Der Nebensatz kann nach dem Hauptsatz stehen oder vor dem Hauptsatz; steht er vorn, beginnt der Hauptsatz direkt mit dem konjugierten Verb.",
-        "arExplanation": "تُستخدم wenn للتعبير عن شرط أو حالة متكررة، بمعنى «إذا/عندما». وهي أداة ربط فرعية؛ لذلك يأتي الفعل المُصرّف في نهاية جملة wenn.\nإذا جاءت جملة wenn أولًا، يبدأ الشق الرئيسي بعد الفاصلة بالفعل ثم الفاعل: Wenn ich Zeit habe, lerne ich. وإذا جاءت في النهاية: Ich lerne, wenn ich Zeit habe.\nلا تضع الفعل في المركز الثاني داخل جملة wenn، ولا تبدأ الجملة الرئيسية بالفاعل بعد جملة wenn المتقدمة.",
+        "arExplanation": "تُستخدم wenn للتعبير عن شرط أو حالة متكررة، بمعنى «إذا» أو «عندما». وهي أداة ربط فرعية، لذلك يأتي الفعل المُصرّف في نهاية جملة wenn.\nإذا بدأت الجملة بـ wenn، يأتي الفعل أولًا في الجملة الرئيسية بعد الفاصلة، ثم الفاعل: Wenn ich Zeit habe, lerne ich. وإذا جاءت جملة wenn في النهاية: Ich lerne, wenn ich Zeit habe.",
         "satzbau": "Hauptsatz zuerst: Hauptsatz + , wenn + Subjekt + ... + Verb (Ende) | Nebensatz zuerst: Wenn + Subjekt + ... + Verb (Ende) + , + Verb (Hauptsatz) + Subjekt + ...",
         "satzbauDemo": {
           "parts": [
@@ -3174,7 +3174,7 @@
             ]
           ]
         },
-        "shortcut": "داخل wenn الفعل في الآخر؛ وإذا تقدمت wenn فبعد الفاصلة يأتي الفعل ثم الفاعل.",
+        "shortcut": "في جملة wenn الفعل المُصرّف في النهاية؛ وإذا بدأت بها الجملة، يأتي بعد الفاصلة فعل الجملة الرئيسية ثم الفاعل.",
         "examples": [
           {
             "de": "Ich lerne sehr viel, **wenn** ich eine Prüfung **habe**.",
@@ -3195,7 +3195,7 @@
         "titleDe": "Aussprache: Der ang-Laut",
         "titleAr": "النطق الصوتي: المقطع والصوت ang في اللغة الألمانية",
         "deExplanation": "Bei Wörtern mit „-ang“ (wie Anfang, lang, Veranstaltung, Empfang) verschmelzen „n“ und „g“ zu einem einzigen velaren Nasallaut [ŋ] nach kurzem „a“ (oder mit „ng“ als ein Nasallaut).",
-        "arExplanation": "في المقطع -ang مثل lang وAnfang وEmpfang يتحد n وg ليشكّلا صوتًا أنفيًا واحدًا [ŋ] من مؤخرة اللسان، قريبًا من ng في كلمة sing الإنجليزية. لا تنطق g كحرف مستقل، ولا تطِل صوت a.",
+        "arExplanation": "في المقطع -ang، مثل lang وAnfang وEmpfang، يُنطق n وg معًا كصوت أنفي واحد [ŋ] يخرج من مؤخرة اللسان، ويشبه ng في كلمة sing الإنجليزية. لا تنطق g منفصلة.",
         "satzbau": "Vokal [a] + Nasallaut [ŋ] (geschrieben -ng)",
         "satzbauDemo": {
           "parts": [
@@ -3231,7 +3231,7 @@
             ]
           ]
         },
-        "shortcut": "في -ang انطق n وg معًا كصوت أنفي واحد [ŋ].",
+        "shortcut": "في -ang انطق ng كصوت أنفي واحد [ŋ]، وليس n ثم g منفصلين.",
         "examples": [
           {
             "de": "Anna entspannt sich nach einem **langen** Arbeitstag.",
@@ -3337,7 +3337,7 @@
         "titleDe": "Verben mit Präpositionen (Teil 2)",
         "titleAr": "الأفعال المرتبطة بحروف الجر (الجزء الثاني)",
         "deExplanation": "Viele Verben verbinden sich mit festen Präpositionen. In Kapitel 6 stehen besonders Verben im Fokus, die mit „zu“ (+ Dativ) oder „auf“ (+ Akkusativ) verbunden werden: einladen zu (+ Dativ), gehören zu (+ Dativ), gratulieren zu (+ Dativ), zählen zu (+ Dativ) sowie zurückblicken auf (+ Akkusativ).",
-        "arExplanation": "ترتبط هذه الأفعال بحروف جر ثابتة يجب حفظها مع Dativ أو Akkusativ:\n**zu + Dativ:** einladen zu، gehören zu، gratulieren zu، zählen zu: zum Geburtstag، zur Hochzeit، zu den Freunden.\n**auf + Akkusativ:** zurückblicken auf، مثل: Das Unternehmen blickt auf eine lange Geschichte zurück.\nانتبه إلى الاختصارات: zu dem = zum، وzu der = zur. وفي جمع Dativ نستخدم den وغالبًا نضيف -n إلى الاسم.",
+        "arExplanation": "ترتبط هذه الأفعال بحروف جر ثابتة، ويجب حفظ حرف الجر مع الحالة الإعرابية:\n**zu + Dativ:** einladen zu، gehören zu، gratulieren zu، zählen zu. مثل: zum Geburtstag، zur Hochzeit، zu den Freunden.\n**auf + Akkusativ:** zurückblicken auf، مثل: Das Unternehmen blickt auf eine lange Geschichte zurück.\nانتبه للاختصارات: zu dem = zum، وzu der = zur. وفي Dativ الجمع نستخدم den، وغالبًا نضيف -n إلى الاسم.",
         "satzbau": "Subjekt + Verb (Pos. 2) + Ergänzungen + [zu + Dativ | auf + Akkusativ] (+ trennbares Präfix am Ende)",
         "satzbauDemo": {
           "parts": [
@@ -3404,7 +3404,7 @@
             ]
           ]
         },
-        "shortcut": "gratulieren zu / einladen zu / gehören zu / zählen zu = دائمًا Dativ (zum / zur)؛ وzurückblicken auf = Akkusativ.",
+        "shortcut": "الأفعال einladen/gehören/gratulieren/zählen مع zu تأخذ Dativ؛ أما zurückblicken auf فيأخذ Akkusativ.",
         "examples": [
           {
             "de": "Ich **gratuliere dir zum** Geburtstag und wünsche dir viel Glück.",
@@ -3429,7 +3429,7 @@
         "titleDe": "Unbestimmter Artikel ohne Nomen (Pronomen für Sachen und Personen)",
         "titleAr": "أدوات التنكير بدون اسم (استخدام أدوات التنكير كضمائر تعويضية)",
         "deExplanation": "Wenn ein Nomen bereits genannt wurde oder aus dem Kontext klar ist, kann der unbestimmte Artikel als Stellvertreter (Pronomen) allein stehen. Da kein Nomen folgt, muss der Artikel die Kasus- und Genus-Endung deutlich anzeigen: Maskulin Nominativ: einer, Akkusativ: einen; Feminin Nominativ und Akkusativ: eine; Neutrum Nominativ und Akkusativ: eins (seltener eines). Im Plural gibt es keinen unbestimmten Artikel, daher verwendet man als Ersatz das Pronomen „welche“.",
-        "arExplanation": "يمكن استخدام أداة التنكير كضمير مستقل بدل تكرار الاسم، وتختلف صيغتها حسب الجنس والحالة:\n- المذكر: einer في Nominativ، وeinen في Akkusativ.\n- المؤنث: eine في Nominativ وAkkusativ.\n- المحايد: eins في Nominativ وAkkusativ.\n- الجمع: welche؛ لأن ein ليس لها صيغة جمع.\nأمثلة: Brauchst du einen Stift? – Ja, ich habe einen. / Hast du ein Handy? – Hier ist eins. / Hast du Stifte? – Hier sind welche.",
+        "arExplanation": "يمكن أن تأتي أداة التنكير وحدها كضمير بدلًا من تكرار الاسم، وتتغير حسب الجنس والحالة:\n- المذكر: einer في Nominativ، وeinen في Akkusativ.\n- المؤنث: eine في الحالتين.\n- المحايد: eins في الحالتين.\n- الجمع: welche؛ فلا توجد صيغة جمع لأداة ein.\nأمثلة: Brauchst du einen Stift? – Ja, ich habe einen. / Hast du ein Handy? – Hier ist eins. / Hast du Stifte? – Hier sind welche.",
         "satzbau": "Frage mit Nomen -> Antwort mit Pronomen: Hier ist / Ich habe + [einer / einen / eine / eins / welche]",
         "satzbauDemo": {
           "parts": [
@@ -3485,7 +3485,7 @@
             ]
           ]
         },
-        "shortcut": "المذكر المرفوع einer، والمنصوب einen، والمحايد دائمًا eins، والمؤنث eine، والجمع welche.",
+        "shortcut": "المذكر: einer (Nominativ) / einen (Akkusativ)؛ المؤنث eine؛ المحايد eins؛ والجمع welche.",
         "examples": [
           {
             "de": "Hast du einen Laptop? – Nein, ich habe keinen, aber Peter hat **einen**.",
@@ -3510,7 +3510,7 @@
         "titleDe": "Kausale Nebensätze mit „weil“",
         "titleAr": "الجمل السببية التابعة المبدوءة بـ weil (التعليل وذكر الأسباب)",
         "deExplanation": "Sätze mit „weil“ geben einen Grund an und beantworten die Frage „Warum?“. „Weil“ ist eine Subjunktion und leitet einen Nebensatz ein. Das konjugierte Verb steht immer an letzter Stelle im Nebensatz. Steht der Nebensatz vor dem Hauptsatz, beginnt der Hauptsatz direkt mit dem konjugierten Verb.",
-        "arExplanation": "توضح weil السبب وتجيب عن Warum? وهي أداة ربط فرعية، لذلك يأتي الفعل المُصرّف في نهاية جملة weil.\nإذا جاءت جملة السبب بعد الرئيسية: Wir bleiben zu Hause, weil wir krank sind. وإذا تقدمت: Weil wir krank sind, bleiben wir zu Hause؛ أي يبدأ الشق الرئيسي بعد الفاصلة بالفعل ثم الفاعل.\nلا تضع الفعل في المركز الثاني داخل جملة weil.",
+        "arExplanation": "تُستخدم weil لذكر السبب، وتجيب عن السؤال Warum? وهي أداة ربط فرعية؛ لذلك يأتي الفعل المُصرّف في نهاية جملة weil.\nإذا جاءت جملة السبب بعد الرئيسية: Wir bleiben zu Hause, weil wir krank sind. وإذا تقدمت: Weil wir krank sind, bleiben wir zu Hause؛ ويأتي فعل الجملة الرئيسية بعد الفاصلة مباشرةً، ثم الفاعل.",
         "satzbau": "Hauptsatz + , weil + Subjekt + Mittelfeld + konjugiertes Verb (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -3571,7 +3571,7 @@
             ]
           ]
         },
-        "shortcut": "فاصلة + weil = الفعل المُصرّف دائمًا آخر كلمة في الجملة التابعة.",
+        "shortcut": "weil = سبب، والفعل المُصرّف في نهاية جملة weil. وإذا بدأت بها، يأتي بعد الفاصلة فعل الجملة الرئيسية ثم الفاعل.",
         "examples": [
           {
             "de": "Wir heiraten, **weil** wir uns **lieben**.",
@@ -3596,7 +3596,7 @@
         "titleDe": "Stellung der Ergänzungen im Satz (Wortfolge im Mittelfeld)",
         "titleAr": "ترتيب المفاعيل والمتممات في الجملة الألمانية (قواعد الوسط Mittelfeld)",
         "deExplanation": "Im Mittelfeld eines deutschen Satzes gibt es feste Regeln für die Reihenfolge der Objekte und Ergänzungen: 1. Stehen Dativ- und Akkusativobjekt als Nomen, steht das Dativobjekt (die Person) vor dem Akkusativobjekt (der Sache): Dativ vor Akkusativ. 2. Stehen beide Ergänzungen als Personalpronomen, steht das Akkusativpronomen immer vor dem Dativpronomen: Akkusativ vor Dativ. 3. Steht ein Dativ- oder Akkusativobjekt zusammen mit einer präpositionalen Ergänzung, steht das Dativ- bzw. Akkusativobjekt vor der Präposition. 4. Bei einer Kombination aus Dativobjekt, Akkusativobjekt und Präposition kann die Präpositionalergänzung zwischen Dativ und Akkusativ stehen (z. B. Wir schenken dem Brautpaar zur Hochzeit eine Lampe).",
-        "arExplanation": "ترتيب العناصر في Mittelfeld يعتمد على نوع المفعول:\n- إذا كان المفعولان اسمين: Dativ ثم Akkusativ: Ich zeige meinem Bruder das Haus.\n- إذا كانا ضميرين: Akkusativ ثم Dativ: Ich gebe es dir.\n- إذا اجتمع اسم مع ضمير: يتقدم الضمير على الاسم.\n- المفعول الصريح يسبق المتمم بحرف الجر: Wir gratulieren dir zum Geburtstag.\n- إذا اجتمع Dativ ومتمم بحرف جر وAkkusativ، يمكن أن يأتي المتمم بحرف الجر بينهما: Wir schenken dem Brautpaar zur Hochzeit eine Lampe.",
+        "arExplanation": "يعتمد ترتيب المفاعيل في وسط الجملة (Mittelfeld) على كونها أسماء أو ضمائر:\n- إذا كان المفعولان اسمين: Dativ ثم Akkusativ: Ich zeige meinem Bruder das Haus.\n- إذا كانا ضميرين: Akkusativ ثم Dativ: Ich gebe es dir.\n- إذا اجتمع ضمير واسم، يتقدم الضمير غالبًا.\n- المفعول الصريح يسبق المتمم بحرف الجر: Wir gratulieren dir zum Geburtstag.",
         "satzbau": "Nomen: Dativ vor Akkusativ | Pronomen: Akkusativ vor Dativ | Mit Präposition: Dativ + Präposition + Akkusativ",
         "satzbauDemo": {
           "parts": [
@@ -3657,7 +3657,7 @@
             ]
           ]
         },
-        "shortcut": "اسمان = داتيف يسبق؛ ضميران = أكوزاتيف يسبق (es ihm/es ihr)؛ وهدية المناسبة = داتيف الشخص + zur المناسبة + أكوزاتيف الهدية.",
+        "shortcut": "اسمان: Dativ ثم Akkusativ. ضميران: Akkusativ ثم Dativ. وإذا اجتمع ضمير واسم، يتقدم الضمير غالبًا.",
         "examples": [
           {
             "de": "Martina will **den Gästen** **die neue Kaffeemaschine** erklären.",
@@ -3682,7 +3682,7 @@
         "titleDe": "Aussprache: Die Laute [d] und [t]",
         "titleAr": "النطق الصوتي: التمييز بين صوت الدال [d] وصوت التاء [t] في الألمانية",
         "deExplanation": "Der Laut [d] ist stimmhaft und weich (z. B. du, dein, danken, Dativ, Bruder). Der Laut [t] ist stimmlos, hart und wird oft behaucht gesprochen (z. B. Tag, Tante, Tochter, trauen, Terminkalender). Am Wortende oder vor stimmlosen Konsonanten wird „d“ im Deutschen verhärtet (Auslautverhärtung) und wie ein stimmloses [t] ausgesprochen (z. B. Bild [bɪlt], und [ʊnt], Geld [ɡɛlt]).",
-        "arExplanation": "يُنطق [d] مجهورًا مع اهتزاز الأوتار الصوتية في بداية المقطع، مثل du وDatum وBruder. أما [t] فهو مهموس ويخرج معه هواء أوضح، مثل Tag وTante وTisch.\nفي نهاية الكلمة أو المقطع يتحول d إلى صوت [t] (Auslautverhärtung): und، Geld، Bild، Abend.",
+        "arExplanation": "يُنطق [d] بصوت مجهور مع اهتزاز الأوتار الصوتية، مثل du وDatum وBruder. أما [t] فهو مهموس ويصاحبه اندفاع هواء أوضح، مثل Tag وTante وTisch.\nفي نهاية الكلمة أو المقطع يُنطق الحرف d مثل [t]، وتُسمى هذه الظاهرة Auslautverhärtung، مثل und وGeld وBild وAbend.",
         "satzbau": "Anlaut: stimmhaftes [d] | stimmloses [t] | Auslaut: verhärtetes „d“ klingt wie [t]",
         "satzbauDemo": {
           "parts": [
@@ -3732,7 +3732,7 @@
             ]
           ]
         },
-        "shortcut": "في أول الكلمة d رنانة وt مهموسة بهواء؛ وفي آخر الكلمة كل d تنطق t (Geld / und / Abend).",
+        "shortcut": "في بداية المقطع: d مجهور وt مهموس. وفي نهاية الكلمة أو المقطع يُنطق d مثل t.",
         "examples": [
           {
             "de": "**Der** Vater und **die** **Tante** trinken **Tee**.",
@@ -3863,7 +3863,7 @@
         "titleDe": "Empfehlungen mit sollte- (Konjunktiv II von sollen)",
         "titleAr": "تقديم النصائح والتوصيات باستخدام صيغة sollte-",
         "deExplanation": "Für Ratschläge und Empfehlungen verwendet man das Modalverb „sollen“ in der Konjunktiv-II-Form: „sollte-“. Es steht an Position 2 im Satz, und das Vollverb steht im Infinitiv am Satzende. Die gebräuchlichsten Formen auf diesem Niveau sind: du solltest, ihr solltet, Sie sollten (sowie man sollte).",
-        "arExplanation": "تُستخدم sollte-، وهي صيغة Konjunktiv II من sollen، لتقديم نصيحة أو توصية بلطف: du solltest، er/sie/es sollte، man sollte، wir sollten، ihr solltet، Sie sollten.\nيأتي sollte مُصرّفًا في المركز الثاني، ويأتي الفعل الأساسي مصدرًا في نهاية الجملة: Du solltest regelmäßig üben. وهي نصيحة أخف من الإلزام بـ müssen.",
+        "arExplanation": "تُستخدم sollte-، وهي صيغة Konjunktiv II من sollen، لتقديم نصيحة أو توصية بلطف، مثل: du solltest، er/sie/es sollte، man sollte، wir sollten، ihr solltet، Sie sollten.\nيأتي sollte مُصرّفًا في المركز الثاني، ويأتي الفعل الأساسي مصدرًا في نهاية الجملة: Du solltest regelmäßig üben. وهي ألطف من الإلزام باستخدام müssen.",
         "satzbau": "Subjekt + sollte- (Pos. 2) + Mittelfeld + Infinitiv (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -3936,7 +3936,7 @@
             ]
           ]
         },
-        "shortcut": "النصيحة والتوصية = du solltest / man sollte / Sie sollten + المصدر دائمًا في آخر الجملة.",
+        "shortcut": "للنصيحة: sollte مُصرّفًا في المركز الثاني + الفعل الأساسي مصدرًا في نهاية الجملة.",
         "examples": [
           {
             "de": "Du **solltest** einen Sprachkurs **besuchen**.",
@@ -3957,7 +3957,7 @@
         "titleDe": "Deklination der Adjektive nach bestimmtem und unbestimmtem Artikel",
         "titleAr": "إعراب نهايات الصفات بعد أداة التعريف (der/die/das) وأداة التنكير (ein/eine)",
         "deExplanation": "Adjektive vor einem Nomen müssen dekliniert werden. Nach dem bestimmten Artikel (der, die, das) endet das Adjektiv im Nominativ Singular immer auf -e (und im Akkusativ Feminin/Neutrum auf -e); in allen anderen Fällen (Akkusativ Maskulin, allen Dativformen und im gesamten Plural) endet es auf -en. Nach dem unbestimmten Artikel (ein, eine) übernimmt das Adjektiv im Nominativ und Akkusativ die Kennung des bestimmten Artikels (Maskulin Nom.: ein kurzer, Neutrum Nom./Akk.: ein schönes, Feminin: eine große), im Akkusativ Maskulin steht einen kurzen, und im gesamten Dativ steht nach einem/einer immer die Endung -en.",
-        "arExplanation": "تتغير نهاية الصفة حسب الأداة والحالة:\n**بعد der/die/das:** في Nominativ المفرد تكون -e؛ وفي Akkusativ للمذكر -en وللمؤنث والمحايد -e؛ وفي Dativ تكون -en لكل الأجناس، وكذلك الجمع في جميع الحالات: der kurze Ausflug، den kurzen Ausflug، mit dem kurzen Ausflug، die großen Zimmer.\n**بعد ein/eine وأدوات الملكية والنفي:** المذكر Nominativ -er (ein kurzer Ausflug)، المذكر Akkusativ -en (einen kurzen Ausflug)، المؤنث Nom./Akk -e (eine große Insel)، والمحايد Nom./Akk -es (ein schönes Hotel). في Dativ والجمع تكون النهاية -en: mit einem kurzen Ausflug، keine großen Zimmer.",
+        "arExplanation": "تتغير نهاية الصفة حسب أداة التعريف والجنس والحالة الإعرابية.\n**بعد der/die/das:** في Nominativ المفرد تكون النهاية غالبًا -e؛ وفي Akkusativ للمذكر -en وللمؤنث والمحايد -e. وفي Dativ تكون -en لكل الأجناس، كما تكون -en في الجمع في الحالات الأربع: der kurze Ausflug، den kurzen Ausflug، mit dem kurzen Ausflug، die großen Zimmer.\n**بعد ein/eine وأدوات الملكية والنفي:** المذكر Nominativ يأخذ -er، والمذكر Akkusativ يأخذ -en، والمؤنث في Nominativ وAkkusativ يأخذ -e، والمحايد فيهما يأخذ -es. وفي Dativ والجمع تكون النهاية -en: ein kurzer Ausflug، einen kurzen Ausflug، eine große Insel، ein schönes Hotel، mit einem kurzen Ausflug، keine großen Zimmer.",
         "satzbau": "Bestimmter Artikel / Unbestimmter Artikel + Adjektiv (-e / -en / -er / -es) + Nomen",
         "satzbauDemo": {
           "parts": [
@@ -4016,7 +4016,7 @@
             ]
           ]
         },
-        "shortcut": "في الداتيف وفي الجمع بعد الأداة: النهاية دائمًا -en بلا استثناء؛ ومع ein: مذكر مرفوع -er، محايد -es، مؤنث -e.",
+        "shortcut": "بعد der/die/das: Dativ والجمع يأخذان -en. وبعد ein/eine: المذكر Nominativ -er، والمذكر Akkusativ -en، والمؤنث -e، والمحايد -es؛ وفي Dativ والجمع -en.",
         "examples": [
           {
             "de": "Wir machen **einen kurzen Ausflug** und übernachten in **einem schönen Hotel**.",
@@ -4037,7 +4037,7 @@
         "titleDe": "Nomen: Genus der Länder und Lokale Präpositionen",
         "titleAr": "جنس أسماء الدول وحروف الجر المكانية مع السفر والبلدان",
         "deExplanation": "Die meisten Ländernamen im Deutschen sind Neutrum und werden ohne Artikel verwendet (z. B. Deutschland, Ägypten, Italien, Spanien, Kanada, China). Nur wenige Länder haben einen Artikel: maskulin (der Iran, der Irak, der Libanon, der Sudan), feminin (die Schweiz, die Türkei, die Slowakei, die Ukraine, die Mongolei) oder Plural (die Niederlande, die Malediven, die USA). Bei Ländern ohne Artikel verwendet man für die Richtung (Wohin?) „nach“ (+ Dativ). Bei Ländern mit Artikel verwendet man „in“ (+ Akkusativ). Für den Ort (Wo?) verwendet man bei Ländern ohne Artikel „in“ (+ Dativ ohne Artikel) und bei Ländern mit Artikel „in“ (+ Dativ mit Artikel: in der Schweiz, im Iran, in den USA). Für die Herkunft (Woher?) verwendet man „aus“ (+ Dativ).",
-        "arExplanation": "معظم أسماء الدول محايدة وتأتي بلا أداة: Deutschland، Ägypten، Spanien. نستخدم nach للاتجاه، in للمكان، وaus للقدوم منها: nach Deutschland، in Deutschland، aus Deutschland.\nبعض الدول لها أداة: المذكر der Iran/der Irak، المؤنث die Schweiz/die Türkei، والجمع die Niederlande/die USA. مع الاتجاه نستخدم in + Akkusativ (in den Iran، in die Schweiz، in die USA)، ومع المكان in + Dativ (im Iran، in der Schweiz، in den USA)، ومع القدوم aus + Dativ (aus dem Iran، aus der Schweiz، aus den USA).\nفي وصف الأماكن: an للبحر والشاطئ، auf للجزر والمساحات المفتوحة، in للأماكن المغلقة والغابات والجبال. انتبه: لا نستخدم nach مع الدول التي لها أداة.",
+        "arExplanation": "معظم أسماء الدول محايدة وتأتي بلا أداة تعريف: Deutschland، Ägypten، Spanien. نستخدم nach للذهاب إليها، وin للتواجد فيها، وaus للقدوم منها: nach Deutschland، in Deutschland، aus Deutschland.\nبعض الدول لها أداة تعريف: der Iran/der Irak، die Schweiz/die Türkei، die Niederlande/die USA. عند الاتجاه نستخدم in + Akkusativ: in den Iran، in die Schweiz، in die USA. وعند التواجد نستخدم in + Dativ: im Iran، in der Schweiz، in den USA. وللتعبير عن القدوم نستخدم aus: aus dem Iran، aus der Schweiz، aus den USA.\nفي وصف الأماكن، تُستخدم an غالبًا مع البحر والشاطئ، وauf مع الجزر وبعض المساحات المفتوحة، وin مع الأماكن المغلقة والغابات والجبال. لا نستخدم nach مع الدول التي لها أداة تعريف.",
         "satzbau": "Wohin?: nach + Land (ohne Artikel) | in + [den / die / das / die] Land (mit Artikel: Akkusativ) || Wo?: in + Land (ohne Artikel) | in + [dem / der / den] Land (Dativ)",
         "satzbauDemo": {
           "parts": [
@@ -4103,7 +4103,7 @@
             ]
           ]
         },
-        "shortcut": "بدون أداة = nach في الذهاب وin في التواجد؛ ومع أداة = in + Akkusativ في الذهاب (in die Schweiz)، وin + Dativ في التواجد (in der Schweiz).",
+        "shortcut": "الدول بلا أداة: nach للذهاب، in للتواجد، aus للقدوم. الدول ذات الأداة: in + Akkusativ للاتجاه، وin + Dativ للمكان.",
         "examples": [
           {
             "de": "Wir fliegen im Sommer **nach Kanada**, aber unsere Freunde reisen **in die Schweiz**.",
@@ -4124,7 +4124,7 @@
         "titleDe": "Finale Nebensätze mit „damit“ (Zweck und Absicht)",
         "titleAr": "الجمل الغائية التابعة المبدوءة بأداة الربط damit (التعبير عن الهدف والغاية والنية)",
         "deExplanation": "Sätze mit „damit“ drücken eine Absicht, ein Ziel oder einen Zweck aus und beantworten die Fragen „Wozu?“ (لأي غرض؟) oder „Mit welchem Ziel?“ (بأي هدف؟). „Damit“ ist eine Subjunktion und leitet einen Nebensatz ein. Das konjugierte Verb steht immer an letzter Stelle im Nebensatz. Ein damit-Satz kann sowohl bei gleichem als auch bei verschiedenem Subjekt zwischen Haupt- und Nebensatz verwendet werden.",
-        "arExplanation": "تُستخدم damit لبيان الهدف أو الغرض (Wozu? / Mit welchem Ziel?). وهي أداة ربط فرعية؛ لذلك يأتي الفعل المُصرّف في نهاية جملة damit: Ich lerne, damit ich die Prüfung bestehe.\nإذا تقدمت جملة damit، يبدأ الشق الرئيسي بعد الفاصلة بالفعل ثم الفاعل: Damit ich die Prüfung bestehe, lerne ich. ويمكن استخدام damit سواء كان الفاعل في الجملتين واحدًا أو مختلفًا.\nالفرق: weil يوضح السبب، أما damit فيوضح الهدف المقصود.",
+        "arExplanation": "تُستخدم damit لبيان الهدف أو الغرض، وتجيب عن Wozu? أو Mit welchem Ziel? وهي أداة ربط فرعية؛ لذلك يأتي الفعل المُصرّف في نهاية جملة damit: Ich lerne, damit ich die Prüfung bestehe.\nإذا تقدمت جملة damit، يأتي فعل الجملة الرئيسية بعد الفاصلة مباشرةً ثم الفاعل: Damit ich die Prüfung bestehe, lerne ich. ويمكن استخدام damit سواء اتحد الفاعل في الجملتين أم اختلف.\nالفرق: weil يذكر السبب، أما damit فيذكر الهدف المقصود.",
         "satzbau": "Hauptsatz + , damit + Subjekt + Mittelfeld + konjugiertes Verb (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -4185,7 +4185,7 @@
             ]
           ]
         },
-        "shortcut": "فاصلة + damit = غاية وهدف (Wozu?)، والفعل المُصرّف دائمًا آخر كلمة في الجملة.",
+        "shortcut": "damit = الهدف أو الغاية (Wozu?)، والفعل المُصرّف في نهاية جملتها.",
         "examples": [
           {
             "de": "Ich wiederhole jeden Tag Vokabeln, **damit** ich die Wörter nicht **vergesse**.",
@@ -4206,7 +4206,7 @@
         "titleDe": "Aussprache: Die r-Laute im Deutschen",
         "titleAr": "النطق الصوتي: التمييز بين مخارج وأصوات حرف r في اللغة الألمانية",
         "deExplanation": "Im Deutschen gibt es zwei Hauptvarianten des Buchstabens „r“: 1. Das konsonantische Reibe-r [ʁ] am Silben- oder Wortanfang sowie nach Konsonanten (z. B. reisen, rot, sprechen, Gruppe, trainieren). 2. Das vokalisierte „r“ [ɐ] am Silbenende, am Wortende (besonders in der Endung „-er“) oder nach langen Vokalen (z. B. der Vater, das Wetter, der Lehrer, hier, wir, vier).",
-        "arExplanation": "لحرف r نطقان شائعان:\n- [ʁ] حلقي، قريب من الغين الخفيفة، ويظهر في بداية الكلمة أو المقطع وبعد حرف ساكن: reisen، rot، sprechen، schreiben.\n- [ɐ] صوت خفيف قريب من الألف، ويظهر غالبًا في نهاية المقطع غير المشدد -er أو بعد حرف علة طويل: Vater، Lehrer، wir، hier، vier.",
+        "arExplanation": "لحرف r نطقان شائعان في الألمانية:\n- [ʁ]: صوت حلقي، قريب من الغين الخفيفة، ويظهر غالبًا في بداية الكلمة أو المقطع، مثل reisen وrot وsprechen.\n- [ɐ]: صوت خفيف قريب من الألف، ويظهر غالبًا في نهاية المقطع غير المشدد -er، مثل Vater وLehrer.",
         "satzbau": "Anlaut / nach Konsonant: konsonantisches [ʁ] | Auslaut / nach Vokal / Endung -er: vokalisiertes [ɐ]",
         "satzbauDemo": {
           "parts": [
@@ -4250,7 +4250,7 @@
             ]
           ]
         },
-        "shortcut": "في بداية الكلمة r حلقية رقيقة؛ وفي المقطع الأخير -er ألف خفيفة وناعمة (Lehrer / Wetter).",
+        "shortcut": "r في بداية الكلمة غالبًا حلقي [ʁ]؛ أما نهاية -er غير المشددة فتُنطق غالبًا [ɐ]، مثل Lehrer.",
         "examples": [
           {
             "de": "Wir **reisen** gern und **sprechen** über das **Wetter**.",
@@ -4386,7 +4386,7 @@
         "titleDe": "Passiv (Präsens, Präteritum und Perfekt)",
         "titleAr": "المبني للمجهول (Passiv في المضارع، والماضي البسيط، والماضي التام)",
         "deExplanation": "Im Passiv steht die Handlung im Vordergrund, nicht die handelnde Person (das Subjekt des Aktivs). Das Passiv wird mit Formen von „werden“ + Partizip II gebildet: im Präsens „wird/werden + Partizip II“ (z. B. Die Regel wird erklärt), im Präteritum „wurde/wurden + Partizip II“ (z. B. Das Essen wurde gekocht) und im Perfekt „ist/sind + Partizip II + worden“ (z. B. Das Essen ist gekocht worden).",
-        "arExplanation": "في Passiv يكون التركيز على الحدث أو الشيء المتأثر بالفعل، لا على من قام به.\n- Präsens: werden مُصرّفًا + Partizip II في النهاية: Die Grammatik wird erklärt.\n- Präteritum: wurde/wurden + Partizip II: Das Essen wurde gekocht.\n- Perfekt: sein (ist/sind) + Partizip II + worden في النهاية: Das Essen ist gekocht worden.\nفي Passiv Perfekt نستخدم sein وworden، وليس haben أو geworden. ويمكن أن تبدأ الجملة بالمتمم إذا لم يوجد مفعول مباشر.",
+        "arExplanation": "في المبني للمجهول (Passiv) نركز على الحدث أو الشيء الذي وقع عليه الفعل، لا على من قام به.\n- **Präsens:** werden مُصرّفًا + Partizip II: Die Grammatik wird erklärt.\n- **Präteritum:** wurde/wurden + Partizip II: Das Essen wurde gekocht.\n- **Perfekt:** sein مُصرّفًا + Partizip II + worden: Das Essen ist gekocht worden.\nفي Perfekt نستخدم worden، وليس geworden. ويمكن أن تبدأ الجملة بعنصر غير الفاعل دون تغيير قاعدة المبني للمجهول.",
         "satzbau": "Präsens: Subjekt + wird/werden (Pos. 2) + ... + Partizip II (Ende) | Präteritum: ... + wurde/wurden + ... + Partizip II (Ende) | Perfekt: ... + ist/sind + ... + Partizip II + worden (Ende)",
         "satzbauDemo": {
           "parts": [
@@ -4441,7 +4441,7 @@
             ]
           ]
         },
-        "shortcut": "مضارع: wird + Partizip II | ماضٍ بسيط: wurde + Partizip II | ماضٍ تام: ist + Partizip II + worden.",
+        "shortcut": "Präsens: wird + Partizip II | Präteritum: wurde + Partizip II | Perfekt: ist + Partizip II + worden.",
         "examples": [
           {
             "de": "Die Lehrerin erklärt die Grammatik. -> Die Grammatik **wird** **erklärt**.",
@@ -4466,7 +4466,7 @@
         "titleDe": "Genus der Nomen (Regeln und Endungen)",
         "titleAr": "تحديد جنس الأسماء وأدوات التعريف (der / die / das)",
         "deExplanation": "Jedes Nomen im Deutschen hat ein Genus (maskulin, feminin, neutral). Viele Nomen sollte man zusammen mit dem Artikel lernen, aber bestimmte Endungen und Bedeutungsfelder geben hilfreiche Orientierungen: Maskulin sind oft männliche Personen, Tage, Monate, Jahreszeiten, Wetterphänomene und Geräte auf -er (z. B. der Ingenieur, der Dienstag, der März, der Regen, der Drucker); feminin sind weibliche Personen, Nomen auf -ung, -keit, -heit, -ion und viele auf -e (z. B. die Sendung, die Tätigkeit, die Sicherheit, die Information, die Zeitung); neutral sind Nomen aus dem Infinitiv, viele internationale Wörter sowie Nomen auf -ment und -nis (z. B. das Autofahren, das Dokument, das Experiment, das Ergebnis, das Erlebnis).",
-        "arExplanation": "جنس الاسم (Genus) يُحفظ مع الأداة، لكن النهايات تساعد على توقعه:\n- **der:** أسماء الذكور، أيام الأسبوع والشهور والفصول، وكثير من أسماء الطقس؛ مثل der Mann، der Dienstag، der Regen.\n- **die:** أسماء الإناث، والأسماء المنتهية بـ -ung، -keit، -heit، -ion؛ وكثير من الأسماء المنتهية بـ -e، مثل die Zeitung، die Sicherheit، die Schule. توجد استثناءات مثل der Junge وder Name.\n- **das:** الأسماء المشتقة من المصدر، وكثير من الكلمات الدولية، وما ينتهي غالبًا بـ -ment أو -nis؛ مثل das Autofahren، das Auto، das Dokument، das Ergebnis.",
+        "arExplanation": "يُحفظ جنس الاسم (Genus) مع أداة التعريف، لكن بعض النهايات تساعد على توقعه:\n- **der:** أسماء الذكور، وأيام الأسبوع والشهور والفصول، وكثير من أسماء الطقس: der Mann، der Dienstag، der Regen.\n- **die:** أسماء الإناث، والأسماء المنتهية بـ -ung و-keit و-heit و-ion، وكثير من الأسماء المنتهية بـ -e: die Zeitung، die Sicherheit، die Schule. توجد استثناءات مثل der Junge وder Name.\n- **das:** الأسماء المشتقة من المصدر، وكثير من الكلمات الدولية، وكثير من الأسماء المنتهية بـ -ment و-nis: das Autofahren، das Auto، das Dokument، das Ergebnis. توجد استثناءات لبعض النهايات.",
         "satzbau": "der (Maskulin) | die (Feminin / Plural) | das (Neutrum)",
         "satzbauDemo": {
           "parts": [
@@ -4516,7 +4516,7 @@
             ]
           ]
         },
-        "shortcut": "نهايات -ung / -keit / -heit / -ion تأخذ die دائمًا، و-ment / -nis تأخذ das غالبًا.",
+        "shortcut": "-ung / -keit / -heit / -ion غالبًا die؛ و-ment / -nis غالبًا das. احفظ الأداة مع كل اسم وانتبه للاستثناءات.",
         "examples": [
           {
             "de": "**Die** **Entscheidung** und **die** **Information** stehen im Mittelpunkt.",
@@ -4537,7 +4537,7 @@
         "titleDe": "Nominalstrukturen (Nomen statt Verben in formellen Texten)",
         "titleAr": "التراكيب الاسمية (استخدام الأسماء بدل الأفعال في النصوص الرسمية)",
         "deExplanation": "In formellen Texten (wie Berichten oder Nachrichten) drückt man Sachverhalte oft mit Nomen im Genitiv oder mit einer Präposition aus statt mit einem Verb (Nominalstrukturen). Beispiele aus dem Kapitel: „die Zusammenarbeit verbessern“ -> „die Verbesserung der Zusammenarbeit“; „sich für Kunst interessieren“ -> „Interesse an Kunst haben“.",
-        "arExplanation": "في النصوص الرسمية والأخبار يمكن التعبير عن المعنى بتركيب اسمي (Nominalstruktur) بدل الفعل، وغالبًا يتغير تركيب الجملة أو حرف الجر:\n- die Zusammenarbeit verbessern → die Verbesserung der Zusammenarbeit.\n- sich für Kunst interessieren → Interesse an Kunst haben.\nتساعد هذه التراكيب على فهم اللغة الرسمية، ويجب الانتباه إلى أن الاسم المشتق قد يرتبط بحرف جر مختلف عن الفعل.",
+        "arExplanation": "في النصوص الرسمية والأخبار يمكن التعبير عن الفعل بتركيب اسمي (Nominalstruktur)، وقد يتغير معه حرف الجر:\n- die Zusammenarbeit verbessern → die Verbesserung der Zusammenarbeit.\n- sich für Kunst interessieren → Interesse an Kunst haben.\nتساعد هذه التراكيب على فهم اللغة الرسمية؛ لذلك احفظ الاسم المشتق مع حرف الجر المرتبط به إن وُجد.",
         "satzbau": "Verbale Struktur: Verb + Ergänzung | Nominalstruktur: Nomen + Genitiv / Präposition",
         "satzbauDemo": {
           "parts": [
@@ -4578,7 +4578,7 @@
             ]
           ]
         },
-        "shortcut": "تحويل الفعل إلى اسم في النصوص الرسمية: verbessern -> die Verbesserung der Zusammenarbeit.",
+        "shortcut": "قد يتحول الفعل إلى اسم في النصوص الرسمية: verbessern → die Verbesserung؛ وقد يتغير حرف الجر: sich interessieren für → Interesse an.",
         "examples": [
           {
             "de": "Die Minister wollen **die Verbesserung der Zusammenarbeit** erreichen.",
@@ -4595,7 +4595,7 @@
         "titleDe": "Präpositionen: „bei“ (+ Dativ) und „laut“ (+ Genitiv)",
         "titleAr": "حرفا الجر: „bei“ (+ Dativ للأحداث المتزامنة) و„laut“ (+ Genitiv / بدون أداة)",
         "deExplanation": "Die Präposition „bei“ (+ Dativ) beschreibt einen Ort, eine Situation oder eine gleichzeitig stattfindende Handlung (z. B. Ich bügle beim Fernsehen). Die Präposition „laut“ (+ Genitiv, oft ohne Artikel) bedeutet „gemäß / nach Angabe von“ (z. B. Laut Statistik sank die Zahl der Straftaten).",
-        "arExplanation": "**bei + Dativ** تُستخدم للمكان أو لبيان حدوث نشاط أثناء نشاط آخر، وغالبًا تختصر bei dem إلى beim: beim Fernsehen، beim Telefonieren.\n**laut + Genitiv** تعني «بحسب/وفقًا لـ»، وتكثر في التقارير والإحصاءات: Laut Statistik sank die Zahl der Straftaten. لا تخلط بين معنى bei ومعنى laut.",
+        "arExplanation": "**bei + Dativ** تُستخدم للمكان أو للتعبير عن حدوث نشاط أثناء نشاط آخر، وغالبًا تختصر bei dem إلى beim: beim Fernsehen، beim Telefonieren.\n**laut** تعني «بحسب/وفقًا لـ»، وتُستخدم كثيرًا في التقارير والإحصاءات، وقد تأتي مع Genitiv أو دون أداة تعريف: laut der Statistik / laut Statistik. وقد يُستخدم معها Dativ أيضًا في الألمانية المعاصرة.",
         "satzbau": "bei + Dativ (beim + Nomen) | laut + Genitiv (oft ohne Artikel)",
         "satzbauDemo": {
           "parts": [
@@ -4644,7 +4644,7 @@
             ]
           ]
         },
-        "shortcut": "beim Fernsehen = أثناء مشاهدة التلفاز؛ laut Statistik = بحسب الإحصاء.",
+        "shortcut": "beim Fernsehen = أثناء مشاهدة التلفاز؛ laut Statistik / laut der Statistik = بحسب الإحصاء.",
         "examples": [
           {
             "de": "Sie bügle**t** **beim Fernsehen** und schreibt **beim Telefonieren** mit.",
@@ -4661,7 +4661,7 @@
         "titleDe": "Temporale Nebensätze mit „wenn“",
         "titleAr": "الجمل الزمنية التابعة المبدوءة بـ wenn (الأحداث المتزامنة والمتكررة)",
         "deExplanation": "Sätze mit „wenn“ können eine Zeit angeben (Frage: Wann?) und zeigen, dass Handlungen in Haupt- und Nebensatz gleichzeitig oder wiederholt ablaufen. „Wenn“ leitet einen Nebensatz ein, in dem das konjugierte Verb an letzter Stelle steht. Der Nebensatz kann nach oder vor dem Hauptsatz stehen.",
-        "arExplanation": "تُستخدم wenn هنا كأداة زمنية للتعبير عن حدث متزامن أو متكرر، ويأتي الفعل المُصرّف في نهاية جملة wenn.\nبعد الجملة الرئيسية: Ich telefoniere, wenn ich Mittagspause habe. وإذا تقدمت: Wenn ich Mittagspause habe, telefoniere ich.\nبعد جملة wenn المتقدمة يبدأ الشق الرئيسي بالفعل ثم الفاعل.",
+        "arExplanation": "تُستخدم wenn هنا كأداة زمنية للتعبير عن حدث يحدث في الوقت نفسه أو يتكرر، بمعنى «عندما/كلما». وهي أداة ربط فرعية؛ لذلك يأتي الفعل المُصرّف في نهاية جملة wenn.\nبعد الجملة الرئيسية: Ich telefoniere, wenn ich Mittagspause habe. وإذا تقدمت جملة wenn: Wenn ich Mittagspause habe, telefoniere ich؛ فيأتي فعل الجملة الرئيسية بعد الفاصلة مباشرةً ثم الفاعل.\nهنا تعبّر wenn عن الزمن، بخلاف استخدامها الشرطي في سياقات أخرى.",
         "satzbau": "Hauptsatz + , wenn + Subjekt + ... + Verb (Ende) | Wenn + Subjekt + ... + Verb (Ende) + , + Verb (Hauptsatz) + Subjekt + ...",
         "satzbauDemo": {
           "parts": [
@@ -4712,7 +4712,7 @@
             ]
           ]
         },
-        "shortcut": "في wenn الزمنية: الفعل في آخر جملة wenn، وإذا بدأت بها فبعد الفاصلة يأتي الفعل ثم الفاعل.",
+        "shortcut": "في wenn الزمنية: الفعل في نهاية جملة wenn؛ وإذا بدأت بها الجملة، يأتي بعد الفاصلة فعل الجملة الرئيسية ثم الفاعل.",
         "examples": [
           {
             "de": "Ich telefoniere oft mit Peter, **wenn** ich Mittagspause **habe**.",
@@ -4729,7 +4729,7 @@
         "titleDe": "Aussprache: Informationen zur Aussprache in Wörterbüchern",
         "titleAr": "النطق الصوتي: قراءة وفهم رموز ومعلومات النطق في القواميس",
         "deExplanation": "Wörterbücher geben Hinweise zur Aussprache und Betonung an, z. B. durch Lautschrift (IPA), Kennzeichnung von langen oder kurzen Vokalen sowie Betonungszeichen.",
-        "arExplanation": "توضح القواميس عادةً معلومات تساعد على النطق الصحيح، مثل النبر الصوتي (Wortakzent) وطول أو قصر حروف العلة. راجع هذه العلامات عند تعلم كلمة جديدة أو نطقها.",
+        "arExplanation": "توضح القواميس معلومات تساعد على نطق الكلمات بصورة صحيحة، مثل موضع النبر (Wortakzent) وطول حرف العلة أو قصره. راجع هذه العلامات عند تعلم كلمة جديدة، ولا تعتمد على شكل الكلمة وحده لتحديد نطقها.",
         "satzbau": "Wörterbuch-Eintrag -> Lautschrift / Betonung -> korrekte Aussprache",
         "satzbauDemo": {
           "parts": [
@@ -4763,7 +4763,7 @@
             ]
           ]
         },
-        "shortcut": "استعن بمعلومات النطق في القاموس لتثبيت النطق الصحيح للكلمات الجديدة.",
+        "shortcut": "عند تعلم كلمة جديدة، راجع في القاموس موضع النبر وطول/قصر حرف العلة.",
         "examples": [
           {
             "de": "Ich schaue im Wörterbuch nach, wie man das Wort richtig **ausspricht**.",
