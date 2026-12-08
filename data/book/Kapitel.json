@@ -12,7 +12,7 @@
         "titleDe": "Modalverben im Präsens und die Form „möchte“",
         "titleAr": "الأفعال الناقصة (Modalverben) في المضارع وصيغة möchte-",
         "deExplanation": "Modalverben (können, müssen, sollen, wollen, dürfen, mögen) und die Form „möchte“ stehen meist an Position 2 im Satz. Das zweite Verb steht im Infinitiv am Satzende. Bei einigen Modalverben ändert sich der Stammvokal in der 1. und 3. Person Singular (ich, er/sie/es). Bei du kommt zusätzlich die entsprechende Personalendung hinzu.",
-        "arExplanation": "الأفعال الناقصة (Modalverben) تضيف معنى القدرة (können)، الضرورة (müssen)، النصيحة أو التكليف (sollen)، الإرادة (wollen)، السماح (dürfen)، الميل أو التفضيل (mögen)، والرغبة المهذبة (möchte-).\nفي الجملة الخبرية يأتي الفعل الناقص مُصرّفًا في المركز الثاني (Position 2)، ويأتي الفعل الأساسي مصدرًا (Infinitiv) في النهاية.\nفي المضارع تتشابه صيغة ich وer/sie/es في الأفعال können, müssen, wollen, dürfen, mögen؛ ولا تأخذ نهاية إضافية. أما möchte- فتكون möchte مع ich وer/sie/es. ومع du نستخدم النهايات المناسبة مثل kannst, musst, willst, darfst, magst, möchtest. انتبه إلى حذف الأوملاوت في بعض صيغ المفرد.",
+        "arExplanation": "الأفعال الناقصة (Modalverben) تعبّر عن القدرة (können)، والضرورة (müssen)، والنصيحة أو التكليف (sollen)، والإرادة (wollen)، والسماح (dürfen)، والميل أو التفضيل (mögen)، والرغبة المهذبة (möchte).\nفي الجملة الخبرية يأتي الفعل الناقص مُصرّفًا في المركز الثاني (Position 2)، ويأتي الفعل الأساسي مصدرًا (Infinitiv) في نهاية الجملة.\nتتطابق صيغة ich مع er/sie/es في الأفعال الناقصة، مع حدوث تغيير في جذر بعض الأفعال، مثل: ich kann / er kann، وich muss / er muss. أما مع du فتُضاف النهاية المناسبة، مثل: kannst وmusst وmöchtest.",
         "satzbau": "Subjekt + Modalverb (Pos. 2) + ... + Infinitiv (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -127,7 +127,7 @@
             ]
           ]
         },
-        "shortcut": "الناقص في المركز الثاني (Pos. 2) والمصدر (Infinitiv) في نهاية الجملة؛ وفي المفرد (ich / er-sie-es) تبقى können وmüssen وwollen وdürfen وmögen بلا أوملاوت وبنفس الشكل.",
+        "shortcut": "يأتي الـModalverb مُصرّفًا في المركز الثاني، والمصدر (Infinitiv) في نهاية الجملة. وتتطابق صيغة ich مع er/sie/es في الأفعال الناقصة، مثل: ich kann / er kann.",
         "examples": [
           {
             "de": "Ich **kann** gut kochen und backen.",
@@ -152,7 +152,7 @@
         "titleDe": "Modalverben im Präteritum und möchten",
         "titleAr": "الأفعال الناقصة في الماضي البسيط (Präteritum) وملاحظة möchten",
         "deExplanation": "Im Präteritum bilden Modalverben ihre Formen mit dem Stamm auf -t- (z. B. konnte, musste, durfte, sollte, wollte, mochte) ohne Umlaut. Für möchten gibt es keine Präteritumform; man benutzt stattdessen wollen.",
-        "arExplanation": "للتعبير عن القدرة أو الضرورة أو السماح أو الرغبة في الماضي نستخدم Präteritum: konnte, musste, durfte, sollte, wollte, mochte. تسقط الأوملاوت وتظهر نهاية -te في هذه الصيغ.\nتتطابق صيغة ich مع er/sie/es: ich konnte / er konnte، وich musste / sie musste.\nلا توجد صيغة Präteritum مستقلة للفعل möchte؛ نستخدم wollte للتعبير عن الرغبة في الماضي.",
+        "arExplanation": "للتعبير عن القدرة أو الضرورة أو السماح أو الرغبة في الماضي نستخدم Präteritum، مثل: konnte، musste، durfte، sollte، wollte، mochte.\nتسقط الأوملاوت في هذه الصيغ، وتُضاف النهايات المناسبة. وتتطابق صيغة ich مع er/sie/es، مثل: ich konnte / er konnte.\nلا توجد صيغة ماضٍ مستقلة لـ möchte؛ لذلك نستخدم wollte للتعبير عن الرغبة في الماضي.",
         "satzbau": "Subjekt + Modalverb im Präteritum (Pos. 2) + ... + Infinitiv (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -263,7 +263,7 @@
             ]
           ]
         },
-        "shortcut": "في ماضي الأفعال الناقصة يظهر t بلا أوملاوت (konnte, musste, durfte, mochte)، وmöchten ليس له ماضٍ فنستخدم wollen.",
+        "shortcut": "في Präteritum تسقط الأوملاوت من الأفعال الناقصة، مثل konnte وmusste وdurfte. ونستخدم wollte للتعبير عن الرغبة بدلًا من möchte.",
         "examples": [
           {
             "de": "Ich **konnte** gestern nicht kommen, weil ich krank war.",
@@ -288,7 +288,7 @@
         "titleDe": "Verben im Perfekt (mit haben und sein)",
         "titleAr": "الأفعال في زمن الماضي التام (Perfekt مع haben وsein)",
         "deExplanation": "Das Perfekt besteht aus einem Hilfsverb im Präsens (haben oder sein) auf Position 2 und dem Partizip II am Satzende. Die meisten Verben bilden das Perfekt mit haben; Verben der Ortsveränderung, Zustandsveränderung sowie bleiben, werden und sein bilden es mit sein.",
-        "arExplanation": "يتكوّن Perfekt من فعل مساعد مُصرّف (haben أو sein) في المركز الثاني، وPartizip II في نهاية الجملة.\nنستخدم sein غالبًا مع أفعال الانتقال من مكان لآخر (gehen, fahren, aufstehen)، وتغيّر الحالة (einschlafen)، وكذلك bleiben وwerden وsein. أما بقية الأفعال فتأخذ haben.\nتكوين Partizip II: الأفعال المنتظمة غالبًا ge-...-t (lernen → gelernt)، والمنتهية بـ -ieren لا تأخذ ge- (studieren → studiert)، وغير القابلة للانفصال مثل bezahlen لا تأخذ ge-، بينما تدخل ge- بين البادئة والجذر في الأفعال القابلة للانفصال (einkaufen → eingekauft). الأفعال غير المنتظمة لها صيغ تُحفظ مثل trinken → getrunken وbeginnen → begonnen.",
+        "arExplanation": "يتكوّن Perfekt من فعل مساعد مُصرّف (haben أو sein) في المركز الثاني، وPartizip II في نهاية الجملة.\nنستخدم sein غالبًا مع أفعال الانتقال من مكان لآخر وتغيّر الحالة، وكذلك مع bleiben وwerden وsein. أما معظم الأفعال الأخرى فتأخذ haben.\nتكوين Partizip II:\n- الأفعال المنتظمة: ge-...-t، مثل lernen → gelernt.\n- الأفعال المنتهية بـ -ieren: لا تأخذ ge-، مثل studieren → studiert.\n- الأفعال غير القابلة للانفصال: لا تأخذ ge-، مثل bezahlen → bezahlt.\n- الأفعال القابلة للانفصال: تأتي ge- بين البادئة والفعل، مثل einkaufen → eingekauft.\n- الأفعال غير المنتظمة: لها صيغ خاصة تُحفظ، مثل trinken → getrunken.",
         "satzbau": "Subjekt + haben / sein im Präsens (Pos. 2) + ... + Partizip II (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -398,7 +398,7 @@
         "titleDe": "Zeitformen von haben und sein (Präsens, Präteritum, Perfekt)",
         "titleAr": "أزمنة فعلي haben وsein (المضارع، الماضي البسيط، والماضي التام)",
         "deExplanation": "Die Verben haben und sein haben eigene Formen im Präsens, Präteritum und Perfekt. In der Vergangenheit verwendet man bei haben und sein oft das Präteritum.",
-        "arExplanation": "للفعلين haben وsein تصريفات خاصة في Präsens وPräteritum وPerfekt. عند الحديث عن الماضي يُستخدم Präteritum كثيرًا حتى في الكلام: haben → hatte، sein → war.\nولهما أيضًا Perfekt: haben → hat gehabt، وsein → ist gewesen.\nانتبه للفرق بين ihr (habt / wart / seid gewesen) وsie/Sie (haben / waren / sind gewesen)، وكذلك بين war للمفرد وwaren للجمع وصيغة الاحترام.",
+        "arExplanation": "للفعلين haben وsein تصريفات خاصة في الأزمنة الثلاثة: Präsens وPräteritum وPerfekt.\nعند التعبير عن الماضي يُستخدم Präteritum كثيرًا معهما، حتى في المحادثات اليومية: haben → hatte، وsein → war.\nولهما أيضًا صيغة Perfekt: haben → hat gehabt، وsein → ist gewesen.\nانتبه إلى الفرق بين تصريف ihr وتصريف sie/Sie، مثل: ihr wart مقابل sie/Sie waren.",
         "satzbau": "Subjekt + haben / sein (Pos. 2) + Ergänzung / Partizip II (bei Perfekt am Ende)",
         "satzbauDemo": {
           "parts": [
@@ -517,7 +517,7 @@
         "titleDe": "Präsens und trennbare / nicht trennbare Verben",
         "titleAr": "المضارع (Präsens) والأفعال القابلة وغير القابلة للانفصال",
         "deExplanation": "Im Präsens stehen konjugierte Verben auf Position 2. Bei trennbaren Verben wird das Präfix abgetrennt und steht am Satzende. Verben mit Präfixen wie be- oder ver- sind nicht trennbar; unter- oder über- sind oft nicht trennbar.",
-        "arExplanation": "في Präsens يأتي الفعل المُصرّف في المركز الثاني. وإذا كان الفعل قابلًا للانفصال، تنفصل البادئة وتأتي في نهاية الجملة: ich stehe auf، ich kaufe ein.\nمن البادئات الشائعة القابلة للانفصال: ab-, an-, auf-, aus-, ein-, fern-, mit-, teil-, vor-. أما be- وver- فلا تنفصلان، وغالبًا لا تنفصل unter- وüber- أيضًا.\nبعض الأفعال تغيّر حركة الجذر مع du وer/sie/es: fahren → fährst/fährt، nehmen → nimmst/nimmt، lesen → liest، sprechen → spricht.",
+        "arExplanation": "في Präsens يأتي الفعل المُصرّف في المركز الثاني. وإذا كان الفعل قابلًا للانفصال، تنفصل البادئة وتأتي في نهاية الجملة: ich stehe auf، ich kaufe ein.\nمن البادئات الشائعة القابلة للانفصال: ab-, an-, auf-, aus-, ein-, fern-, mit-, teil-, vor-. أما be- وver- فلا تنفصلان. وقد تكون unter- وüber- قابلتين للانفصال أو غير قابلتين له حسب الفعل ومعناه.\nبعض الأفعال تغيّر حركة الجذر مع du وer/sie/es: fahren → fährst/fährt، nehmen → nimmst/nimmt، lesen → liest، sprechen → spricht.",
         "satzbau": "Position 1 + Verb (Pos. 2) + Mittelfeld + trennbares Präfix / Infinitiv / Partizip II (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -615,7 +615,7 @@
             ]
           ]
         },
-        "shortcut": "في المضارع: البادئة المنفصلة تذهب إلى آخر الجملة (kaufe ... ein)، بينما be- وver- لا ينفصلان أبدًا.",
+        "shortcut": "في المضارع تنفصل البادئة وتأتي في نهاية الجملة (kaufe ... ein). أما be- وver- فلا تنفصلان.",
         "examples": [
           {
             "de": "Ich **kaufe** Lebensmittel **ein**.",
@@ -725,7 +725,7 @@
             ]
           ]
         },
-        "shortcut": "إذا بدأ الخبر بظرف زمان (مثل Gestern Abend)، يأتي الفعل في رقم 2 ثم الفاعل بعده مباشرة.",
+        "shortcut": "في الجملة الخبرية يأتي الفعل المُصرّف في المركز الثاني. وإذا بدأنا بظرف زمان، يأتي الفاعل بعد الفعل غالبًا.",
         "examples": [
           {
             "de": "**Gestern Abend** **hat** Frau Müller einen Krimi **gelesen**.",
@@ -797,7 +797,7 @@
             ]
           ]
         },
-        "shortcut": "في الأفعال المنفصلة شدّد على البادئة (ein-kaufen)، وفي -ieren شدّد على -ie- (stu-die-ren).",
+        "shortcut": "في الأفعال القابلة للانفصال يقع النبر على البادئة، وفي الأفعال المنتهية بـ -ieren يقع على المقطع -ie-.",
         "examples": [
           {
             "de": "Ich **stehe** jeden Tag um 7 Uhr **auf**.",
@@ -1073,7 +1073,7 @@
             ]
           ]
         },
-        "shortcut": "المقارنة +er وأوملاوت للحروف القصيرة؛ والتفضيل am + sten أو der/die/das + ste؛ واحذر teurer وdunkler وbesser وhöher.",
+        "shortcut": "نضيف -er للمقارنة، وقد يظهر Umlaut في بعض الصفات. وللتفضيل نستخدم am + -sten أو der/die/das + -ste قبل الاسم.",
         "examples": [
           {
             "de": "Der Ausflug nach Salzburg gefällt mir **am besten**.",
@@ -1173,7 +1173,7 @@
         "titleDe": "Nomen: Kasus und der Genitiv (Besitz und Zugehörigkeit)",
         "titleAr": "إعراب الأسماء وحالة المجرور بالإضافة (Genitiv)",
         "deExplanation": "Der Genitiv drückt Besitz, Zugehörigkeit oder nähere Bestimmung aus und antwortet auf die Frage „Wessen?“. Die Artikel lauten: Maskulin: des (+ -s/-es), Feminin: der, Neutrum: des (+ -s/-es), Plural: der. Auch feste Präpositionen wie trotz, während, wegen, (an)statt, innerhalb, außerhalb fordern den Genitiv.",
-        "arExplanation": "يُستخدم Genitiv للسؤال عن الملكية أو الانتماء (Wessen?). مع المذكر والمحايد نستخدم des ونضيف للاسم -s أو -es: des Parks، des Mannes، des Schlosses. نستخدم -es وجوبًا غالبًا مع النهايات -s, -ß, -z, -x, -sch، وكثيرًا مع الأسماء أحادية المقطع. مع المؤنث والجمع نستخدم der دون تغيير الاسم: der Stadt، der Freunde.\nمن حروف الجر التي تطلب Genitiv: während، wegen، trotz، (an)statt، innerhalb، außerhalb، aufgrund، infolge. وفي الكلام اليومي قد يُستعاض عنه بـ von + Dativ، لكن Genitiv مهم في النصوص المكتوبة والرسمية.",
+        "arExplanation": "يُستخدم Genitiv للتعبير عن الملكية أو الانتماء، ويكون السؤال عنه بـ Wessen? مع المذكر والمحايد نستخدم des، ويأخذ الاسم غالبًا النهاية -s أو -es: des Parks، des Mannes، des Schlosses. وتشيع النهاية -es مع الأسماء المنتهية بأصوات الصفير مثل -s و-ß و-z و-x و-sch، وكذلك مع كثير من الأسماء أحادية المقطع.\nمع المؤنث والجمع نستخدم der دون تغيير الاسم: der Stadt، der Freunde.\nمن حروف الجر التي تطلب Genitiv: während، wegen، trotz، (an)statt، innerhalb، außerhalb، aufgrund، infolge. وفي الكلام اليومي قد يُستعاض عنه بـ von + Dativ، لكن Genitiv مهم في النصوص المكتوبة والرسمية.",
         "satzbau": "Hauptsatz: Nomen + [des + Nomen-s/-es | der + Nomen] | Präpositionalsatz: [während / wegen / trotz] + des/der + Nomen",
         "satzbauDemo": {
           "parts": [
@@ -1264,7 +1264,7 @@
         "titleDe": "Lokale Präpositionen: Ortsangaben (Wo? + Dativ) und Richtungsangaben (Wohin? + Akkusativ / Dativ)",
         "titleAr": "حروف الجر المكانية: تحديد المكان الثابت (Wo? + Dativ) والاتجاه والحركة (Wohin? + Akkusativ / Dativ)",
         "deExplanation": "Lokale Präpositionen geben Orte (Wo? + Dativ) oder Richtungen (Wohin?) an. Die Wechselpräpositionen an, in und auf stehen bei Bewegung (Wohin?) mit Akkusativ und bei Lage/Stillstand (Wo?) mit Dativ. Die Präpositionen nach und zu stehen für Richtungen und werden mit dem Dativ verwendet. Die Präposition bei steht für einen Ort und wird ebenfalls mit dem Dativ verwendet. Verschmelzungen: an + dem = am, an + das = ans, in + dem = im, in + das = ins, auf + das = aufs, zu + dem = zum, zu + der = zur, bei + dem = beim.",
-        "arExplanation": "مع حروف الجر المشتركة an, auf, in نستخدم Akkusativ عند الحركة إلى مكان (Wohin?)، وDativ عند تحديد مكان ثابت (Wo?).\n- an: عند الماء أو الحافة؛ Wohin? an den Strand، Wo? am Strand.\n- auf: للمساحات المفتوحة والجزر والفعاليات؛ auf die Insel / auf der Insel.\n- in: للأماكن المغلقة والدول ذات الأداة؛ in die Schweiz / in der Schweiz.\nللاتجاه نستخدم nach مع المدن والدول التي بلا أداة (nach Berlin)، وzu + Dativ للأشخاص والمؤسسات والوجهات المحددة (zum Chef، zur Arbeit). ويُستخدم bei + Dativ للموقع عند شخص أو مؤسسة (beim Chef، bei der Polizei).\nاختصارات شائعة: an dem = am، an das = ans، in dem = im، in das = ins، auf das = aufs، zu dem = zum، zu der = zur، bei dem = beim.",
+        "arExplanation": "مع حروف الجر المشتركة an وauf وin نستخدم Dativ لتحديد مكان ثابت (Wo?)، وAkkusativ للتعبير عن الاتجاه إلى مكان (Wohin?).\n- an: عند الماء أو الحافة؛ Wohin? an den Strand، Wo? am Strand.\n- auf: للمساحات المفتوحة والجزر والفعاليات؛ auf die Insel / auf der Insel.\n- in: للأماكن المغلقة والدول ذات الأداة؛ in die Schweiz / in der Schweiz.\nللاتجاه نستخدم nach مع المدن والدول التي لا تأخذ أداة (nach Berlin)، وzu + Dativ مع الأشخاص والمؤسسات والوجهات المحددة (zum Chef، zur Arbeit). ويُستخدم bei + Dativ للتعبير عن الوجود عند شخص أو في مؤسسة (beim Chef، bei der Polizei).\nاختصارات شائعة: an dem = am، an das = ans، in dem = im، in das = ins، auf das = aufs، zu dem = zum، zu der = zur، bei dem = beim.",
         "satzbau": "Wohin? (Richtung): Subjekt + Bewegungsverb + [an/in/auf + Akk. | nach/zu + Dat.] | Wo? (Ort): Subjekt + Positionsverb + [an/in/auf/bei + Dat.]",
         "satzbauDemo": {
           "parts": [
@@ -1342,7 +1342,7 @@
             ]
           ]
         },
-        "shortcut": "سؤال Wo؟ = سكون ومكان = Dativ دائمًا؛ سؤال Wohin؟ مع an/in/auf = حركة = Akkusativ؛ ومع nach/zu/bei = دائمًا Dativ (zum Chef / zur Arbeit / beim Arzt).",
+        "shortcut": "مع an/auf/in: سؤال Wo? يأخذ Dativ، وسؤال Wohin? يأخذ Akkusativ. أما nach وzu فيأتي بعدهما Dativ، وbei تُستخدم للمكان أو الوجود مع Dativ.",
         "examples": [
           {
             "de": "Ich fahre **an den Bodensee** und Susanne war **am Meer**.",
@@ -1435,7 +1435,7 @@
             ]
           ]
         },
-        "shortcut": "شَدّد دائمًا على الكلمة الأولى في الاسم المركب، وخُذ الأداة من الكلمة الأخيرة.",
+        "shortcut": "يقع النبر الرئيسي غالبًا على الجزء الأول من الاسم المركب، بينما يتحدد جنس الاسم وأداته من الجزء الأخير.",
         "examples": [
           {
             "de": "Neuschwanstein sieht wie ein **Märchenschloss** aus.",
@@ -1698,7 +1698,7 @@
             ]
           ]
         },
-        "shortcut": "في Präteritum: المنتظم يأخذ -te-، والشاذ يغير حرف العلة، وich = er/sie/es دائمًا (fuhr / lernte / brachte).",
+        "shortcut": "في Präteritum: الفعل المنتظم يأخذ -te-، وغير المنتظم يتغير جذره، والمختلط يجمع بين تغيير الجذر وإضافة -te-. وتتطابق صيغة ich مع er/sie/es.",
         "examples": [
           {
             "de": "Er **eröffnete** ein Restaurant und **gehörte** bald zu den großen Köchen.",
@@ -1903,7 +1903,7 @@
             ]
           ]
         },
-        "shortcut": "مع أداة المعرفة: لا توجد إلا نهايتان (-e أو -en)، وكل الداتيف والجمع -en. وبدون أداة: تأخذ الصفة نهاية أداة التعريف (er / es / em / e).",
+        "shortcut": "بعد أداة التعريف تكون نهاية الصفة غالبًا -e أو -en. وبدون أداة تحمل الصفة بنفسها علامة الجنس والحالة الإعرابية؛ لذلك تختلف نهايتها بين -er و-es و-e و-em و-en و-er حسب الاسم وموقعه.",
         "examples": [
           {
             "de": "Heißer Kaffee ist an kalten Tagen ideal.",
@@ -1928,7 +1928,7 @@
         "titleDe": "Dass-Sätze (Objektsätze und Verbergänzungen)",
         "titleAr": "الجمل التابعة الرابطة بـ dass (جمل المفعول والإخبار)",
         "deExplanation": "Dass-Sätze sind Nebensätze, die als Verbergänzung stehen. Das konjugierte Verb steht immer an letzter Stelle im Nebensatz. Häufige Hauptsatz-Auslöser sind Verben des Sagens, Meinens, Denkens und Wissens (sagen, meinen, berichten, wissen, denken) sowie Ausdrücke wie „Es ist schön/schade, dass...“ oder „Ich bin der Meinung, dass...“.",
-        "arExplanation": "تربط dass الجملة الرئيسية بجملة تابعة بمعنى «أنّ»، وتُفصل الجملتان بفاصلة. في جملة dass يأتي الفعل المُصرّف في النهاية: Ich weiß, dass er heute kommt.\nتأتي dass بعد أفعال القول والرأي والمعرفة مثل sagen، meinen، wissen، denken، berichten، وبعد تعبيرات مثل Es ist schön/schade, dass ... وIch bin der Meinung, dass ...\nإذا اجتمع فعل ناقص مع مصدر، يأتي المصدر أولًا ثم الفعل الناقص المُصرّف في نهاية الجملة: dass sie heute länger arbeiten müssen. ويمكن أن تبدأ الجملة بـ dass؛ عندها يأتي فعل الجملة الرئيسية مباشرة بعد الفاصلة: Dass sie zu wenig Zeit haben, sagen viele.",
+        "arExplanation": "تربط dass الجملة الرئيسية بجملة تابعة بمعنى «أنّ»، وتُفصل الجملتان بفاصلة. في جملة dass يأتي الفعل المُصرّف في نهاية الجملة التابعة: Ich weiß, dass er heute kommt.\nتأتي dass بعد أفعال القول والرأي والمعرفة مثل sagen وmeinen وwissen وdenken وberichten، وبعد تعبيرات مثل Es ist schön/schade, dass ... وIch bin der Meinung, dass ...\nإذا اجتمع فعل ناقص مع مصدر، يأتي المصدر أولًا ثم الفعل الناقص المُصرّف في نهاية الجملة: dass sie heute länger arbeiten müssen. ويمكن أن تبدأ الجملة بـ dass؛ عندها يأتي فعل الجملة الرئيسية مباشرة بعد الفاصلة: Dass sie zu wenig Zeit haben, sagen viele.",
         "satzbau": "Hauptsatz + , dass + Subjekt + Mittelfeld + konjugiertes Verb (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -1984,7 +1984,7 @@
             ]
           ]
         },
-        "shortcut": "بعد dass: ضع فاصلة، وابدأ بـ dass، وارمِ الفعل المُصرّف في آخر كلمة بالجملة.",
+        "shortcut": "بعد dass نضع فاصلة، ويأتي الفعل المُصرّف في نهاية الجملة التابعة.",
         "examples": [
           {
             "de": "Sie teilt ihm mit, **dass** er einen Michelin-Stern **bekommt**.",
@@ -2347,7 +2347,7 @@
             ]
           ]
         },
-        "shortcut": "مع passen وhelfen وgeben: الضمير دائمًا Dativ (mir, dir, ihm, ihr, Ihnen)؛ ومع anrufen وbrauchen: Akkusativ (mich, dich, ihn).",
+        "shortcut": "مع helfen وpassen نستخدم Dativ (mir, dir, ihm...). ومع anrufen وbrauchen نستخدم Akkusativ (mich, dich, ihn...). أما geben فيتحدد الضمير حسب وظيفته: المتلقي Dativ والشيء المُعطى Akkusativ.",
         "examples": [
           {
             "de": "Frau Rot erreicht **mich** unter der Nummer 12 34 56.",
@@ -2605,7 +2605,7 @@
         "titleDe": "Indirekte Fragesätze (mit Fragewort und mit ob)",
         "titleAr": "الأسئلة غير المباشرة المهذبة (بأداة استفهام وبـ ob)",
         "deExplanation": "Indirekte Fragesätze sind Nebensätze und drücken eine höfliche Frage oder eine Ungewissheit aus. Das konjugierte Verb steht immer an letzter Stelle. Bei Fragen mit Fragewort (W-Fragen) wird das Fragewort als Einleitung des Nebensatzes verwendet (z. B. Wann kommt der Monteur? -> Weißt du, wann der Monteur kommt?). Bei Ja/Nein-Fragen (ohne Fragewort) leitet die Konjunktion „ob“ (ob = هل / إذا ما كان) den Nebensatz ein (z. B. Kommt der Monteur heute? -> Ich weiß nicht, ob der Monteur heute kommt).",
-        "arExplanation": "السؤال غير المباشر (Indirekte Frage) يحوّل السؤال إلى جملة تابعة مهذبة، ويأتي الفعل المُصرّف في نهايتها.\n- إذا كان السؤال الأصلي يحتوي على أداة استفهام، نحتفظ بها: Wann kommt der Monteur? → Weißt du, wann der Monteur kommt?\n- إذا كان سؤال نعم/لا، نستخدم ob: Kommt der Monteur? → Ich weiß nicht, ob er kommt.\nمن المقدمات الشائعة: Können Sie mir sagen ...?، Wissen Sie ...?، Ich möchte gern wissen ...؟ ويجب وضع فاصلة قبل الجملة التابعة.",
+        "arExplanation": "السؤال غير المباشر (Indirekte Frage) يحوّل السؤال المباشر إلى جملة تابعة أكثر تهذيبًا، ويأتي الفعل المُصرّف في نهايتها.\n- إذا كان السؤال الأصلي يحتوي على أداة استفهام، نحتفظ بها: Wann kommt der Monteur? → Weißt du, wann der Monteur kommt?\n- إذا كان سؤال نعم/لا، نستخدم ob: Kommt der Monteur? → Ich weiß nicht, ob er kommt.\nمن المقدمات الشائعة: Können Sie mir sagen ...?، Wissen Sie ...?، Ich möchte gern wissen, ... . ويجب وضع فاصلة قبل الجملة التابعة.",
         "satzbau": "Einleitungssatz + , + [Fragewort / ob] + Subjekt + Mittelfeld + konjugiertes Verb (Satzende)",
         "satzbauDemo": {
           "parts": [
