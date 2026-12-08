@@ -327,3 +327,21 @@ html.dark #redesignMobileMenu .redesign-index-link:hover {
   background-image:none !important;
   box-shadow:none !important;
 }
+
+
+/* Remove the burgundy surface behind the grammar cards.
+   The actual renderer wraps all rule cards in this direct child of the chapter article. */
+#contentViewport article[id^="chapterRenderRoot_"] > div.space-y-6,
+#contentViewport article[id^="chapterRenderRoot_"] > div.space-y-6:has(> .grammar-rule-card),
+#contentViewport article[id^="chapterRenderRoot_"] > div.space-y-6 > .grammar-rule-card {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
+.dark #contentViewport article[id^="chapterRenderRoot_"] > div.space-y-6,
+.dark #contentViewport article[id^="chapterRenderRoot_"] > div.space-y-6:has(> .grammar-rule-card) {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+}
