@@ -345,3 +345,28 @@ html.dark #redesignMobileMenu .redesign-index-link:hover {
   background-color:transparent !important;
   background-image:none !important;
 }
+
+
+/* Final theme authority for the mobile navigation; avoid legacy burgundy surfaces. */
+html.dark #redesignMobileMenu,
+html.dark #redesignMobileMenu .redesign-section-submenu,
+html.dark #redesignMobileMenu .redesign-chapter-group,
+html.dark #redesignMobileMenu .redesign-exam-link {
+  background: var(--dark-card-bg) !important;
+  background-color: var(--dark-card-bg) !important;
+  border-color: var(--dark-border-color) !important;
+  color: var(--dark-text-main) !important;
+}
+html.dark #redesignMobileMenu .redesign-index-link,
+html.dark #redesignMobileMenu .redesign-index-link-title,
+html.dark #redesignMobileMenu .redesign-nav-btn {
+  background-color: transparent !important;
+  color: var(--dark-text-main) !important;
+}
+html.dark #redesignMobileMenu .redesign-index-link:hover,
+html.dark #redesignMobileMenu .redesign-nav-btn:hover,
+html.dark #redesignMobileMenu .redesign-nav-btn.is-active {
+  background: var(--dark-accent-soft) !important;
+  border-color: var(--dark-secondary-sky) !important;
+  color: var(--dark-text-main) !important;
+}
