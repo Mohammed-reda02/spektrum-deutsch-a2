@@ -3186,3 +3186,32 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
 .dark #contentViewport .chapter-hero button:hover {
   background:rgba(20,10,12,.42) !important;
 }
+
+
+/* Cover the remaining CTA variants used by conditional lesson/progress states. */
+#contentViewport button[class*="bg-brand-600"],
+#contentViewport button[class*="bg-slate-900"],
+#contentViewport button[class*="bg-emerald-500"] {
+  background:var(--sp-primary) !important;
+  color:#FFFFFF !important;
+  border-color:var(--sp-primary) !important;
+}
+#contentViewport button[class*="bg-brand-600"]:hover,
+#contentViewport button[class*="bg-slate-900"]:hover,
+#contentViewport button[class*="bg-emerald-500"]:hover {
+  background:var(--sp-secondary) !important;
+  border-color:var(--sp-secondary) !important;
+}
+.dark #contentViewport button[class*="bg-brand-600"],
+.dark #contentViewport button[class*="bg-slate-900"],
+.dark #contentViewport button[class*="bg-emerald-500"] {
+  background:var(--sp-dark-primary) !important;
+  color:#FFFFFF !important;
+  border-color:var(--sp-dark-primary) !important;
+}
+.dark #contentViewport button[class*="bg-brand-600"]:hover,
+.dark #contentViewport button[class*="bg-slate-900"]:hover,
+.dark #contentViewport button[class*="bg-emerald-500"]:hover {
+  background:var(--sp-dark-secondary) !important;
+  border-color:var(--sp-dark-secondary) !important;
+}
