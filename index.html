@@ -4790,71 +4790,7 @@ Antwort: A"
                 <h2 class="text-xl sm:text-2xl font-extrabold">${currentHeaderTitle}</h2>
                 <p class="text-blue-100 text-xs sm:text-sm mt-1">Wählen Sie ein Kapitel oder einen Modelltest (1–5), oder geben Sie Ihre eigenen Fragen per Text oder JSON ein.</p>
               </div>
-              ${window.SPEKTRUM_AUTH_STATE === "AUTHENTICATED" ? `<div class="relative" id="quizAdminMenuContainer">
-                <button type="button" onclick="A2_ADMIN_MENU.handleQuizMenuClick(event)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition">
-                  <i class="fa-solid fa-pen"></i>
-                  <span>Fragen verwalten</span>
-                  <i class="fa-solid fa-chevron-down text-[10px] mr-0.5"></i>
-                </button>
 
-                <div id="quizPasscodeBox" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 p-4 z-50 text-slate-800 dark:text-slate-100 text-xs space-y-3">
-                  <div class="font-extrabold text-sm flex items-center justify-between">
-                    <span><i class="fa-solid fa-lock text-amber-500 mr-1"></i> Fragenverwaltung freischalten</span>
-                    <button type="button" onclick="A2_ADMIN_MENU.closeAll()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
-                  </div>
-                  <input id="quizPassInput" type="password" dir="ltr" placeholder="Passwort / Admin Key" onkeydown="if(event.key==='Enter') A2_ADMIN_MENU.verifyQuizPass()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white de-text focus:outline-none focus:ring-2 focus:ring-amber-400">
-                  <div id="quizPassError" class="hidden text-red-600 dark:text-red-400 font-bold text-[11px]">Falsches Passwort ❌</div>
-                  <button type="button" onclick="A2_ADMIN_MENU.verifyQuizPass()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow transition">
-                    Zugang aktivieren
-                  </button>
-                </div>
-
-                <div id="quizDropdownMenu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-50 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold divide-y divide-slate-100 dark:divide-slate-700/60">
-                  <div class="p-1.5">
-                    <button type="button" onclick="openQuizModal('single'); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
-                      <i class="fa-solid fa-plus-circle text-amber-500 text-base w-5 text-center"></i>
-                      <div>
-                        <div class="font-extrabold">Neue Frage hinzufügen</div>
-                        <div class="text-[10px] text-slate-400 font-normal">Einzelne Frage mit Optionen & Erklärung</div>
-                      </div>
-                    </button>
-                  </div>
-
-                  <div class="p-1.5">
-                    <button type="button" onclick="openQuizModal('bulk'); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
-                      <i class="fa-solid fa-file-import text-emerald-600 text-base w-5 text-center"></i>
-                      <div>
-                        <div class="font-extrabold text-emerald-700 dark:text-emerald-400">Fragen aus Text / JSON</div>
-                        <div class="text-[10px] text-slate-400 font-normal">Mehrere Fragen auf einmal importieren</div>
-                      </div>
-                    </button>
-                  </div>
-
-                  <div class="p-1.5">
-                    <button type="button" onclick="openDeleteQuestionsModal(); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-700/60 flex items-center gap-2.5 transition">
-                      <i class="fa-solid fa-trash-can text-red-600 text-base w-5 text-center"></i>
-                      <div>
-                        <div class="font-extrabold text-red-600 dark:text-red-400">Fragen löschen</div>
-                        <div class="text-[10px] text-slate-400 font-normal">Einzelne oder mehrere Fragen löschen</div>
-                      </div>
-                    </button>
-                  </div>
-
-                 <div class="p-1.5 bg-emerald-50/80 dark:bg-emerald-950/30">
-                    <button type="button" onclick="GH_SYNC.pushChanges(); A2_ADMIN_MENU.closeAll();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 transition">
-                      <i class="fa-brands fa-github text-base w-5 text-center"></i>
-                      <span>Auf GitHub speichern (حفظ للكل)</span>
-                    </button>
-                  </div>
-                  
-                  <div class="p-1.5">
-                    <button type="button" onclick="A2_ADMIN_MENU.lockMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 flex items-center gap-2.5 text-slate-500 dark:text-slate-400 transition">
-                      <i class="fa-solid fa-lock text-sm w-5 text-center"></i>
-                      <span>Bearbeitung sperren (Besucher-Modus)</span>
-                    </button>
-                  </div>
-                </div>
-              </div>` : ""}
 
 
             </div>
@@ -8470,83 +8406,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         });
       }
 
-var A2_ADMIN_MENU = (function () {
-      var LS_ADMIN = SITE_CONFIG.ID + '_ADMINKEY';
 
-      function isAuthorized() {
-        try { return Boolean(localStorage.getItem(LS_ADMIN)); } catch (e) { return false; }
-      }
-
-      function closeAll() {
-        ['adminDropdownMenu', 'adminPasscodeBox', 'quizDropdownMenu', 'quizPasscodeBox'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.add('hidden');
-        });
-      }
-
-      function openMenuOrPass(dropId, passBoxId, errId, inpId, event) {
-        if (event) event.stopPropagation();
-        var drop = document.getElementById(dropId);
-        var passBox = document.getElementById(passBoxId);
-        var isOpen = (drop && !drop.classList.contains('hidden')) || (passBox && !passBox.classList.contains('hidden'));
-        closeAll();
-        if (isOpen) return;
-        if (isAuthorized()) {
-          if (drop) drop.classList.remove('hidden');
-        } else if (passBox) {
-          passBox.classList.remove('hidden');
-          var err = document.getElementById(errId);
-          if (err) err.classList.add('hidden');
-          var inp = document.getElementById(inpId);
-          if (inp) { inp.value = ''; setTimeout(function () { inp.focus(); }, 50); }
-        }
-      }
-
-      function verifyWithAbacus(inpId, errId, dropId, okMsg) {
-        var inp = document.getElementById(inpId);
-        var err = document.getElementById(errId);
-        var val = inp ? inp.value.trim() : '';
-        if (!val) { if (err) err.classList.remove('hidden'); return; }
-        if (err) err.classList.add('hidden');
-
-        var curVal = parseInt((document.getElementById('visitCounterValue').textContent || '0').replace(/,/g, ''), 10) || 0;
-        var url = 'https://abacus.jasoncameron.dev/set/' + SITE_CONFIG.COUNTER_NS + '/' + SITE_CONFIG.COUNTER_KEY + '?value=' + curVal;
-
-        fetch(url, { method: 'POST', headers: { 'Authorization': 'Bearer ' + val } })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); })
-          .then(function () {
-            try { localStorage.setItem(LS_ADMIN, val); } catch (e) { }
-            closeAll();
-            var drop = document.getElementById(dropId);
-            if (drop) drop.classList.remove('hidden');
-            if (typeof showToast === 'function') showToast(okMsg);
-          })
-          .catch(function () {
-            if (err) err.classList.remove('hidden');
-          });
-      }
-
-      function lockMenu() {
-        try { localStorage.removeItem(LS_ADMIN); } catch (e) { }
-        closeAll();
-        if (typeof showToast === 'function') showToast('Bearbeitung gesperrt (Besucher-Modus)');
-      }
-
-      document.addEventListener('click', function (e) {
-        var c1 = document.getElementById('adminMenuContainer');
-        var c2 = document.getElementById('quizAdminMenuContainer');
-        if ((!c1 || !c1.contains(e.target)) && (!c2 || !c2.contains(e.target))) closeAll();
-      });
-
-      return {
-        handlePenClick: function (e) { openMenuOrPass('adminDropdownMenu', 'adminPasscodeBox', 'adminPassError', 'adminPassInput', e); },
-        handleQuizMenuClick: function (e) { openMenuOrPass('quizDropdownMenu', 'quizPasscodeBox', 'quizPassError', 'quizPassInput', e); },
-        verifyPass: function () { verifyWithAbacus('adminPassInput', 'adminPassError', 'adminDropdownMenu', 'Bearbeitungsmenü aktiviert ✔'); },
-        verifyQuizPass: function () { verifyWithAbacus('quizPassInput', 'quizPassError', 'quizDropdownMenu', 'Fragenverwaltung geöffnet ✔'); },
-        lockMenu: lockMenu,
-        closeAll: closeAll
-      };
-    })();
 
       async function initApp() {
         installMixedDirectionObserver();
