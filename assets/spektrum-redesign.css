@@ -3817,3 +3817,15 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
   border-color:rgba(226,178,91,.42) !important;
   color:#F2C978 !important;
 }
+
+
+/* Dark home surface cleanup:
+   Keep the page canvas visible behind the dashboard cards and privacy footer.
+   The cards themselves retain their own --sp-dark-surface background. */
+html.dark #contentViewport,
+html.dark #contentViewport > .space-y-6 {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
