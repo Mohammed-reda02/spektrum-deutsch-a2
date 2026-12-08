@@ -3718,3 +3718,102 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
     print-color-adjust:exact !important;
   }
 }
+
+
+/* =========================================================
+   FIX: ALL SECTION-LEVEL GRADIENT BANNERS
+   Several views use Tailwind gradient utility classes directly
+   in their HTML instead of .chapter-hero/.lesson-hero. Target
+   those actual banner nodes explicitly so legacy utility colors
+   (orange, emerald, teal, purple, indigo) cannot leak through.
+   ========================================================= */
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] {
+  background-color:var(--header-bg) !important;
+  background-image:linear-gradient(112deg,#4A1521 0%,#5B202D 58%,#71313A 100%) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(226,178,91,.48) !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] h1,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] h2,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] h3,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] p,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .ar-text {
+  color:#FFF9F5 !important;
+  -webkit-text-fill-color:#FFF9F5 !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] h1,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] h2,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] h3 {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] p {
+  color:#F4E7E8 !important;
+  -webkit-text-fill-color:#F4E7E8 !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-amber-300,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-amber-100,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-emerald-100,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-purple-100,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-blue-100 {
+  color:#F2C978 !important;
+  -webkit-text-fill-color:#F2C978 !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] > div > div > span.bg-amber-400,
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span.bg-amber-400 {
+  background:#E2B25B !important;
+  color:#4A1521 !important;
+  -webkit-text-fill-color:#4A1521 !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] .bg-amber-400\/20 {
+  background:rgba(226,178,91,.17) !important;
+  border-color:rgba(226,178,91,.48) !important;
+  color:#F2C978 !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] button {
+  background:rgba(255,255,255,.13) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,.3) !important;
+}
+#contentViewport > .space-y-6 > div[class*="bg-gradient-"] button:hover {
+  background:rgba(255,255,255,.22) !important;
+}
+
+/* Matching banner treatment in Dark Mode: deep burgundy, restrained gold. */
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] {
+  background-color:var(--dark-header-bg) !important;
+  background-image:linear-gradient(112deg,#210D13 0%,#351722 58%,#4A2430 100%) !important;
+  color:var(--dark-text-main) !important;
+  border-color:rgba(226,178,91,.4) !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h1,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h2,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h3,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span {
+  color:#FFF9F5 !important;
+  -webkit-text-fill-color:#FFF9F5 !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] p {
+  color:#E8DADD !important;
+  -webkit-text-fill-color:#E8DADD !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-amber-300,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-amber-100,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-emerald-100,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-purple-100,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .text-blue-100 {
+  color:#F2C978 !important;
+  -webkit-text-fill-color:#F2C978 !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > div > div > span.bg-amber-400,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span.bg-amber-400 {
+  background:#E2B25B !important;
+  color:#210D13 !important;
+  -webkit-text-fill-color:#210D13 !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .bg-amber-400\/20 {
+  background:rgba(226,178,91,.14) !important;
+  border-color:rgba(226,178,91,.42) !important;
+  color:#F2C978 !important;
+}
