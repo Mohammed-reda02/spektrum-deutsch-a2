@@ -1500,47 +1500,7 @@ header.no-print #siteBadge {
    Light: burgundy / forest emerald / warm ivory
    Dark: soft burgundy / sage emerald / wine charcoal
    ========================================================== */
-:root {
-  /* Light mode: warm ivory, premium burgundy, olive and sage. */
-  --sp-primary: #5E1D24;
-  --sp-secondary: #3D4A3E;
-  --sp-accent: #6B8E7B;
-  --sp-premium: #C5A059;
-  --sp-page: #FDFBF7;
-  --sp-surface: #F5F0EB;
-  --sp-text: #1C241E;
-  --sp-primary-soft: #F1E5E3;
-  --sp-secondary-soft: #E9EEE9;
-  --sp-accent-soft: #EAF0EC;
-  --sp-border: #D9DED8;
-
-  /* Dark mode: deep wine-charcoal with softened burgundy and sage. */
-  --sp-dark-primary: #A84854;
-  --sp-dark-secondary: #7AA38E;
-  --sp-dark-accent: #7AA38E;
-  --sp-dark-premium: #C5A059;
-  --sp-dark-page: #140A0C;
-  --sp-dark-surface: #221216;
-  --sp-dark-text: #F5F0EB;
-  --sp-dark-primary-soft: #3B2025;
-  --sp-dark-secondary-soft: #26382F;
-  --sp-dark-accent-soft: #293D33;
-  --sp-dark-border: #493238;
-  --sp-accent-green: var(--sp-accent);
-  --sp-accent-green-soft: var(--sp-accent-soft);
-  --sp-accent-green-border: var(--sp-border);
-  --sp-dark-surface-raised: #302027;
-
-  --sp-wine: #5E1D24;
-  --sp-crimson: #5E1D24;
-  --sp-coral: #A84854;
-  --sp-bright: #A84854;
-  --sp-light: #E6C9C7;
-  --sp-pink: #F1E5E3;
-  --sp-paper: #FDFBF7;
-  --sp-ink: #1C241E;
-  --sp-dark-bg: #140A0C;
-}
+/* Theme 5 tokens are centralized in the final canonical palette block below. */
 html, body { background:var(--sp-page) !important; color:var(--sp-text) !important; }
 body { background-color:var(--sp-page) !important; color:var(--sp-text) !important; }
 header.no-print {
