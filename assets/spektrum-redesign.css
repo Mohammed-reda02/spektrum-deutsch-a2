@@ -2964,3 +2964,225 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
     print-color-adjust:exact!important;
   }
 }
+
+
+/* === Theme 5 completion: banners and content action buttons ===
+   Keep the existing layout/behavior; normalize only visual colors.
+   Semantic success/warning/danger actions remain distinguishable. */
+
+/* Home and lesson banners use the same burgundy -> olive -> sage family. */
+#contentViewport .book-page.chapter-hero,
+#contentViewport .book-page.lesson-hero {
+  background:linear-gradient(112deg,var(--sp-primary) 0%,var(--sp-secondary) 62%,var(--sp-accent) 100%) !important;
+  background-color:var(--sp-primary) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(197,160,89,.42) !important;
+  box-shadow:0 14px 34px rgba(94,29,36,.14) !important;
+}
+#contentViewport .chapter-hero .home-book-title,
+#contentViewport .chapter-hero .chapter-title-de,
+#contentViewport .lesson-hero .lesson-title-de {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+#contentViewport .chapter-hero > p,
+#contentViewport .chapter-hero .chapter-title-ar,
+#contentViewport .chapter-hero .chapter-description,
+#contentViewport .lesson-hero .lesson-title-ar,
+#contentViewport .lesson-hero .chapter-description {
+  color:#F5F0EB !important;
+}
+#contentViewport .chapter-hero .chapter-curriculum,
+#contentViewport .lesson-hero .chapter-curriculum {
+  border-color:rgba(245,240,235,.28) !important;
+}
+#contentViewport .lesson-hero .lesson-hero-kicker {
+  color:#F5F0EB !important;
+  background:rgba(20,10,12,.2) !important;
+  border:1px solid rgba(197,160,89,.5) !important;
+}
+
+/* The live-edit banner is a site-wide notice, not an amber Tailwind panel. */
+#editModeBanner {
+  background:var(--sp-primary-soft) !important;
+  color:var(--sp-primary) !important;
+  border:1px solid var(--sp-premium) !important;
+  border-left:5px solid var(--sp-premium) !important;
+}
+#editModeBanner * { color:inherit; }
+.dark #editModeBanner {
+  background:var(--sp-dark-primary-soft) !important;
+  color:var(--sp-dark-text) !important;
+  border-color:var(--sp-dark-premium) !important;
+  border-left-color:var(--sp-dark-premium) !important;
+}
+
+/* Primary actions: burgundy. This includes the many Tailwind-built lesson,
+   quiz, progress and navigation controls without changing their handlers. */
+#contentViewport button[class*="bg-brand-700"],
+#contentViewport button[class*="bg-brand-800"],
+#contentViewport button[class*="bg-red-600"],
+#contentViewport button[class*="bg-rose-600"] {
+  background:var(--sp-primary) !important;
+  color:#FFFFFF !important;
+  border-color:var(--sp-primary) !important;
+}
+#contentViewport button[class*="bg-brand-700"]:hover,
+#contentViewport button[class*="bg-brand-800"]:hover,
+#contentViewport button[class*="bg-red-600"]:hover,
+#contentViewport button[class*="bg-rose-600"]:hover {
+  background:var(--sp-secondary) !important;
+  border-color:var(--sp-secondary) !important;
+}
+
+/* Secondary/success actions: olive and sage, rather than unrelated greens. */
+#contentViewport button[class*="bg-emerald-600"],
+#contentViewport button[class*="bg-teal-600"] {
+  background:var(--sp-secondary) !important;
+  color:#FFFFFF !important;
+  border-color:var(--sp-secondary) !important;
+}
+#contentViewport button[class*="bg-emerald-600"]:hover,
+#contentViewport button[class*="bg-teal-600"]:hover {
+  background:var(--sp-accent) !important;
+  border-color:var(--sp-accent) !important;
+}
+
+/* Premium actions: champagne gold with readable burgundy text. */
+#contentViewport button[class*="bg-amber-500"],
+#contentViewport button[class*="bg-yellow-500"] {
+  background:var(--sp-premium) !important;
+  color:var(--sp-primary) !important;
+  border-color:var(--sp-premium) !important;
+}
+#contentViewport button[class*="bg-amber-500"]:hover,
+#contentViewport button[class*="bg-yellow-500"]:hover {
+  filter:brightness(.96);
+}
+
+/* Neutral controls and tabs use the ivory surface and the shared border. */
+#contentViewport button[class*="bg-slate-100"],
+#contentViewport button[class*="bg-slate-200"],
+#contentViewport button[class*="bg-white"]:not(.lesson-hero button) {
+  color:var(--sp-text) !important;
+  border-color:var(--sp-border) !important;
+}
+#contentViewport button[class*="bg-slate-100"],
+#contentViewport button[class*="bg-slate-200"] {
+  background:var(--sp-secondary-soft) !important;
+}
+#contentViewport button[class*="bg-slate-100"]:hover,
+#contentViewport button[class*="bg-slate-200"]:hover {
+  background:var(--sp-accent-soft) !important;
+}
+
+/* Soft semantic chips retain their meaning but use coordinated theme shades. */
+#contentViewport button[class*="bg-emerald-100"],
+#contentViewport button[class*="bg-teal-100"],
+#contentViewport button[class*="bg-blue-100"] {
+  background:var(--sp-accent-soft) !important;
+  color:var(--sp-secondary) !important;
+  border-color:var(--sp-border) !important;
+}
+#contentViewport button[class*="bg-red-100"],
+#contentViewport button[class*="bg-rose-100"] {
+  background:var(--sp-primary-soft) !important;
+  color:var(--sp-primary) !important;
+  border-color:#D9B9B7 !important;
+}
+#contentViewport button[class*="bg-purple-700"] {
+  background:var(--sp-secondary) !important;
+  color:#FFFFFF !important;
+  border-color:var(--sp-secondary) !important;
+}
+
+/* Buttons inside the colored lesson cover stay legible and glass-like. */
+#contentViewport .lesson-hero button,
+#contentViewport .chapter-hero button {
+  background:rgba(255,255,255,.13) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(245,240,235,.28) !important;
+  box-shadow:none !important;
+}
+#contentViewport .lesson-hero button:hover,
+#contentViewport .chapter-hero button:hover {
+  background:rgba(255,255,255,.23) !important;
+}
+
+/* Dark mode equivalents. */
+.dark #contentViewport .book-page.chapter-hero,
+.dark #contentViewport .book-page.lesson-hero {
+  background:linear-gradient(112deg,var(--sp-dark-page) 0%,var(--sp-dark-primary) 54%,var(--sp-dark-secondary) 100%) !important;
+  background-color:var(--sp-dark-page) !important;
+  color:var(--sp-dark-text) !important;
+  border-color:rgba(197,160,89,.38) !important;
+}
+.dark #contentViewport .chapter-hero > p,
+.dark #contentViewport .chapter-hero .chapter-title-ar,
+.dark #contentViewport .chapter-hero .chapter-description,
+.dark #contentViewport .lesson-hero .lesson-title-ar,
+.dark #contentViewport .lesson-hero .chapter-description {
+  color:var(--sp-dark-text) !important;
+}
+.dark #contentViewport .lesson-hero .lesson-hero-kicker {
+  color:var(--sp-dark-text) !important;
+  background:rgba(20,10,12,.28) !important;
+  border-color:rgba(197,160,89,.48) !important;
+}
+.dark #contentViewport button[class*="bg-brand-700"],
+.dark #contentViewport button[class*="bg-brand-800"],
+.dark #contentViewport button[class*="bg-red-600"],
+.dark #contentViewport button[class*="bg-rose-600"] {
+  background:var(--sp-dark-primary) !important;
+  color:#FFFFFF !important;
+  border-color:var(--sp-dark-primary) !important;
+}
+.dark #contentViewport button[class*="bg-brand-700"]:hover,
+.dark #contentViewport button[class*="bg-brand-800"]:hover,
+.dark #contentViewport button[class*="bg-red-600"]:hover,
+.dark #contentViewport button[class*="bg-rose-600"]:hover {
+  background:var(--sp-dark-secondary) !important;
+  border-color:var(--sp-dark-secondary) !important;
+}
+.dark #contentViewport button[class*="bg-emerald-600"],
+.dark #contentViewport button[class*="bg-teal-600"],
+.dark #contentViewport button[class*="bg-purple-700"] {
+  background:var(--sp-dark-secondary) !important;
+  color:#140A0C !important;
+  border-color:var(--sp-dark-secondary) !important;
+}
+.dark #contentViewport button[class*="bg-amber-500"],
+.dark #contentViewport button[class*="bg-yellow-500"] {
+  background:var(--sp-dark-premium) !important;
+  color:var(--sp-dark-page) !important;
+  border-color:var(--sp-dark-premium) !important;
+}
+.dark #contentViewport button[class*="bg-slate-100"],
+.dark #contentViewport button[class*="bg-slate-200"] {
+  background:var(--sp-dark-secondary-soft) !important;
+  color:var(--sp-dark-text) !important;
+  border-color:var(--sp-dark-border) !important;
+}
+.dark #contentViewport button[class*="bg-emerald-100"],
+.dark #contentViewport button[class*="bg-teal-100"],
+.dark #contentViewport button[class*="bg-blue-100"] {
+  background:var(--sp-dark-accent-soft) !important;
+  color:var(--sp-dark-text) !important;
+  border-color:var(--sp-dark-border) !important;
+}
+.dark #contentViewport button[class*="bg-red-100"],
+.dark #contentViewport button[class*="bg-rose-100"] {
+  background:var(--sp-dark-primary-soft) !important;
+  color:var(--sp-dark-text) !important;
+  border-color:var(--sp-dark-border) !important;
+}
+.dark #contentViewport .lesson-hero button,
+.dark #contentViewport .chapter-hero button {
+  background:rgba(20,10,12,.24) !important;
+  color:var(--sp-dark-text) !important;
+  border-color:rgba(245,240,235,.28) !important;
+}
+.dark #contentViewport .lesson-hero button:hover,
+.dark #contentViewport .chapter-hero button:hover {
+  background:rgba(20,10,12,.42) !important;
+}
