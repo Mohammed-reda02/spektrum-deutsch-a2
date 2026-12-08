@@ -4954,7 +4954,7 @@
         "titleDe": "Höfliche Fragen und Bitten mit hätte- und könnte- (Konjunktiv II)",
         "titleAr": "الأسئلة والطلبات المهذبة بصيغة Konjunktiv II باستخدام hätte- وkönnte-",
         "deExplanation": "Wenn man besonders höflich, freundlich und respektvoll sein möchte, benutzt man den Konjunktiv II von „haben“ (hätte-) und „können“ (könnte-). Anstelle von „Haben Sie Zeit?“ sagt man „Hätten Sie Zeit?“; anstelle von „Können Sie mir helfen?“ sagt man „Könnten Sie mir helfen?“. Bei könnte- steht das Vollverb im Infinitiv am Satzende.",
-        "arExplanation": "تُستخدم صيغة Konjunktiv II لجعل السؤال أو الطلب أكثر تهذيبًا.\n**hätte-** من haben للسؤال عن التوفر أو طلب شيء: Hätten Sie am Montag Zeit? / Hättest du einen Stift? وتصريفها: ich hätte، du hättest، er/sie/es hätte، wir hätten، ihr hättet، sie/Sie hätten.\n**könnte-** من können لطلب المساعدة أو الاستئذان: Könnten Sie mir helfen? / Könnte ich telefonieren? يأتي könnte مُصرّفًا، والفعل الأساسي مصدرًا في نهاية الجملة. انتبه إلى الأوملاوت في hätte وkönnte.",
+        "arExplanation": "تُستخدم صيغة Konjunktiv II لجعل السؤال أو الطلب أكثر تهذيبًا.\n**hätte-** من haben للسؤال عن التوفر أو طلب شيء: Hätten Sie am Montag Zeit? / Hättest du einen Stift? وتصريفها: ich hätte، du hättest، er/sie/es hätte، wir hätten، ihr hättet، sie/Sie hätten.\n**könnte-** من können لطلب المساعدة أو الاستئذان: Könnten Sie mir helfen? / Könnte ich telefonieren? يأتي könnte مُصرّفًا، ويأتي الفعل الأساسي مصدرًا في نهاية الجملة. انتبه إلى الأوملاوت في hätte وkönnte.",
         "satzbau": "Frage: Hätte- / Könnte- (Pos. 1) + Subjekt + ... (+ Infinitiv am Ende bei könnte-)?",
         "satzbauDemo": {
           "parts": [
@@ -5034,7 +5034,7 @@
             ]
           ]
         },
-        "shortcut": "لطلب شيء بأدب: Hätten Sie ...? للملكية والوقت، وKönnten Sie ... + Infinitiv? للمساعدة والخدمات.",
+        "shortcut": "hätte: للسؤال عن الوقت أو طلب شيء؛ könnte + المصدر: لطلب المساعدة أو الاستئذان بأدب.",
         "examples": [
           {
             "de": "**Hätten Sie** am Mittwoch um 11.00 Uhr Zeit für einen Termin?",
@@ -5055,7 +5055,7 @@
         "titleDe": "Temporale Nebensätze: „als“ vs. „wenn“ in der Vergangenheit",
         "titleAr": "الجمل الزمنية التابعة: الفرق بين als وwenn في الماضي والحاضر",
         "deExplanation": "Die Konjunktionen „als“ und „wenn“ leiten temporale Nebensätze ein (das konjugierte Verb steht an letzter Stelle). „Als“ gebraucht man für ein einmaliges Ereignis oder einen einmaligen Zustand in der Vergangenheit. „Wenn“ gebraucht man bei mehrmaligen/wiederholten Ereignissen in der Vergangenheit (Signalwort: immer wenn) sowie für alle Ereignisse in Gegenwart und Zukunft.",
-        "arExplanation": "تربط als وwenn جملة زمنية تابعة، ويأتي الفعل المُصرّف في نهاية الجملة التابعة.\n- **als:** لحدث واحد أو فترة واحدة في الماضي: Als ich ein Kind war, spielte ich draußen.\n- **wenn:** للأحداث المتكررة في الماضي، وغالبًا مع immer: Ich telefonierte immer, wenn ich Mittagspause hatte. وتُستخدم أيضًا للحاضر والمستقبل سواء كان الحدث مفردًا أو متكررًا: Wenn das Gerät ankommt, schalte ich es ein.\nلا تستخدم wenn لحدث مفرد وقع مرة واحدة في الماضي.",
+        "arExplanation": "تربط als وwenn جملة زمنية تابعة، ويأتي الفعل المُصرّف في نهاية الجملة التابعة.\n- **als:** لحدث واحد أو فترة واحدة محددة في الماضي: Als ich ein Kind war, spielte ich draußen.\n- **wenn:** للأحداث المتكررة في الماضي، وغالبًا مع immer: Ich telefonierte immer, wenn ich Mittagspause hatte. وتُستخدم أيضًا للحاضر والمستقبل، سواء كان الحدث مرة واحدة أو متكررًا: Wenn das Gerät ankommt, schalte ich es ein.\nلذلك لا نستخدم als لحدث متكرر في الماضي، ولا wenn لحدث مفرد محدد في الماضي.",
         "satzbau": "Einmalig in der Vergangenheit: Hauptsatz + , als + Subjekt + ... + Verb (Vergangenheit) | Wiederholt / Gegenwart: Hauptsatz + , wenn + Subjekt + ... + Verb",
         "satzbauDemo": {
           "parts": [
@@ -5115,7 +5115,7 @@
             ]
           ]
         },
-        "shortcut": "مرة واحدة في الماضي = als؛ ما عدا ذلك (متكرر في الماضي، أو حاضر ومستقبل) = wenn.",
+        "shortcut": "حدث واحد محدد في الماضي = als؛ حدث متكرر في الماضي أو حدث في الحاضر/المستقبل = wenn.",
         "examples": [
           {
             "de": "Ich habe mit Peter telefoniert, **als** ich gestern Mittagspause **hatte**.",
@@ -5235,7 +5235,7 @@
         "titleDe": "Fragewörter und Pronominaladverbien bei Verben mit Präpositionen",
         "titleAr": "أدوات الاستفهام والضمائر الظرفية مع الأفعال المرتبطة بحروف جر (wo(r)- مقابل da(r)- مقابل حرف الجر + wen/wem)",
         "deExplanation": "Verben mit festen Präpositionen verlangen unterschiedliche Fragewörter und Stellvertreter: 1. Fragt man nach einer Sache, benutzt man „wo- + Präposition“ (beginnt die Präposition mit einem Vokal, fügt man ein „-r-“ ein: worüber, worauf, woran, wovon, wofür, womit, wovor). Als Antwort oder Stellvertreter für Sachen verwendet man „da- + Präposition“ (darüber, darauf, daran, davon, dafür, damit, davor). 2. Fragt man nach einer Person, benutzt man „Präposition + wen“ (Akkusativ) oder „Präposition + wem“ (Dativ), z. B. Über wen ärgerst du dich? / Vor wem hast du Angst? / Auf wen wartest du?",
-        "arExplanation": "عند السؤال عن شيء أو فكرة غير عاقلة مع فعل له حرف جر ثابت، نستخدم wo(r) + حرف الجر: worüber، worauf، woran، worum، wovor، womit، wovon، wofür. نضيف r إذا بدأ حرف الجر بحرف علة، مثل worauf وworüber.\nللإشارة إلى الشيء نستخدم da(r) + حرف الجر: darüber، darauf، daran، davon، damit، dafür.\nأما عند السؤال عن شخص فنستخدم حرف الجر ثم wen مع Akkusativ أو wem مع Dativ: Über wen ärgerst du dich? / Mit wem sprichst du? لا نستخدم worüber أو worauf للسؤال عن الأشخاص.",
+        "arExplanation": "عند السؤال عن شيء أو فكرة غير عاقلة مع فعل يرتبط بحرف جر، نستخدم wo(r) + حرف الجر: worüber، worauf، woran، worum، wovor، womit، wovon، wofür. نضيف r إذا بدأ حرف الجر بحرف علة، مثل worauf وworüber.\nللإشارة إلى الشيء نستخدم da(r) + حرف الجر: darüber، darauf، daran، davon، damit، dafür.\nأما عند السؤال عن شخص فنضع حرف الجر أولًا، ثم wen مع Akkusativ أو wem مع Dativ: Über wen ärgerst du dich? / Mit wem sprichst du? لذلك لا نستخدم worüber أو worauf للسؤال عن الأشخاص.",
         "satzbau": "Sache: Wo(r) + Präposition ...? -> Da(r) + Präposition ... | Person: Präposition + wen/wem ...?",
         "satzbauDemo": {
           "parts": [
@@ -5325,7 +5325,7 @@
             ]
           ]
         },
-        "shortcut": "شيء = wo(r)- في السؤال وda(r)- في الجواب؛ شخص = حرف الجر أولاً + wen (Akk.) أو wem (Dat.).",
+        "shortcut": "عن شيء: wo(r)- في السؤال وda(r)- في الإجابة. عن شخص: حرف الجر + wen (Akk.) أو wem (Dat.).",
         "examples": [
           {
             "de": "**Worüber** ärgerst du dich? – Über den Lärm und das schlechte Wetter.",
@@ -5350,7 +5350,7 @@
         "titleDe": "Der Infinitiv mit „zu“",
         "titleAr": "صيغة المصدر المقترن بـ zu (Infinitiv mit zu)",
         "deExplanation": "Der Infinitiv mit zu wird häufig verwendet, wenn beide Handlungen dasselbe Subjekt haben. Nach bestimmten Verben kann er aber auch bei unterschiedlichen Subjekten stehen. „Zu“ steht unmittelbar vor dem Infinitiv am Satzende. Bei trennbaren Verben steht „-zu-“ zwischen dem Präfix und dem Verbstamm (z. B. aufzustehen, anzurufen, abzuholen). Der Infinitiv mit zu steht besonders häufig: 1. nach unpersönlichen Ausdrücken mit Adjektiven (Es ist nicht leicht / verboten / gesund / wichtig, ... zu ...), 2. nach Nomen in Verbindung mit haben (keine Lust / keine Zeit / die Absicht / den Wunsch / das Ziel haben, ... zu ...), 3. nach Verben wie empfehlen, bitten, hoffen, versuchen, vorschlagen, raten.",
-        "arExplanation": "يأتي Infinitiv mit zu بعد بعض الصفات والتعبيرات والأفعال، مثل: Es ist wichtig, Sport zu treiben؛ Ich habe keine Zeit, dich anzurufen؛ Ich hoffe, dich zu sehen. ومن الأفعال الشائعة: empfehlen، bitten، hoffen، versuchen، raten، vorschlagen.\nمع المصدر العادي تأتي zu منفصلة قبله: zu lernen. ومع الفعل القابل للانفصال تدخل zu بين البادئة والفعل: aufzustehen، anzurufen، abzuholen.\nلا نستخدم zu بعد Modalverben: Ich kann Deutsch sprechen. وإذا اختلف الفاعل بين الجملتين يمكن استخدام dass غالبًا، لكن بعض الأفعال تسمح أيضًا باستخدام Infinitiv mit zu، مثل empfehlen وbitten وraten: Ich empfehle dir, dich anzumelden.",
+        "arExplanation": "يأتي Infinitiv mit zu بعد بعض الصفات والتعبيرات والأفعال، مثل: Es ist wichtig, Sport zu treiben؛ Ich habe keine Zeit, dich anzurufen؛ Ich hoffe, dich zu sehen. ومن الأفعال الشائعة: empfehlen، bitten، hoffen، versuchen، raten، vorschlagen.\nمع المصدر العادي تأتي zu قبله: zu lernen. ومع الفعل القابل للانفصال تدخل zu بين البادئة والفعل: aufzustehen، anzurufen، abzuholen.\nلا نستخدم zu بعد Modalverben: Ich kann Deutsch sprechen. وإذا اختلف الفاعل، يمكن أن نستخدم dass، كما تسمح بعض الأفعال بتراكيب Infinitiv mit zu مع ذكر الشخص، مثل: Ich empfehle dir, dich anzumelden.",
         "satzbau": "Hauptsatz + , + Mittelfeld + [zu + Infinitiv | Präfix-zu-Stamm] (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -5411,7 +5411,7 @@
             ]
           ]
         },
-        "shortcut": "Es ist + Adjektiv / Zeit haben / empfehlen = zu قبل المصدر في الآخر؛ ومع المنفصل: auf-zu-stehen.",
+        "shortcut": "بعد بعض الصفات والتعبيرات والأفعال نستخدم zu + المصدر؛ ومع الفعل المنفصل تدخل zu بين البادئة والفعل: auf-zu-stehen. لا تأتي zu بعد Modalverben.",
         "examples": [
           {
             "de": "Es ist nicht leicht, einen schnellen Termin beim Facharzt **zu bekommen**.",
@@ -5518,7 +5518,7 @@
         "titleDe": "Redepartikeln: „denn“ und „doch“ in der gesprochenen Sprache",
         "titleAr": "كلمات التلطيف والتأكيد الحوارية (Redepartikeln: denn وdoch)",
         "deExplanation": "Redepartikeln gehören zur gesprochenen Sprache und verleihen einem Satz einen emotionalen Ausdruck oder eine Nuance: 1. „denn“ verwendet man in Fragen, um Interesse, Freundlichkeit oder auch Überraschung auszudrücken (z. B. Was ist denn los? / Wo warst du denn?). 2. „doch“ verwendet man in Aufforderungen, um sie freundlicher und ermutigender zu machen (z. B. Mach das doch mal!), oder in Aussagesätzen, um eine bekannte Tatsache zu betonen oder leichten Ärger auszudrücken (z. B. Das habe ich doch schon gemacht!).",
-        "arExplanation": "تُستخدم denn وdoch ككلمات حوارية (Modalpartikeln) تضيف نبرة للجملة دون تغيير تركيبها الأساسي.\n- **denn:** تظهر في الأسئلة لإضافة اهتمام أو استغراب لطيف: Was ist denn los? / Wie geht es dir denn?\n- **doch:** في الطلبات تجعلها ألطف أو تشجيعية: Geh doch mal zum Arzt! وفي الجمل الخبرية تؤكد معلومة أو تعبر عن عتاب خفيف: Das weißt du doch.",
+        "arExplanation": "تُستخدم denn وdoch ككلمات حوارية (Modalpartikeln) تضيفان نبرة أو موقفًا للمتحدث دون تغيير ترتيب الجملة الأساسي.\n- **denn:** تظهر كثيرًا في الأسئلة لتضيف اهتمامًا أو استغرابًا لطيفًا: Was ist denn los? / Wie geht es dir denn?\n- **doch:** قد تجعل الطلب ألطف أو أكثر تشجيعًا: Geh doch mal zum Arzt! وفي الجملة الخبرية تؤكد معلومة يُفترض أن تكون معروفة للمخاطَب: Das weißt du doch.",
         "satzbau": "Frage: Fragewort + Verb + Subjekt + denn + ...? | Aufforderung: Imperativ + doch + ...!",
         "satzbauDemo": {
           "parts": [
@@ -5573,7 +5573,7 @@
             ]
           ]
         },
-        "shortcut": "denn في السؤال = اهتمام ولطف؛ وdoch في الطلب = تشجيع وتلطيف، وفي الخبر = تأكيد حقيقة معروفة.",
+        "shortcut": "denn في السؤال تضيف اهتمامًا أو استغرابًا؛ وdoch قد تلطف الطلب أو تؤكد معلومة معروفة.",
         "examples": [
           {
             "de": "Was ist **denn** los? Du siehst so müde aus.",
@@ -5756,7 +5756,7 @@
         "titleDe": "Relativsätze (im Nominativ, Akkusativ und Dativ)",
         "titleAr": "جمل الصلة والموصول (Relativsätze في حالات الرفع والنصب والجر)",
         "deExplanation": "Relativsätze sind Nebensätze, die ein Nomen oder Pronomen im Hauptsatz näher beschreiben. Sie werden durch ein Relativpronomen eingeleitet und stehen meist direkt hinter dem Bezugswort. Das Relativpronomen richtet sich in Genus (maskulin, feminin, neutral) und Numerus (Singular, Plural) nach dem Bezugswort im Hauptsatz, aber im Kasus (Nominativ, Akkusativ, Dativ) nach seiner grammatischen Funktion im Relativsatz. Das konjugierte Verb steht immer an letzter Stelle im Relativsatz. Die Relativpronomen entsprechen weitgehend den bestimmten Artikeln, mit einer wichtigen Ausnahme: Dativ Plural lautet „denen“ (nicht „den“).",
-        "arExplanation": "تضيف جملة الصلة (Relativsatz) معلومة عن اسم سبق ذكره. يتحدد جنس وعدد ضمير الوصل من الاسم الموصوف، أما الحالة الإعرابية فتتحدد حسب وظيفة الضمير داخل جملة الصلة.\n- Nominativ: der، die، das، die.\n- Akkusativ: den، die، das، die.\n- Dativ: dem، der، dem، denen.\nتبدأ جملة الصلة بعد فاصلة بضمير الوصل، ويأتي الفعل المُصرّف في نهايتها: Der Student, der hier studiert, ... / die Nachbarn, denen ich helfe. انتبه إلى denen في Dativ الجمع.",
+        "arExplanation": "تضيف جملة الصلة (Relativsatz) معلومة عن اسم سبق ذكره. يتحدد جنس وعدد ضمير الوصل من الاسم الموصوف، أما الحالة الإعرابية فتتحدد حسب وظيفة الضمير داخل جملة الصلة.\n- **Nominativ:** der، die، das، die.\n- **Akkusativ:** den، die، das، die.\n- **Dativ:** dem، der، dem، denen.\nتبدأ جملة الصلة بعد فاصلة بضمير الوصل، ويأتي الفعل المُصرّف في نهايتها: Der Student, der hier studiert, ... / die Nachbarn, denen ich helfe. لاحظ أن ضمير Dativ الجمع هو denen.",
         "satzbau": "Hauptsatz [Bezugswort] + , [Relativpronomen] + Mittelfeld + konjugiertes Verb (Satzende)",
         "satzbauDemo": {
           "parts": [
@@ -5815,7 +5815,7 @@
             ]
           ]
         },
-        "shortcut": "الضمير يأخذ جنسه وعدده من الاسم الموصوف، وإعرابه من جملته؛ وكل الضمائر مثل أداة التعريف ما عدا داتيف الجمع = denen.",
+        "shortcut": "جنس وعدد ضمير الوصل من الاسم الموصوف، وحالته من وظيفته داخل جملة الصلة. ضمير Dativ الجمع = denen.",
         "examples": [
           {
             "de": "Der bekannteste Student war Martin Luther, **der** hier von 1501 bis 1505 **studierte**.",
@@ -5840,7 +5840,7 @@
         "titleDe": "Verben mit lokalen Ergänzungen: Positions- und Richtungsverben",
         "titleAr": "أفعال الموقع والحركة المتقابلة مع حروف الجر المكانية (liegen/legen, stehen/stellen, sitzen/setzen, hängen)",
         "deExplanation": "Im Deutschen gibt es Paare von Positionsverben (Zustand/Ort: Wo? + Dativ) und Richtungsverben (Aktion/Bewegung: Wohin? + Akkusativ): 1. liegen (unregelmäßig: liegt, lag, hat gelegen -> Wo? + Dat.) vs. legen (regelmäßig: legt, legte, hat gelegt -> Wohin? + Akk.); 2. stehen (steht, stand, hat gestanden -> Wo? + Dat.) vs. stellen (stellt, stellte, hat gestellt -> Wohin? + Akk.); 3. sitzen (sitzt, saß, hat gesessen -> Wo? + Dat.) vs. sich setzen (setzt sich, setzte sich, hat sich gesetzt -> Wohin? + Akk.); 4. hängen (als Zustand unregelmäßig: hängt, hing, hat gehangen -> Wo? + Dat.) vs. hängen (als Aktion regelmäßig: hängt, hängte, hat gehängt -> Wohin? + Akk.).",
-        "arExplanation": "تصف أفعال الموقع الثابت (Positionsverben) مكان الشيء وتجيب عن Wo?، ويأتي معها Dativ: liegen (أفقيًا)، stehen (رأسيًا)، sitzen، hängen (معلّقًا). أمثلة: Das Buch liegt auf dem Tisch. / Das Bild hängt an der Wand. وهذه الأفعال غير منتظمة في الماضي غالبًا: lag، stand، saß، hing.\nأما أفعال وضع الشيء أو نقله (Richtungsverben) فتجيب عن Wohin? وتستخدم Akkusativ: legen، stellen، sich setzen، hängen (يعلّق): Ich lege das Buch auf den Tisch. / Ich hänge das Bild an die Wand. وصيغها في الماضي منتظمة في الأمثلة: legte، stellte، setzte، hängte.\nويأتي innerhalb مع Genitiv بمعنى «داخل نطاق»: innerhalb der Stadtmauer.",
+        "arExplanation": "تصف أفعال الموقع الثابت (Positionsverben) مكان الشيء وتجيب عن Wo?، ويأتي معها Dativ: liegen (في وضع أفقي)، stehen (في وضع رأسي)، sitzen، hängen (معلّقًا). أمثلة: Das Buch liegt auf dem Tisch. / Das Bild hängt an der Wand. وصيغها في Präteritum غير منتظمة: lag، stand، saß، hing.\nأما أفعال وضع الشيء أو نقله (Richtungsverben) فتجيب عن Wohin? وتستخدم Akkusativ: legen، stellen، sich setzen، hängen (يعلّق شيئًا). أمثلة: Ich lege das Buch auf den Tisch. / Ich hänge das Bild an die Wand. وصيغها في Präteritum في هذه الأمثلة: legte، stellte، setzte، hängte.\nويأتي innerhalb مع Genitiv بمعنى «داخل نطاق»: innerhalb der Stadtmauer.",
         "satzbau": "Wo? (Zustand): Subjekt + [liegt / steht / sitzt / hängt] + [Präposition + Dativ] || Wohin? (Aktion): Subjekt + [legt / stellt / setzt / hängt] + Akkusativobjekt + [Präposition + Akkusativ]",
         "satzbauDemo": {
           "parts": [
@@ -5896,7 +5896,7 @@
             ]
           ]
         },
-        "shortcut": "Wo? = أفعال شاذة (liegen, stehen, sitzen, hing) + Dativ؛ Wohin? = أفعال منتظمة (legen, stellen, setzen, hängte) + Akkusativ.",
+        "shortcut": "Wo? = liegen/stehen/sitzen/hängen + Dativ؛ وفي Präteritum: lag/stand/saß/hing. Wohin? = legen/stellen/sich setzen/hängen + Akkusativ؛ وفي Präteritum: legte/stellete/setzte/hängte.",
         "examples": [
           {
             "de": "Das Buch **liegt** auf **dem Schreibtisch** (Dativ), aber ich **lege** das Buch auf **den Schreibtisch** (Akkusativ).",
@@ -5921,7 +5921,7 @@
         "titleDe": "Höfliche Vorschläge und Meinungsäußerungen (Konjunktiv II mit würde- und wäre)",
         "titleAr": "تقديم الاقتراحات وإبداء الرأي بأسلوب مهذب بصيغة Konjunktiv II (استخدام würde- + المصدر وwäre)",
         "deExplanation": "Für höfliche Vorschläge, vorsichtige Meinungsäußerungen und Empfehlungen verwendet man den Konjunktiv II: 1. Die meisten Verben bilden den Konjunktiv II mit „würde- + Infinitiv“ (z. B. Ich würde gern den Dom besichtigen. / Wir könnten eine Stadtrundfahrt machen.). 2. Das Verb „sein“ hat die eigene Konjunktiv-II-Form „wäre“ (z. B. Wie wäre es, wenn wir ins Museum gehen? / Das wäre toll!).",
-        "arExplanation": "للاقتراح أو إبداء الرأي بلطف نستخدم Konjunktiv II:\n- **würde + Infinitiv:** نصرّف würde في المركز الثاني ونضع المصدر في النهاية: Ich würde lieber den Dom besichtigen.\n- **Wie wäre es, wenn ...?** لاقتراح فكرة، ويأتي الفعل في نهاية جملة wenn: Wie wäre es, wenn wir ins Museum gehen?\n- **könnten** أيضًا لتقديم اقتراح: Wir könnten die Altstadt erkunden.\nلا تخلط بين wäre وwar، ولا تصرّف المصدر بعد würde.",
+        "arExplanation": "للاقتراح أو إبداء الرأي بلطف نستخدم Konjunktiv II:\n- **würde + Infinitiv:** نصرّف würde في المركز الثاني ونضع المصدر في نهاية الجملة: Ich würde lieber den Dom besichtigen.\n- **Wie wäre es, wenn ...?** لاقتراح فكرة، ويأتي الفعل المُصرّف في نهاية جملة wenn: Wie wäre es, wenn wir ins Museum gehen?\n- **könnten** تُستخدم أيضًا لتقديم اقتراح: Wir könnten die Altstadt erkunden.\nانتبه إلى الفرق بين wäre (صيغة Konjunktiv II) وwar (Präteritum)، ولا تصرّف المصدر بعد würde.",
         "satzbau": "Vorschlag: Subjekt + würde- (Pos. 2) + Mittelfeld + Infinitiv (Ende) | Frage: Wie wäre es, wenn + Subjekt + ... + Verb (Ende)?",
         "satzbauDemo": {
           "parts": [
@@ -5994,7 +5994,7 @@
             ]
           ]
         },
-        "shortcut": "للاقتراح: würde + المصدر في نهاية الجملة؛ وسؤال الاقتراح: Wie wäre es, wenn ...?",
+        "shortcut": "للاقتراح: würde + المصدر في نهاية الجملة، أو könnten + المصدر. وللسؤال عن اقتراح: Wie wäre es, wenn ...?",
         "examples": [
           {
             "de": "Ich **würde** lieber den Dom **besichtigen**.",
@@ -6276,7 +6276,7 @@
         "titleDe": "Kausale Hauptsätze mit „deshalb“ (Folge / Grund)",
         "titleAr": "الجمل الرئيسية السببية المبدوءة بـ deshalb (بيان النتيجة المترتبة على السبب)",
         "deExplanation": "„Deshalb“ ist ein Konjunktionaladverb (Adverb) und leitet einen Hauptsatz ein, der die Folge eines im vorherigen Hauptsatz genannten Grundes angibt. Da „deshalb“ ein Adverb ist, steht das konjugierte Verb an Position 2. Steht „deshalb“ an Position 1 nach dem Komma, folgt das konjugierte Verb direkt und danach das Subjekt (z. B. Ich fühle mich nicht wohl, deshalb gehe ich jetzt nach Hause). Steht „deshalb“ im Mittelfeld, steht das Verb an Position 2 nach dem Subjekt (z. B. Ich fühle mich nicht wohl, ich gehe deshalb nach Hause).",
-        "arExplanation": "تربط deshalb جملتين رئيسيتين وتوضح النتيجة («ولذلك»). لأنها ظرف وليست أداة ربط فرعية، يبقى الفعل المُصرّف في Position 2.\nإذا بدأت بها الجملة الثانية: ..., deshalb gehe ich nach Hause. وإذا جاءت في وسط الجملة: ..., ich gehe deshalb nach Hause.\nلا تضع الفعل في نهاية الجملة بعد deshalb، ولا تضع الفاعل قبل الفعل إذا بدأت الجملة بـ deshalb.",
+        "arExplanation": "تربط deshalb جملتين رئيسيتين وتوضح النتيجة («ولذلك»). وهي ظرف وليست أداة ربط فرعية، لذلك يبقى الفعل المُصرّف في المركز الثاني (Position 2).\nإذا بدأت بها الجملة الثانية: ..., deshalb gehe ich nach Hause. وإذا جاءت في وسط الجملة: ..., ich gehe deshalb nach Hause.\nعندما تأتي deshalb في بداية الجملة، يليها الفعل المُصرّف مباشرةً ثم الفاعل.",
         "satzbau": "Hauptsatz 1 + , deshalb + Verb (Pos. 2) + Subjekt + ... | Hauptsatz 1 + , Subjekt + Verb (Pos. 2) + deshalb + ...",
         "satzbauDemo": {
           "parts": [
@@ -6327,7 +6327,7 @@
             ]
           ]
         },
-        "shortcut": "مع deshalb الفعل دائمًا في المركز الثاني (deshalb gehe ich... / ich gehe deshalb...).",
+        "shortcut": "deshalb = النتيجة؛ والفعل المُصرّف في المركز الثاني: deshalb gehe ich... / ich gehe deshalb...",
         "examples": [
           {
             "de": "Ich fühle mich nicht wohl, **deshalb** **gehe** **ich** jetzt nach Hause.",
@@ -6348,7 +6348,7 @@
         "titleDe": "Konzessive Hauptsätze mit „trotzdem“ (Gegengrund)",
         "titleAr": "الجمل الرئيسية التناقضية المبدوءة بـ trotzdem (بيان السبب المعاكس رغم ذلك)",
         "deExplanation": "„Trotzdem“ ist ein Konjunktionaladverb (Adverb) und leitet einen Hauptsatz ein, der einen Gegengrund (eine unerwartete Folge trotz des vorher genannten Grundes) angibt. Wie bei „deshalb“ steht das konjugierte Verb an Position 2: entweder direkt nach „trotzdem“ an Position 1 (trotzdem bleibe ich im Büro) oder nach dem Subjekt, wenn „trotzdem“ im Mittelfeld steht (ich bleibe trotzdem im Büro).",
-        "arExplanation": "تُستخدم trotzdem بمعنى «رغم ذلك» لبيان نتيجة مخالفة للمتوقع. وهي ظرف في جملة رئيسية، لذلك يأتي الفعل المُصرّف في Position 2.\nفي بداية الجملة الثانية: ..., trotzdem bleibe ich im Büro. وفي الوسط: ..., ich bleibe trotzdem im Büro.\nالفرق: deshalb يقدم نتيجة منطقية، أما trotzdem فيقدم فعلًا حدث رغم وجود عائق.",
+        "arExplanation": "تُستخدم trotzdem بمعنى «رغم ذلك» لبيان نتيجة مخالفة لما كان متوقعًا. وهي ظرف في جملة رئيسية، لذلك يأتي الفعل المُصرّف في المركز الثاني.\nفي بداية الجملة الثانية: ..., trotzdem bleibe ich im Büro. وفي وسطها: ..., ich bleibe trotzdem im Büro.\nالفرق: deshalb يقدم نتيجة منطقية، أما trotzdem فيوضح أن الفعل حدث رغم وجود عائق.",
         "satzbau": "Hauptsatz 1 + , trotzdem + Verb (Pos. 2) + Subjekt + ... | Hauptsatz 1 + , Subjekt + Verb (Pos. 2) + trotzdem + ...",
         "satzbauDemo": {
           "parts": [
@@ -6402,7 +6402,7 @@
             ]
           ]
         },
-        "shortcut": "مع trotzdem الفعل في المركز الثاني دائمًا: (trotzdem bleibe ich...) أو (ich bleibe trotzdem...).",
+        "shortcut": "trotzdem = رغم ذلك؛ والفعل المُصرّف في المركز الثاني: trotzdem bleibe ich... / ich bleibe trotzdem...",
         "examples": [
           {
             "de": "Ich fühle mich nicht wohl, **trotzdem** **bleibe** **ich** im Büro.",
