@@ -183,12 +183,15 @@ html.sp-theme-changing * {
 }
 
 
-/* Match the question card surface exactly for the main Grammatikregel panel. */
-#contentViewport .grammar-rule-card {
+/* The full outer grammar card must stay pure white in both themes.
+   This targets only the enclosing rule card, not its inner explanation/rule boxes. */
+#contentViewport .grammar-rule-card.book-page {
+  background:#FFFFFF !important;
   background-color:#FFFFFF !important;
 }
-.dark #contentViewport .grammar-rule-card {
-  background-color:var(--dark-card-bg) !important;
+.dark #contentViewport .grammar-rule-card.book-page {
+  background:#FFFFFF !important;
+  background-color:#FFFFFF !important;
 }
 
 
