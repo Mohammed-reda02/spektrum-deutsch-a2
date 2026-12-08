@@ -97,7 +97,7 @@ html.sp-theme-changing * {
   border-top: 1px solid rgba(148,163,184,.35);
   font-size: 13px;
   line-height: 1.65;
-  animation: a1-feedback-in 220ms ease both;
+  animation: a2-feedback-in 220ms ease both;
 }
 
 .quiz-feedback-correct { color: #166534; }
@@ -121,7 +121,7 @@ html.sp-theme-changing * {
   82% { transform: translateX(2px); }
 }
 
-@keyframes a1-feedback-in {
+@keyframes a2-feedback-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -195,7 +195,7 @@ html.sp-theme-changing * {
 /* A2 RESULT STATE SPECIFICITY FIX
    The existing theme stylesheet gives #contentViewport quiz buttons and
    white cards higher-specificity !important rules. These focused selectors
-   ensure the A1-style feedback colors win without changing unanswered UI. */
+   ensure the intended feedback colors win without changing unanswered UI. */
 #contentViewport button[onclick^="answerQuizQuestion("].quiz-option-correct {
   background:#15803D !important;
   border-color:#15803D !important;
