@@ -283,3 +283,47 @@ html.sp-theme-changing * {
 .dark .redesign-chapter-title * {
   color:#FFFFFF !important;
 }
+
+
+/* Corrected selectors: the navigation is generated with these actual classes
+   (not redesignSection* IDs), and chapter cards are nested inside the submenu. */
+html.dark #sidebarNav .redesign-section-submenu,
+html.dark #redesignMobileMenu,
+html.dark #redesignMobileMenu .redesign-section-submenu {
+  background-color:#211318 !important;
+  color:#F8EDF0 !important;
+}
+html.dark #sidebarNav .redesign-chapter-group,
+html.dark #redesignMobileMenu .redesign-chapter-group {
+  background:#211318 !important;
+  background-color:#211318 !important;
+  border-color:#514044 !important;
+}
+html.dark #sidebarNav .redesign-section-submenu .redesign-index-link,
+html.dark #redesignMobileMenu .redesign-index-link,
+html.dark #sidebarNav .redesign-section-submenu .redesign-index-link-title {
+  background-color:transparent !important;
+  color:#F8EDF0 !important;
+}
+html.dark #sidebarNav .redesign-section-submenu .redesign-exam-link,
+html.dark #redesignMobileMenu .redesign-exam-link {
+  background:#211318 !important;
+  background-color:#211318 !important;
+  border-color:#514044 !important;
+  color:#F8EDF0 !important;
+}
+html.dark #sidebarNav .redesign-section-submenu .redesign-index-link:hover,
+html.dark #redesignMobileMenu .redesign-index-link:hover {
+  background:#38232B !important;
+  border-color:#71404A !important;
+  color:#FFFFFF !important;
+}
+
+/* The burgundy panel is an ancestor of the grammar cards; make the actual
+   wrapper transparent while preserving each grammar card's own surface. */
+#contentViewport .space-y-6:has(.grammar-rule-card) {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
