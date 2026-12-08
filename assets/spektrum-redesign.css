@@ -3819,13 +3819,17 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
 }
 
 
-/* Dark home surface cleanup:
-   Keep the page canvas visible behind the dashboard cards and privacy footer.
-   The cards themselves retain their own --sp-dark-surface background. */
+/* Dark home canvas fix:
+   The burgundy slab is painted by the main content-area ancestor, not by
+   the dashboard cards. Force the entire content canvas to the exact page
+   background; individual .book-page cards keep their own surface colors. */
+html.dark #mainWorkspace,
+html.dark #mainContentShell,
+html.dark #mainContentArea,
 html.dark #contentViewport,
 html.dark #contentViewport > .space-y-6 {
-  background: transparent !important;
-  background-color: transparent !important;
+  background: #140A0C !important;
+  background-color: #140A0C !important;
   background-image: none !important;
   box-shadow: none !important;
 }
