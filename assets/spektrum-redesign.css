@@ -3833,3 +3833,27 @@ html.dark #contentViewport > .space-y-6 {
   background-image: none !important;
   box-shadow: none !important;
 }
+
+
+/* Chapter index badges — use the existing A2 Burgundy/Sage theme tokens. */
+#contentViewport .chapter-index-action,
+#contentViewport .chapter-count-badge {
+  background:var(--header-bg)!important;
+  color:#fff!important;
+  border:1px solid var(--header-bg)!important;
+}
+#contentViewport .chapter-index-action:hover { background:var(--sp-secondary)!important;border-color:var(--sp-secondary)!important; }
+.dark #contentViewport .chapter-index-action,
+.dark #contentViewport .chapter-count-badge {
+  background:var(--dark-header-bg)!important;
+  color:var(--dark-text-main)!important;
+  border-color:var(--dark-accent-gold)!important;
+}
+.dark #contentViewport .chapter-index-action:hover { background:#351722!important; }
+#contentViewport .chapter-metric { border:1px solid transparent!important; }
+#contentViewport .chapter-metric-grammar { background:var(--rule-bg)!important;color:var(--header-bg)!important;border-color:var(--rule-border)!important; }
+#contentViewport .chapter-metric-structures { background:var(--structure-bg)!important;color:#24543B!important;border-color:var(--structure-border)!important; }
+#contentViewport .chapter-metric-dialogues { background:#F5E9EC!important;color:var(--header-bg)!important;border-color:#D8B8C0!important; }
+.dark #contentViewport .chapter-metric-grammar { background:var(--dark-rule-bg)!important;color:#DBEAFE!important;border-color:var(--dark-rule-border)!important; }
+.dark #contentViewport .chapter-metric-structures { background:var(--dark-structure-bg)!important;color:#D1FAE5!important;border-color:var(--dark-structure-border)!important; }
+.dark #contentViewport .chapter-metric-dialogues { background:#38232B!important;color:#F8DCE3!important;border-color:#80505E!important; }
