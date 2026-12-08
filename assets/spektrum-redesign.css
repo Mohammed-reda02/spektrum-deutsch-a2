@@ -2951,3 +2951,16 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
 .dark #contentViewport .grammar-explanation-card .grammar-explanation-label { color:#A9D5C4!important; }
 #contentViewport .satzbau-card { background:#EEF2FA!important; border-color:#C8D3E6!important; color:#26364D!important; }
 .dark #contentViewport .satzbau-card { background:#252E3D!important; border-color:#46566F!important; color:#E6EDF8!important; }
+
+/* Keep the established print palette independent from the on-screen theme. */
+@media print {
+  #contentViewport .grammar-explanation-card,
+  .grammar-explanation-card {
+    background:#FBF8F1!important;
+    border:1px solid #E8E0D5!important;
+    border-right:4px solid #A52E36!important;
+    color:#171717!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+}
