@@ -6595,7 +6595,7 @@ Antwort: A"
 
         function getKey() {
           try {
-            return localStorage.getItem(LS) || "";
+            return sessionStorage.getItem(LS) || "";
           } catch (e) {
             return "";
           }
@@ -6644,7 +6644,7 @@ Antwort: A"
           saveKey: function () {
             var k = document.getElementById("ownerKeyInput").value.trim();
             try {
-              localStorage.setItem(LS, k);
+              sessionStorage.setItem(LS, k);
               msg("Der Key wurde nur in diesem Browser gespeichert.");
             } catch (e) {
               msg(
@@ -6654,7 +6654,7 @@ Antwort: A"
           },
           forgetKey: function () {
             try {
-              localStorage.removeItem(LS);
+              sessionStorage.removeItem(LS);
             } catch (e) {}
             document.getElementById("ownerKeyInput").value = "";
             msg("Key gelöscht.");
@@ -8414,7 +8414,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
 
         function isAuthorized() {
           try {
-            return Boolean(localStorage.getItem(LS_ADMIN));
+            return Boolean(sessionStorage.getItem(LS_ADMIN));
           } catch (e) {
             return false;
           }
@@ -8489,7 +8489,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
             })
             .then(function () {
               try {
-                localStorage.setItem(LS_ADMIN, val);
+                sessionStorage.setItem(LS_ADMIN, val);
               } catch (e) {}
               closeAll();
               var drop = document.getElementById(dropId);
@@ -8503,7 +8503,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
 
         function lockMenu() {
           try {
-            localStorage.removeItem(LS_ADMIN);
+            sessionStorage.removeItem(LS_ADMIN);
           } catch (e) {}
           closeAll();
           if (typeof showToast === "function")
