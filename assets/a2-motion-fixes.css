@@ -241,3 +241,45 @@ html.sp-theme-changing * {
   background-color:rgba(127,29,29,.2) !important;
   border-color:rgba(239,68,68,.65) !important;
 }
+
+/* A2 palette cleanup: remove any inherited wine surface behind the white
+   grammar cards without changing the cards or their educational inner panels. */
+#contentViewport .space-y-6:has(> .grammar-rule-card) {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+}
+
+/* Dark-mode submenu surfaces.
+   The final theme authority sets these navigation panels to --card-bg
+   (white) with !important, but --card-bg intentionally remains the Light
+   token. Override those exact surfaces with the Dark semantic token. */
+.dark #redesignSidebarNav .redesign-section-submenu,
+.dark #redesignMobileMenu .redesign-section-submenu,
+.dark .redesign-section-submenu,
+.dark #redesignSidebarNav .redesign-chapter-group,
+.dark #redesignMobileMenu .redesign-chapter-group,
+.dark .redesign-chapter-group,
+.dark #redesignSidebarNav .redesign-exam-link,
+.dark #redesignMobileMenu .redesign-exam-link,
+.dark .redesign-exam-link {
+  background:var(--dark-card-bg) !important;
+  background-color:var(--dark-card-bg) !important;
+  border-color:var(--dark-ui-border) !important;
+  color:var(--dark-text-main) !important;
+}
+
+/* Keep the chapter heading as the established dark burgundy/gold surface. */
+.dark #redesignSidebarNav .redesign-chapter-title,
+.dark #redesignMobileMenu .redesign-chapter-title,
+.dark .redesign-chapter-title {
+  background:var(--dark-header-bg) !important;
+  background-color:var(--dark-header-bg) !important;
+  border-color:rgba(226,178,91,.38) !important;
+  color:#FFFFFF !important;
+}
+.dark #redesignSidebarNav .redesign-chapter-title *,
+.dark #redesignMobileMenu .redesign-chapter-title *,
+.dark .redesign-chapter-title * {
+  color:#FFFFFF !important;
+}
