@@ -504,6 +504,7 @@
     </style>
     <!-- TOP HEADER BAR -->
       <link rel="stylesheet" href="assets/spektrum-redesign.css" />
+      <link rel="stylesheet" href="assets/a2-motion-fixes.css?v=20261208-1" />
   </head>
 
   <body>
@@ -4644,7 +4645,16 @@ Antwort: A"
         }
       }
 
-      function answerQuizQuestion(qIndex, optIndex) {
+      function answerQuizQuestion(qIndex, optIndex, event) {
+        // Keep answer clicks local to the option; do not let parent click handlers
+        // trigger navigation or replay the full-page entrance transition.
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        const question = activeQuizQuestions[qIndex];
+        if (!question || userQuizAnswers[qIndex] !== undefined) return;
+
         userQuizAnswers[qIndex] = optIndex;
         const totalQ = activeQuizQuestions.length;
         const answeredCount = Object.keys(userQuizAnswers).length;
@@ -4655,13 +4665,70 @@ Antwort: A"
         });
         if (window.SPEKTRUM_AUTH_STATE === "AUTHENTICATED") {
           PROGRESS_APP.recordQuizProgress(
-            selectedQuizChapter,
-            correctCount,
-            answeredCount,
-            totalQ,
+            selectedQuizChapter, correctCount, answeredCount, totalQ,
           );
         }
-        renderQuizView();
+        const wrongCount = answeredCount - correctCount;
+        const scorePercent = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
+        const answeredMetric = document.getElementById("quizAnsweredCount");
+        const correctMetric = document.getElementById("quizCorrectCount");
+        const wrongMetric = document.getElementById("quizWrongCount");
+        const scoreMetric = document.getElementById("quizScorePercent");
+        if (answeredMetric) answeredMetric.textContent = answeredCount + " / " + totalQ;
+        if (correctMetric) correctMetric.textContent = correctCount;
+        if (wrongMetric) wrongMetric.textContent = wrongCount;
+        if (scoreMetric) scoreMetric.textContent = scorePercent + "%";
+
+        // Update this question only. Rebuilding #contentViewport after every
+        // answer caused a full-page flash and replayed the page transition.
+        const card = document.querySelector(
+          '#contentViewport [data-quiz-question="' + qIndex + '"]'
+        );
+        if (!card) return;
+        const isCorrect = optIndex === question.correct;
+        card.classList.add(isCorrect ? "quiz-result-correct" : "quiz-result-wrong");
+        card.classList.remove("border-slate-200", "dark:border-slate-700");
+        card.classList.add(isCorrect ? "border-emerald-500" : "border-red-500");
+
+        card.querySelectorAll("[data-quiz-option]").forEach((button) => {
+          const optionIndex = Number(button.dataset.quizOption);
+          button.disabled = true;
+          button.classList.add("quiz-option-result");
+          if (optionIndex === question.correct) {
+            button.classList.add("quiz-option-correct");
+            button.innerHTML =
+              '<span class="quiz-option-icon quiz-icon-correct"><i class="fa-solid fa-check"></i></span>' +
+              '<span dir="auto"></span>';
+            button.lastElementChild.textContent = question.options[optionIndex];
+          } else if (optionIndex === optIndex) {
+            button.classList.add("quiz-option-wrong");
+            button.innerHTML =
+              '<span class="quiz-option-icon quiz-icon-wrong"><i class="fa-solid fa-xmark"></i></span>' +
+              '<span dir="auto"></span>';
+            button.lastElementChild.textContent = question.options[optionIndex];
+          } else {
+            button.classList.add("quiz-option-muted");
+          }
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "quiz-answer-feedback " +
+          (isCorrect ? "quiz-feedback-correct" : "quiz-feedback-wrong");
+        const message = document.createElement("strong");
+        message.textContent = isCorrect
+          ? "Richtig, sehr gut!"
+          : "Falsch — die richtige Antwort ist (" +
+            ["A", "B", "C", "D"][question.correct] + "): " +
+            question.options[question.correct];
+        feedback.appendChild(message);
+        const explanation = question.explain || question.explanation || "";
+        if (explanation) {
+          const detail = document.createElement("p");
+          detail.textContent = explanation;
+          feedback.appendChild(detail);
+        }
+        const options = card.querySelector(".grid.grid-cols-1");
+        if (options) options.insertAdjacentElement("afterend", feedback);
       }
 
       function resetCurrentQuiz() {
@@ -4868,7 +4935,7 @@ Antwort: A"
                         item.explain || item.explanation || "";
 
                       return `
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border-2 transition shadow-sm ${
+                <div data-quiz-question="${qIdx}" data-correct-index="${item.correct}" class="bg-white dark:bg-slate-800 rounded-2xl p-5 border-2 transition shadow-sm ${
                   !isAnswered
                     ? "border-slate-200 dark:border-slate-700"
                     : isCorrect
@@ -4914,7 +4981,9 @@ Antwort: A"
 
                         return `
                         <button
-                          onclick="answerQuizQuestion(${qIdx}, ${oIdx})"
+                          data-quiz-option="${oIdx}" data-quiz-question="${qIdx}"
+                          onclick="answerQuizQuestion(${qIdx}, ${oIdx}, event)"
+                          ${isAnswered ? "disabled" : ""}
                           class="p-3 rounded-xl border-2 text-left transition flex items-center gap-2.5 text-sm font-semibold ${btnStyle}"
                         >
                           ${iconHtml}
@@ -8812,5 +8881,6 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
       });
     </script>
     <script src="assets/spektrum-redesign.js"></script>
+    <script src="assets/a2-motion-fixes.js?v=20261208-1"></script>
   </body>
 </html>
