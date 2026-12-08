@@ -5351,12 +5351,12 @@ html.dark #contentViewport > .space-y-6 {
     direction: ltr !important; text-align: left !important; unicode-bidi: isolate !important;
   }
 
-  /* German words embedded inside Arabic explanations use Agrozza Demo. */
+  /* German words embedded inside Arabic explanations use ADLaM Display. */
   #printContent .mixed-content bdi, #contentViewport .mixed-content bdi,
   #printContent .mixed-content .mixed-ltr, #contentViewport .mixed-content .mixed-ltr,
   #printContent .mixed-content [dir="ltr"], #contentViewport .mixed-content [dir="ltr"],
   #printContent .mixed-content [lang="de"], #contentViewport .mixed-content [lang="de"] {
-    font-family: "Agrozza Demo", "Inter", "Segoe UI", sans-serif !important;
+    font-family: "ADLaM Display", "Inter", "Segoe UI", sans-serif !important;
     direction: ltr !important; text-align: left !important; unicode-bidi: isolate !important;
   }
 
@@ -5684,7 +5684,7 @@ html.dark #contentViewport > .space-y-6 {
 #printContent .ar-text .mixed-ltr,
 #printContent .ar-text [lang="de"],
 #printContent .ar-text [dir="ltr"] {
-  font-family: "Agrozza Demo", "Inter", "Segoe UI", sans-serif !important;
+  font-family: "ADLaM Display", "Inter", "Segoe UI", sans-serif !important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
   font-synthesis: none;
@@ -5708,7 +5708,7 @@ html.dark #contentViewport > .space-y-6 {
 #printContent .grammar-rule-title-de,
 #contentViewport .struktur-highlight,
 #printContent .struktur-highlight {
-  font-family: "Agrozza Demo", "Inter", "Segoe UI", sans-serif !important;
+  font-family: "ADLaM Display", "Inter", "Segoe UI", sans-serif !important;
   font-synthesis: none;
 }
 
