@@ -190,8 +190,8 @@ html.sp-theme-changing * {
   background-color:#FFFFFF !important;
 }
 .dark #contentViewport .grammar-rule-card.book-page {
-  background:var(--dark-card-bg) !important;
-  background-color:var(--dark-card-bg) !important;
+  background:var(--sp-dark-surface) !important;
+  background-color:var(--sp-dark-surface) !important;
 }
 
 
@@ -263,13 +263,13 @@ html.sp-theme-changing * {
 .dark #redesignSidebarNav .redesign-exam-link,
 .dark #redesignMobileMenu .redesign-exam-link,
 .dark .redesign-exam-link {
-  background:var(--dark-card-bg) !important;
-  background-color:var(--dark-card-bg) !important;
+  background:var(--sp-dark-surface) !important;
+  background-color:var(--sp-dark-surface) !important;
   border-color:var(--dark-ui-border) !important;
-  color:var(--dark-text-main) !important;
+  color:var(--sp-dark-text) !important;
 }
 
-/* Keep the chapter heading as the established dark burgundy/gold surface. */
+/* Keep the chapter heading on the project's dark theme surface. */
 .dark #redesignSidebarNav .redesign-chapter-title,
 .dark #redesignMobileMenu .redesign-chapter-title,
 .dark .redesign-chapter-title {
@@ -290,36 +290,36 @@ html.sp-theme-changing * {
 html.dark #sidebarNav .redesign-section-submenu,
 html.dark #redesignMobileMenu,
 html.dark #redesignMobileMenu .redesign-section-submenu {
-  background-color:#211318 !important;
-  color:#F8EDF0 !important;
+  background-color:var(--sp-dark-surface) !important;
+  color:var(--sp-dark-text) !important;
 }
 html.dark #sidebarNav .redesign-chapter-group,
 html.dark #redesignMobileMenu .redesign-chapter-group {
-  background:#211318 !important;
-  background-color:#211318 !important;
-  border-color:#514044 !important;
+  background:var(--sp-dark-surface) !important;
+  background-color:var(--sp-dark-surface) !important;
+  border-color:var(--sp-dark-border) !important;
 }
 html.dark #sidebarNav .redesign-section-submenu .redesign-index-link,
 html.dark #redesignMobileMenu .redesign-index-link,
 html.dark #sidebarNav .redesign-section-submenu .redesign-index-link-title {
   background-color:transparent !important;
-  color:#F8EDF0 !important;
+  color:var(--sp-dark-text) !important;
 }
 html.dark #sidebarNav .redesign-section-submenu .redesign-exam-link,
 html.dark #redesignMobileMenu .redesign-exam-link {
-  background:#211318 !important;
-  background-color:#211318 !important;
-  border-color:#514044 !important;
-  color:#F8EDF0 !important;
+  background:var(--sp-dark-surface) !important;
+  background-color:var(--sp-dark-surface) !important;
+  border-color:var(--sp-dark-border) !important;
+  color:var(--sp-dark-text) !important;
 }
 html.dark #sidebarNav .redesign-section-submenu .redesign-index-link:hover,
 html.dark #redesignMobileMenu .redesign-index-link:hover {
-  background:#38232B !important;
-  border-color:#71404A !important;
+  background:var(--sp-dark-accent-soft) !important;
+  border-color:var(--sp-dark-secondary) !important;
   color:#FFFFFF !important;
 }
 
-/* The burgundy panel is an ancestor of the grammar cards; make the actual
+/* The themed panel is an ancestor of the grammar cards; make the actual
    wrapper transparent while preserving each grammar card's own surface. */
 #contentViewport .space-y-6:has(.grammar-rule-card) {
   background:transparent !important;
@@ -344,4 +344,29 @@ html.dark #redesignMobileMenu .redesign-index-link:hover {
   background:transparent !important;
   background-color:transparent !important;
   background-image:none !important;
+}
+
+
+/* Final theme authority for the mobile navigation; avoid legacy burgundy surfaces. */
+html.dark #redesignMobileMenu,
+html.dark #redesignMobileMenu .redesign-section-submenu,
+html.dark #redesignMobileMenu .redesign-chapter-group,
+html.dark #redesignMobileMenu .redesign-exam-link {
+  background: var(--sp-dark-surface) !important;
+  background-color: var(--sp-dark-surface) !important;
+  border-color: var(--sp-dark-border) !important;
+  color: var(--sp-dark-text) !important;
+}
+html.dark #redesignMobileMenu .redesign-index-link,
+html.dark #redesignMobileMenu .redesign-index-link-title,
+html.dark #redesignMobileMenu .redesign-nav-btn {
+  background-color: transparent !important;
+  color: var(--sp-dark-text) !important;
+}
+html.dark #redesignMobileMenu .redesign-index-link:hover,
+html.dark #redesignMobileMenu .redesign-nav-btn:hover,
+html.dark #redesignMobileMenu .redesign-nav-btn.is-active {
+  background: var(--sp-dark-accent-soft) !important;
+  border-color: var(--sp-dark-secondary) !important;
+  color: var(--sp-dark-text) !important;
 }
