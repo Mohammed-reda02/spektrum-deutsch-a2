@@ -497,7 +497,7 @@
       }
     </style>
     <!-- TOP HEADER BAR -->
-      <link rel="stylesheet" href="assets/spektrum-redesign.css?v=20261210-a2-quiz-shape-3" />
+      <link rel="stylesheet" href="assets/spektrum-redesign.css?v=20261210-skeleton-cards-a2" />
       <link rel="stylesheet" href="assets/a2-motion-fixes.css?v=20261210-progress-complete-1" />
   </head>
 
@@ -8742,6 +8742,21 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         } finally { publicContentLoading = false; }
       }
 
+      function renderContentSkeleton() {
+        const viewport = document.getElementById("contentViewport");
+        if (!viewport) return;
+        const cards = Array.from({ length: 6 }, () => `
+          <article class="sp-skeleton-card" aria-hidden="true">
+            <div class="sp-skeleton-card-top"><span class="sp-skeleton-dot"></span><span class="sp-skeleton-line is-short"></span></div>
+            <div class="sp-skeleton-card-lines"><span class="sp-skeleton-line is-title"></span><span class="sp-skeleton-line is-long"></span><span class="sp-skeleton-line is-medium"></span></div>
+          </article>`).join("");
+        viewport.innerHTML = `
+          <section class="sp-loading-skeleton" aria-label="Loading content" aria-busy="true">
+            <div class="sp-skeleton-hero"><span class="sp-skeleton-line is-short"></span><span class="sp-skeleton-line is-title"></span><span class="sp-skeleton-line is-long"></span></div>
+            <div class="sp-skeleton-grid">${cards}</div>
+          </section>`;
+      }
+
       function renderPublicAuthGate(state = "SIGNED_OUT") {
         const sidebar = document.getElementById("sidebarNav");
         const search = document.getElementById("globalSearchInput");
@@ -8749,7 +8764,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         if (search && search.parentElement) search.parentElement.style.display = "";
         const viewport = document.getElementById("contentViewport");
         if (!viewport) return;
-        viewport.innerHTML = '<div class="p-8 text-center font-bold text-slate-500">جاري تحميل محتوى الموقع...</div>';
+        renderContentSkeleton();
         loadPublicVisitorContent().then(() => {
           if (window.SPEKTRUM_AUTH_STATE === "AUTHENTICATED" || !publicContentLoaded) return;
           showWelcomePromptOnce();
@@ -8850,8 +8865,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         const search = document.getElementById("globalSearchInput");
         if (sidebar) sidebar.style.display = "";
         if (search && search.parentElement) search.parentElement.style.display = "";
-        document.getElementById("contentViewport").innerHTML =
-          '<div class="p-10 text-center font-bold text-slate-500">جاري تحميل الدروس والأسئلة...</div>';
+        renderContentSkeleton();
 
         try {
           const hasCache = hydrateFromCache();
