@@ -4788,7 +4788,24 @@ function normalizeMixedDirectionSubtree(root) {
         }
         quizFilterWrongOnly = false;
       }
-            function getExamAttemptLists() {
+            function renderExamAttemptsChart(lists, keys) {
+        const width=1000,height=360,left=58,right=28,top=26,bottom=76,plotWidth=width-left-right,plotHeight=height-top-bottom;
+        const xFor=(i)=>left+(keys.length<=1?plotWidth/2:i*plotWidth/(keys.length-1));
+        const yFor=(v)=>top+plotHeight-(Math.max(0,Math.min(100,Number(v)||0))/100)*plotHeight;
+        const points=[];
+        keys.forEach((key,gi)=>{
+          const list=[...(lists[key]||[])].sort((a,b)=>Number(a.finishedAt||a.startedAt||0)-Number(b.finishedAt||b.startedAt||0));
+          const spread=Math.min(12,76/Math.max(1,list.length-1));
+          list.forEach((a,i)=>points.push({key,a,x:xFor(gi)+(i-(list.length-1)/2)*spread,y:yFor(a.percent)}));
+        });
+        const chronological=[...points].sort((a,b)=>Number(a.a.finishedAt||a.a.startedAt||0)-Number(b.a.finishedAt||b.a.startedAt||0));
+        const grid=[0,25,50,75,100].map(v=>{const y=yFor(v);return '<line x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'" stroke="currentColor" opacity=".13" stroke-dasharray="4 6"/><text x="'+(left-12)+'" y="'+(y+4)+'" text-anchor="end" font-size="13" fill="currentColor" opacity=".7">'+v+'%</text>';}).join("");
+        const line=chronological.length>1?'<polyline points="'+chronological.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(" ")+'" fill="none" stroke="var(--sp-secondary,#3ba7f2)" stroke-width="2.5" opacity=".38" stroke-linecap="round" stroke-linejoin="round"/>':"";
+        const dots=chronological.map(p=>{const a=p.a,d=new Date(a.finishedAt||a.startedAt),tip=d.toLocaleString()+" • "+a.percent+"% • "+a.correct+"/"+a.total;return '<circle class="exam-chart-point" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="7" fill="var(--sp-primary,#0b3d91)" stroke="var(--sp-surface,#fff)" stroke-width="3" tabindex="0" role="button" aria-label="'+escapeA2Attr(tip)+'" onclick="showExamAttemptDetails(\''+escapeA2Attr(p.key)+'\',\''+escapeA2Attr(a.id)+'\')"><title>'+escapeA2Html(tip)+'</title></circle>';}).join("");
+        const labels=keys.map((key,i)=>{const label=bookData.find(ch=>String(ch.id)===String(key))?.code||(key.startsWith("MODEL_")?"M"+key.split("_")[1]:key==="ALL"?"ALL":key);return '<text x="'+xFor(i)+'" y="'+(height-34)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+escapeA2Html(label)+'</text>';}).join("");
+        return '<section class="exam-chart-wrap rounded-xl border border-slate-200 dark:border-slate-700 p-3 sm:p-4 space-y-2"><div class="flex flex-wrap justify-between gap-2"><strong class="text-sm">Prüfungsverlauf</strong><span class="text-xs text-slate-500">Jeder Punkt steht für einen Versuch • Anklicken für die Korrektur</span></div>'+(points.length?'<div class="w-full overflow-x-auto"><svg class="exam-attempts-chart" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="Ergebnisse aller Versuche">'+grid+line+dots+labels+'</svg></div><div class="text-xs text-slate-500">Vertikal: Ergebnis von 0 bis 100% • Horizontal: Lektionen und Tests</div>':'<p class="text-center text-sm text-slate-500 py-8">Das Diagramm erscheint nach dem ersten abgeschlossenen Test.</p>')+'</section>';
+      }
+      function getExamAttemptLists() {
         const rawAttempts = examRead(EXAM_ATTEMPTS_KEY);
         const all = rawAttempts && typeof rawAttempts === "object" && !Array.isArray(rawAttempts) ? rawAttempts : {};
         const keys = [...bookData.map((chapter) => String(chapter.id)), "MODEL_1", "MODEL_2", "MODEL_3", "MODEL_4", "MODEL_5", "ALL"];
