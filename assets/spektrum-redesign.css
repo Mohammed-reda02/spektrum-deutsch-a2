@@ -134,7 +134,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
 @media (max-width:767px) {
   header.no-print button[onclick="toggleDarkMode()"] { display:none !important; }
   #sidebarNav, #sidebarBackdrop { display:none !important; }
-  #desktopSidebarToggle { display:none !important; }
+  
   header.no-print > div { padding:10px 14px !important; }
   #globalSearchContainer { max-width:none !important; order:3; flex-basis:100%; margin:0 !important; }
   #visitCounterBadge { display:none !important; }
@@ -175,7 +175,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
   #contentViewport { padding-bottom:12px; }
 }
 @media (min-width:768px) {
-  #redesignMobileDock, #redesignMobileMenu { display:none !important; }
+  
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
@@ -521,17 +521,13 @@ body { background:#FFFFFF !important; color:#171717 !important; }
 #contentViewport .text-brand-800 { color:#8F2630; }
 
 /* Dark mode stays genuinely dark, with the original wine/red accents. */
-.dark body { background:#101010 !important; color:#F5F5F5 !important; }
-.dark header.no-print { background:#171012 !important; border-color:#492027 !important; }
+
+
 .dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:#351016 !important; }
-.dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter {
-  background:#181818 !important; border-color:#333333 !important;
-}
+
 .dark .redesign-nav-btn { color:#F0F0F0 !important; }
 .dark .redesign-nav-btn i { color:#FF806A !important; }
-.dark .redesign-nav-btn:hover, .dark .redesign-nav-btn.is-active {
-  background:#3A171D !important; color:#FFFFFF !important; border-color:#64232D !important;
-}
+
 .dark .redesign-index-link { color:#F0F0F0 !important; }
 .dark .redesign-index-link:hover,
 .dark .redesign-chapter-title { background:#3A171D !important; color:#FFFFFF !important; border-color:#64232D !important; }
@@ -706,8 +702,7 @@ header.no-print {
   color:#FFFFFF !important;
   box-shadow:0 3px 9px rgba(53,16,22,.12);
 }
-#redesignSidebarNav .redesign-chapter-title *,
-#redesignMobileMenu .redesign-chapter-title * { color:#FFFFFF !important; }
+
 #redesignSidebarNav .redesign-chapter-title:hover,
 #redesignMobileMenu .redesign-chapter-title:hover {
   background:var(--sp-crimson) !important;
@@ -1321,7 +1316,7 @@ header #themeIcon { color:#FCD34D !important; }
 }
 #contentViewport .grammar-rule-card .sb-tok-1 { color: #8F4338 !important; font-weight: 800; }
 #contentViewport .grammar-rule-card .sb-tok-2 { color: #0F766E !important; font-weight: 800; }
-#contentViewport .grammar-rule-card .sb-tok-3 { color: #2563EB !important; font-weight: 800; }
+
 #contentViewport .grammar-rule-card .sb-tok-4 { color: #7C3AED !important; font-weight: 800; }
 .dark #contentViewport .grammar-rule-card .grammar-rule-title-ar,
 .dark #contentViewport .grammar-rule-card .text-brand-800 { color: #FBBF24 !important; }
@@ -1332,7 +1327,7 @@ header #themeIcon { color:#FCD34D !important; }
 .dark #contentViewport .grammar-rule-card .text-teal-800 { color: #5EEAD4 !important; }
 .dark #contentViewport .grammar-rule-card .sb-tok-1 { color: #FDBA74 !important; }
 .dark #contentViewport .grammar-rule-card .sb-tok-2 { color: #5EEAD4 !important; }
-.dark #contentViewport .grammar-rule-card .sb-tok-3 { color: #93C5FD !important; }
+
 .dark #contentViewport .grammar-rule-card .sb-tok-4 { color: #C4B5FD !important; }
 
 
@@ -1440,7 +1435,7 @@ header.no-print #siteBadge {
 
 /* Mobile dock v2: seven icon-only destinations, with Home centered. */
 @media (max-width:767px) {
-  header.no-print { position:relative !important; }
+  
   header.no-print button:has(#themeIcon) {
     position:absolute !important;
     left:50% !important;
@@ -1702,7 +1697,7 @@ header.no-print #themeIcon { color:#FFFFFF !important; }
   border-color:var(--sp-dark-border) !important;
   color:var(--sp-dark-secondary) !important;
 }
-.dark .redesign-section-submenu { border-left-color:var(--sp-dark-secondary) !important; }
+
 .dark .redesign-index-link,
 .dark .redesign-index-link-meta,
 .dark .redesign-index-empty { color:var(--sp-dark-text) !important; }
@@ -5466,10 +5461,7 @@ html.dark #contentViewport > .space-y-6 {
   #printContent .mixed-content, #contentViewport .mixed-content,
   #printContent .ar-text, #contentViewport .ar-text,
   #printContent .de-text, #contentViewport .de-text { font-size:9pt !important; }
-  #printContent table, #contentViewport table {
-    width:100% !important; max-width:100% !important;
-    table-layout:fixed !important; border-collapse:collapse !important;
-  }
+  
   #printContent table th, #printContent table td,
   #contentViewport table th, #contentViewport table td {
     box-sizing:border-box !important; min-width:0 !important;
@@ -5988,23 +5980,7 @@ html:is(.dark,[data-theme="dark"]) #contentViewport button[onclick^="answerQuizQ
 }
 
 /* Highlighted German verbs/terms inside the small grammar explanation panel. */
-#contentViewport .grammatikregel-box b,
-#contentViewport .grammatikregel-box strong,
-#contentViewport .grammatikregel-box em,
-#contentViewport .grammatikregel-box mark,
-#contentViewport .grammatikregel-box code,
-#printContent .grammatikregel-box b,
-#printContent .grammatikregel-box strong,
-#printContent .grammatikregel-box em,
-#printContent .grammatikregel-box mark,
-#printContent .grammatikregel-box code,
-#singleChapterPrintRoot .grammatikregel-box b,
-#singleChapterPrintRoot .grammatikregel-box strong,
-#singleChapterPrintRoot .grammatikregel-box em,
-#singleChapterPrintRoot .grammatikregel-box mark,
-#singleChapterPrintRoot .grammatikregel-box code {
-  font-family:"ADLaM Display","Inter",sans-serif !important;
-}
+
 
 /* Ensure clear breathing room between adjacent Arabic and German inline runs. */
 #contentViewport .mixed-content bdi.mixed-ltr,
@@ -6095,14 +6071,7 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-title-a
 /* Precise Grammatikregel typography:
    ordinary German explanation and heading/icon keep Inter;
    only emphasized German forms/examples use ADLaM Display. */
-#contentViewport .grammatikregel-box,
-#printContent .grammatikregel-box,
-#singleChapterPrintRoot .grammatikregel-box,
-#contentViewport .grammatikregel-box > span,
-#printContent .grammatikregel-box > span,
-#singleChapterPrintRoot .grammatikregel-box > span {
-  font-family:"Inter","Plus Jakarta Sans","Segoe UI",Arial,sans-serif !important;
-}
+
 #contentViewport .grammatikregel-box b,
 #contentViewport .grammatikregel-box strong,
 #contentViewport .grammatikregel-box em,
@@ -6121,11 +6090,7 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-title-a
   font-family:"ADLaM Display","Inter",sans-serif !important;
 }
 /* The Font Awesome information icon must retain its icon font. */
-#contentViewport .grammatikregel-box > span i,
-#printContent .grammatikregel-box > span i,
-#singleChapterPrintRoot .grammatikregel-box > span i {
-  font-family:"Font Awesome 6 Free" !important;
-}
+
 
 /* LTR runs in ordinary Grammatikregel prose stay Inter; marked examples stay ADLaM. */
 #contentViewport .grammatikregel-box bdi.mixed-ltr,
@@ -6206,3 +6171,301 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-title-a
   font-family:"Font Awesome 6 Free" !important;
 }
 
+
+/* Final quiz-feedback override (a2): target the actual option data attribute and semantic result classes. */
+#contentViewport button[data-quiz-option] {
+  background:#FBF6F5 !important;
+  color:#5B342F !important;
+  border-color:#E8D5D1 !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+}
+#contentViewport button[data-quiz-option]:not(:disabled):hover {
+  filter:brightness(.97);
+}
+#contentViewport button[data-quiz-option] .quiz-option-icon,
+#contentViewport button[data-quiz-option] span:first-child {
+  background:#F5E6E3 !important;
+  color:#8F4338 !important;
+}
+#contentViewport button[data-quiz-option].quiz-option-correct {
+  background:#E8F5EC !important;
+  color:#176B3A !important;
+  border-color:#79C995 !important;
+  box-shadow:inset 0 0 0 1px rgba(16,185,129,.08) !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+#contentViewport button[data-quiz-option].quiz-option-wrong {
+  background:#FCE9E8 !important;
+  color:#A83232 !important;
+  border-color:#E6A09A !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+#contentViewport button[data-quiz-option].quiz-option-muted {
+  background:#F3F0EF !important;
+  color:#9B8580 !important;
+  border-color:#E8DEDA !important;
+  opacity:.78 !important;
+  filter:none !important;
+}
+#contentViewport button[data-quiz-option].quiz-option-correct .quiz-option-icon,
+#contentViewport button[data-quiz-option].quiz-option-correct span:first-child {
+  background:#CDEBD7 !important;
+  color:#176B3A !important;
+}
+#contentViewport button[data-quiz-option].quiz-option-wrong .quiz-option-icon,
+#contentViewport button[data-quiz-option].quiz-option-wrong span:first-child {
+  background:#F7D1CE !important;
+  color:#A83232 !important;
+}
+#contentViewport .quiz-answer-feedback.quiz-feedback-correct {
+  color:#176B3A !important;
+  background:#E8F5EC !important;
+  border:1px solid #79C995 !important;
+  border-radius:12px;
+  padding:10px 12px;
+}
+#contentViewport .quiz-answer-feedback.quiz-feedback-wrong {
+  color:#A83232 !important;
+  background:#FCE9E8 !important;
+  border:1px solid #E6A09A !important;
+  border-radius:12px;
+  padding:10px 12px;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option] {
+  background:#302321 !important;
+  color:#F5E9E6 !important;
+  border-color:#59413D !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option] .quiz-option-icon,
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option] span:first-child {
+  background:#49302C !important;
+  color:#F0C9C1 !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-correct {
+  background:#1D402D !important;
+  color:#C2F0D0 !important;
+  border-color:#4E9E6B !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-wrong {
+  background:#48292B !important;
+  color:#FFD0CC !important;
+  border-color:#B96767 !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-muted {
+  background:#292729 !important;
+  color:#A99A97 !important;
+  border-color:#514543 !important;
+  opacity:.78 !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-correct .quiz-option-icon,
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-correct span:first-child {
+  background:#28583D !important;
+  color:#C2F0D0 !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-wrong .quiz-option-icon,
+html:is(.dark,[data-theme="dark"]) #contentViewport button[data-quiz-option].quiz-option-wrong span:first-child {
+  background:#633638 !important;
+  color:#FFD0CC !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport .quiz-answer-feedback.quiz-feedback-correct {
+  color:#C2F0D0 !important;
+  background:#1D402D !important;
+  border-color:#4E9E6B !important;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport .quiz-answer-feedback.quiz-feedback-wrong {
+  color:#FFD0CC !important;
+  background:#48292B !important;
+  border-color:#B96767 !important;
+}
+
+
+/* Grammar emphasis colors matched to the A2 theme. */
+#contentViewport .grammatikregel-box .grammar-de-example,
+#printContent .grammatikregel-box .grammar-de-example,
+#singleChapterPrintRoot .grammatikregel-box .grammar-de-example,
+#contentViewport .grammar-rule-card .de-text strong,
+#contentViewport .grammar-rule-card .de-text mark,
+#printContent .grammar-rule-card .de-text strong,
+#printContent .grammar-rule-card .de-text mark,
+#singleChapterPrintRoot .grammar-rule-card .de-text strong,
+#singleChapterPrintRoot .grammar-rule-card .de-text mark {
+  color:#8F4338 !important;
+  background:#F5E6E3 !important;
+  border:1px solid #D9A9A0 !important;
+  border-radius:.38em;
+  padding:.04em .22em;
+  font-weight:800 !important;
+  text-decoration:none !important;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+html:is(.dark,[data-theme="dark"]) #contentViewport .grammatikregel-box .grammar-de-example,
+html:is(.dark,[data-theme="dark"]) #printContent .grammatikregel-box .grammar-de-example,
+html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammatikregel-box .grammar-de-example,
+html:is(.dark,[data-theme="dark"]) #contentViewport .grammar-rule-card .de-text strong,
+html:is(.dark,[data-theme="dark"]) #contentViewport .grammar-rule-card .de-text mark,
+html:is(.dark,[data-theme="dark"]) #printContent .grammar-rule-card .de-text strong,
+html:is(.dark,[data-theme="dark"]) #printContent .grammar-rule-card .de-text mark,
+html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .de-text strong,
+html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .de-text mark {
+  color:#F2C9C1 !important;
+  background:#432923 !important;
+  border-color:#A85548 !important;
+}
+
+/* Shared quiz option geometry — preserve A2+ as the visual reference. */
+#contentViewport button[data-quiz-option] {
+  min-height:54px !important;
+  padding:12px 14px !important;
+  border-width:1.5px !important;
+  border-style:solid !important;
+  border-radius:14px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  width:100% !important;
+  text-align:start !important;
+  line-height:1.4 !important;
+  font-weight:600 !important;
+  box-shadow:none !important;
+}
+#contentViewport button[data-quiz-option] .quiz-option-icon,
+#contentViewport button[data-quiz-option] span:first-child {
+  width:28px !important;
+  height:28px !important;
+  min-width:28px !important;
+  border-radius:9px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-shrink:0 !important;
+}
+
+
+/* Skeleton loading cards replace plain loading text while remote JSON is fetched. */
+.sp-loading-skeleton { display:grid;gap:18px;width:100%;padding:clamp(12px,2vw,24px); }
+.sp-skeleton-hero,.sp-skeleton-card { position:relative;overflow:hidden;border:1px solid var(--sp-border);background:var(--sp-surface);border-radius:20px;padding:20px; }
+.sp-skeleton-hero { min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:14px; }
+.sp-skeleton-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px; }
+.sp-skeleton-card { min-height:142px;display:flex;flex-direction:column;justify-content:space-between;gap:18px; }
+.sp-skeleton-line,.sp-skeleton-dot { position:relative;overflow:hidden;display:block;background:var(--sp-border);opacity:.72;border-radius:999px; }
+.sp-skeleton-line::after,.sp-skeleton-dot::after { content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);animation:sp-skeleton-shimmer 1.35s ease-in-out infinite; }
+.sp-skeleton-line { height:11px; }.sp-skeleton-line.is-title { height:18px;width:42%; }.sp-skeleton-line.is-long { width:78%; }.sp-skeleton-line.is-medium { width:58%; }.sp-skeleton-line.is-short { width:32%; }
+.sp-skeleton-dot { width:38px;height:38px;border-radius:12px; }.sp-skeleton-card-top { display:flex;align-items:center;justify-content:space-between;gap:12px; }.sp-skeleton-card-lines { display:grid;gap:10px; }
+@keyframes sp-skeleton-shimmer { to { transform:translateX(100%); } }
+@media (prefers-reduced-motion:reduce) { .sp-skeleton-line::after,.sp-skeleton-dot::after { animation:none; } }
+
+
+/* Print colors: retain the same educational surfaces used in the live lesson. */
+@media print {
+  #contentViewport .grammar-rule-card .grammatikregel-box,
+  #printContent .grammar-rule-card .grammatikregel-box {
+    background: rgba(239, 246, 255, .7) !important;
+    background-color: rgba(239, 246, 255, .7) !important;
+    color: #1E293B !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #contentViewport .satzbau-card,
+  #printContent .satzbau-card {
+    background: #EEF2FA !important;
+    background-color: #EEF2FA !important;
+    border-color: #C8D3E6 !important;
+    color: #26364D !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #contentViewport .satzbau-card .satzbau-example-token,
+  #printContent .satzbau-card .satzbau-example-token {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .dark #contentViewport .grammar-rule-card .grammatikregel-box,
+  .dark #printContent .grammar-rule-card .grammatikregel-box {
+    background: rgba(15, 23, 42, .8) !important;
+    background-color: rgba(15, 23, 42, .8) !important;
+    color: #E2E8F0 !important;
+  }
+  .dark #contentViewport .satzbau-card,
+  .dark #printContent .satzbau-card {
+    background: #252E3D !important;
+    background-color: #252E3D !important;
+    border-color: #46566F !important;
+    color: #E6EDF8 !important;
+  }
+}
+
+/* B1 navigation: floating lesson/exam index panels beside their trigger. */
+#redesignSidebarNav .redesign-section-group { position:static !important; }
+#redesignSidebarNav .redesign-section-submenu {
+  position:fixed !important;
+  z-index:1200 !important;
+  left:var(--submenu-left, 280px) !important;
+  top:var(--submenu-top, 100px) !important;
+  width:var(--submenu-width, 320px) !important;
+  max-height:min(72vh,620px) !important;
+  margin:0 !important;
+  padding:12px !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  border:1px solid var(--sp-border) !important;
+  border-radius:18px !important;
+  background:var(--sp-surface) !important;
+  box-shadow:0 18px 48px rgba(35,18,22,.22) !important;
+  opacity:0;
+  transform:translateX(-8px) scale(.985);
+  transform-origin:left top;
+  transition:opacity .2s ease,transform .24s cubic-bezier(.22,.8,.25,1) !important;
+}
+#redesignSidebarNav .redesign-section-submenu.is-open {
+  opacity:1;
+  transform:translateX(0) scale(1);
+}
+#redesignSidebarNav .redesign-section-submenu[hidden] { display:none !important; }
+#redesignSidebarNav .redesign-section-row .redesign-section-main,
+#redesignSidebarNav .redesign-section-row .redesign-section-main:hover,
+#redesignSidebarNav .redesign-section-row .redesign-section-main[aria-expanded="true"] {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+#redesignSidebarNav .redesign-section-row .redesign-nav-arrow {
+  border-radius:12px !important;
+}
+#redesignSidebarNav .redesign-section-row .redesign-nav-arrow i {
+  transform:rotate(-90deg);
+}
+#redesignSidebarNav .redesign-section-row .redesign-nav-arrow[aria-expanded="true"] i {
+  transform:rotate(0deg);
+}
+@media (max-width:767px) {
+  #redesignSidebarNav .redesign-section-submenu {
+    left:12px !important;
+    top:auto !important;
+    bottom:84px !important;
+    width:calc(100vw - 24px) !important;
+    max-height:calc(100dvh - 120px) !important;
+    transform:translateY(8px) scale(.985);
+    transform-origin:center bottom;
+  }
+  #redesignSidebarNav .redesign-section-submenu.is-open {
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* Exam attempt chart inside the Testergebnisse banner. */
+.exam-attempts-chart { display:block; width:100%; min-width:760px; height:auto; overflow:visible; color:var(--sp-text); }
+.exam-chart-point { cursor:pointer; transition:r .14s ease,stroke-width .14s ease; }
+.exam-chart-point:hover,.exam-chart-point:focus-visible { r:10px; stroke-width:4px; outline:none; }
+.exam-chart-wrap { background:var(--sp-surface); color:var(--sp-text); }
+.dark .exam-chart-wrap { background:var(--sp-dark-surface); color:var(--sp-dark-text); }
+.dark .exam-chart-point { fill:var(--sp-dark-secondary,#3ba7f2); }
+.dark .exam-attempts-chart polyline { stroke:var(--sp-dark-secondary,#3ba7f2); }
