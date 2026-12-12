@@ -2783,8 +2783,8 @@ function normalizeMixedDirectionSubtree(root) {
       let currentExamAttempt = null;
       window.SPEKTRUM_EXAM_ACTIVE_STORAGE_KEY = EXAM_ACTIVE_KEY;
       window.SPEKTRUM_GET_EXAM_ATTEMPTS_STORAGE_KEY = examAttemptsStorageKey;
-       window.SPEKTRUM_GET_GUEST_EXAM_ATTEMPTS_KEY = () => EXAM_ATTEMPTS_KEY + "_GUEST";
-       window.SPEKTRUM_GET_LEGACY_EXAM_ATTEMPTS_KEY = () => EXAM_ATTEMPTS_KEY;
+      window.SPEKTRUM_GET_GUEST_EXAM_ATTEMPTS_KEY = () => EXAM_ATTEMPTS_KEY + "_GUEST";
+      window.SPEKTRUM_GET_LEGACY_EXAM_ATTEMPTS_KEY = () => EXAM_ATTEMPTS_KEY;
 
       function examAttemptsStorageKey() {
         const progressKey = String(window.SPEKTRUM_PROGRESS_STORAGE_KEY || "");
