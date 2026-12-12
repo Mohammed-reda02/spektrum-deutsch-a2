@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "SPEKTRUM DEUTSCH A2+",
+  "short_name": "Deutsch A2+",
+  "description": "Interaktives Deutsch-Lernprogramm mit Lektionen und Prüfungen.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./icon-pwa.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-12.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
