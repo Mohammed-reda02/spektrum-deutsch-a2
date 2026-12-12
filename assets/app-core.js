@@ -2782,8 +2782,15 @@ function normalizeMixedDirectionSubtree(root) {
       const EXAM_ATTEMPTS_KEY = SITE_CONFIG.ID + "_EXAM_ATTEMPTS_V1";
       let currentExamAttempt = null;
       window.SPEKTRUM_EXAM_ACTIVE_STORAGE_KEY = EXAM_ACTIVE_KEY;
-      window.SPEKTRUM_EXAM_ATTEMPTS_STORAGE_KEY = EXAM_ATTEMPTS_KEY;
+      window.SPEKTRUM_GET_EXAM_ATTEMPTS_STORAGE_KEY = examAttemptsStorageKey;
+       window.SPEKTRUM_GET_GUEST_EXAM_ATTEMPTS_KEY = () => EXAM_ATTEMPTS_KEY + "_GUEST";
+       window.SPEKTRUM_GET_LEGACY_EXAM_ATTEMPTS_KEY = () => EXAM_ATTEMPTS_KEY;
 
+      function examAttemptsStorageKey() {
+        const progressKey = String(window.SPEKTRUM_PROGRESS_STORAGE_KEY || "");
+        const userMatch = progressKey.match(/_STUDENT_PROGRESS_USER_(.+)$/);
+        return EXAM_ATTEMPTS_KEY + "_" + (userMatch ? userMatch[1] : "GUEST");
+      }
       function examRead(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
       function examLabel(key) {
         if (key === "ALL") return "Alle Fragen • كل الأسئلة";
@@ -2808,10 +2815,10 @@ function normalizeMixedDirectionSubtree(root) {
         if (window.SPEKTRUM_SAVE_ACTIVE_EXAM) window.SPEKTRUM_SAVE_ACTIVE_EXAM(all[selectedQuizChapter]).catch((error) => console.error("Active exam cloud save failed:", error));
       }
       function examArchive(attempt) {
-        const all = examRead(EXAM_ATTEMPTS_KEY), list = Array.isArray(all[attempt.examKey]) ? all[attempt.examKey] : [];
+        const all = examRead(examAttemptsStorageKey()), list = Array.isArray(all[attempt.examKey]) ? all[attempt.examKey] : [];
         if (!list.some((x) => x.id === attempt.id)) list.unshift(attempt);
         all[attempt.examKey] = list;
-        try { localStorage.setItem(EXAM_ATTEMPTS_KEY, JSON.stringify(all)); } catch(e) { console.error(e); }
+        try { localStorage.setItem(examAttemptsStorageKey(), JSON.stringify(all)); } catch(e) { console.error(e); }
         if (window.SPEKTRUM_SAVE_EXAM_ATTEMPT) window.SPEKTRUM_SAVE_EXAM_ATTEMPT(attempt).catch((error) => console.error("Exam attempt cloud save failed:", error));
       }
       function examFinish() {
@@ -2829,7 +2836,7 @@ function normalizeMixedDirectionSubtree(root) {
         if (saved && saved.questions && saved.questions.length === activeQuizQuestions.length) {
           userQuizAnswers = { ...(saved.answers || {}) }; currentExamAttempt = saved;
         } else {
-          const history = examRead(EXAM_ATTEMPTS_KEY), list = history[key] || [], latest = list[0];
+          const history = examRead(examAttemptsStorageKey()), list = history[key] || [], latest = list[0];
           if (latest && latest.questions && latest.questions.length === activeQuizQuestions.length) {
             userQuizAnswers = { ...(latest.answers || {}) }; currentExamAttempt = latest;
           } else {
@@ -2858,7 +2865,7 @@ function normalizeMixedDirectionSubtree(root) {
         return '<section class="exam-chart-wrap rounded-xl border border-slate-200 dark:border-slate-700 p-3 sm:p-4 space-y-2"><div class="flex flex-wrap justify-between gap-2"><strong class="text-sm">Prüfungsverlauf</strong><span class="text-xs text-slate-500">Jeder Punkt steht für einen Versuch • Anklicken für die Korrektur</span></div>'+(points.length?'<div class="w-full overflow-x-auto"><svg class="exam-attempts-chart" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="Ergebnisse aller Versuche">'+grid+line+dots+labels+'</svg></div><div class="text-xs text-slate-500">Vertikal: Ergebnis von 0 bis 100% • Horizontal: Lektionen und Tests</div>':'<p class="text-center text-sm text-slate-500 py-8">Das Diagramm erscheint nach dem ersten abgeschlossenen Test.</p>')+'</section>';
       }
       function getExamAttemptLists() {
-        const rawAttempts = examRead(EXAM_ATTEMPTS_KEY);
+        const rawAttempts = examRead(examAttemptsStorageKey());
         const all = rawAttempts && typeof rawAttempts === "object" && !Array.isArray(rawAttempts) ? rawAttempts : {};
         const keys = [...bookData.map((chapter) => String(chapter.id)), "MODEL_1", "MODEL_2", "MODEL_3", "MODEL_4", "MODEL_5", "ALL"];
         return Object.fromEntries(keys.map((key) => [key, Array.isArray(all[key]) ? all[key].filter((attempt) => attempt && typeof attempt === "object" && attempt.status !== "abandoned") : []]));
@@ -2868,7 +2875,7 @@ function normalizeMixedDirectionSubtree(root) {
         return renderExamAttemptsChart(lists, Object.keys(lists));
       }
       function showExamAttemptDetails(key,id) {
-        const list = examRead(EXAM_ATTEMPTS_KEY)[key] || [], a = list.find((x)=>x.id===id); if(!a) return;
+        const list = examRead(examAttemptsStorageKey())[key] || [], a = list.find((x)=>x.id===id); if(!a) return;
         const overlay = document.createElement("div"); overlay.id="examAttemptDetailsOverlay"; overlay.className="fixed inset-0 z-[10000] bg-slate-950/70 p-3 flex items-center justify-center";
         let html='<section class="w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 p-5"><div class="flex justify-between gap-2 mb-4"><h2 class="font-extrabold">تفاصيل المحاولة — '+a.percent+'%</h2><button onclick="document.getElementById(\'examAttemptDetailsOverlay\')?.remove()" class="px-3 py-2 bg-slate-200 rounded-lg">إغلاق ✕</button></div>';
         (a.questions||[]).forEach((q,i)=>{ const ans=a.answers&&a.answers[i], has=ans!==undefined, ok=has&&Number(ans)===Number(q.correct);
