@@ -2422,29 +2422,40 @@ function normalizeMixedDirectionSubtree(root) {
       function renderDialogueSpeakerText(rawText) {
         const source = String(rawText ?? "");
         const lines = source.split(/\r?\n/);
-        const parsed = lines.map((line) => {
-          const match = line.match(/^\s*([^:\n]{1,48}:)\s*(.*)$/);
-          return match ? { speaker: match[1], text: match[2] } : { speaker: "", text: line };
+        const speakerPattern = /^\s*(?:(?:Person\s+)?([AB]))(?:\s*\(([^)]*)\))?\s*:\s*(.*)$/i;
+        const names = { A: "Anna", B: "Peter" };
+
+        // Capture a real name or role once and keep it for every later A/B turn.
+        lines.forEach((line) => {
+          const match = line.match(speakerPattern);
+          if (!match || !match[2]) return;
+          const detail = match[2].trim();
+          if (/^[\p{L}][\p{L} .'-]{0,30}$/u.test(detail) &&
+              !/^person\s*[ab]$/i.test(detail)) {
+            names[match[1].toUpperCase()] = detail;
+          }
         });
-        const labeledCount = parsed.filter((line) => line.speaker).length;
-        if (labeledCount < 2) return escapeA2Html(source);
+
+        const parsed = lines.map((line) => {
+          const match = line.match(speakerPattern);
+          if (!match) return { speaker: "", text: line };
+          const key = match[1].toUpperCase();
+          return { speaker: names[key] + ":", text: match[3] };
+        });
+        if (parsed.filter((line) => line.speaker).length < 2) return escapeA2Html(source);
 
         const rows = [];
         parsed.forEach((line) => {
-          if (line.speaker) {
-            const rawSpeaker = line.speaker.trim();
-            const displaySpeaker = /^A:$/i.test(rawSpeaker) ? "Anna:" :
-              /^B:$/i.test(rawSpeaker) ? "Peter:" : line.speaker;
-            rows.push({ speaker: displaySpeaker, text: line.text });
-          } else if (rows.length && line.text.trim()) {
-            rows[rows.length - 1].text += (rows[rows.length - 1].text ? "\\n" : "") + line.text;
+          if (line.speaker) rows.push({ speaker: line.speaker, text: line.text });
+          else if (rows.length && line.text.trim()) {
+            rows[rows.length - 1].text += (rows[rows.length - 1].text ? "\n" : "") + line.text;
           } else if (!rows.length && line.text.trim()) {
             rows.push({ speaker: "", text: line.text });
           }
         });
 
         return rows.map((row) => row.speaker
-          ? '<div class="dialogue-speaker-row"><span class="dialogue-speaker-label font-extrabold text-amber-700 dark:text-amber-300" style="font-family: &quot;ADLaM Display&quot;, cursive;">' +
+          ? '<div class="dialogue-speaker-row"><span class="dialogue-speaker-label font-extrabold text-amber-700 dark:text-amber-300">' +
             escapeA2Html(row.speaker) +
             '</span><span class="dialogue-speaker-line">' + escapeA2Html(row.text) + '</span></div>'
           : '<div class="dialogue-speaker-plain">' + escapeA2Html(row.text) + '</div>'
