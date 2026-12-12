@@ -168,6 +168,22 @@
         localStorage.setItem(activeKey, JSON.stringify(activeMerged));
 
         const localAttempts = readObject(attemptsKey);
+        const guestAttemptsKey = typeof window.SPEKTRUM_GET_GUEST_EXAM_ATTEMPTS_KEY === "function" ? window.SPEKTRUM_GET_GUEST_EXAM_ATTEMPTS_KEY() : null;
+        const legacyAttemptsKey = typeof window.SPEKTRUM_GET_LEGACY_EXAM_ATTEMPTS_KEY === "function" ? window.SPEKTRUM_GET_LEGACY_EXAM_ATTEMPTS_KEY() : null;
+        for (const sourceKey of [guestAttemptsKey, legacyAttemptsKey]) {
+          if (!sourceKey || sourceKey === attemptsKey) continue;
+          const source = readObject(sourceKey);
+          for (const [examKey, list] of Object.entries(source)) {
+            if (!Array.isArray(localAttempts[examKey])) localAttempts[examKey] = [];
+            const ids = new Set(localAttempts[examKey].map((item) => String(item?.id)));
+            for (const item of (Array.isArray(list) ? list : [])) {
+              if (item?.id && !ids.has(String(item.id))) {
+                localAttempts[examKey].push(item);
+                ids.add(String(item.id));
+              }
+            }
+          }
+        }
         const cloudAttemptsSnap = await getDocs(collection(db, "users", user.uid, "examAttempts"));
         const attemptsById = new Map();
         cloudAttemptsSnap.forEach((entry) => {
