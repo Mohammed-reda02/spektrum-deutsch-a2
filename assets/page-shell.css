@@ -1316,17 +1316,12 @@ html, body { min-height: 100%; height: auto !important; overflow: visible !impor
 }
 
 
-/* Android edge-to-edge: keep the actual page canvas in the theme color
-   so the gesture-navigation inset does not expose the generic blue shell color. */
-html {
-  background-color: #4A1521 !important;
-}
+/* Android edge-to-edge: match both system-bar insets to the actual site header. */
+html,
 body {
-  background-color: #FBF9F5 !important;
+  background-color: #73332a !important;
 }
-.dark html {
-  background-color: #210D13 !important;
-}
-.dark body {
-  background-color: #140A0C !important;
+html.dark,
+html.dark body {
+  background-color: #020617 !important;
 }
