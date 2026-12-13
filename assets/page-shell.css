@@ -1316,10 +1316,17 @@ html, body { min-height: 100%; height: auto !important; overflow: visible !impor
 }
 
 
-/* Android edge-to-edge system areas follow this project's actual brand palette. */
+/* Android edge-to-edge: keep the actual page canvas in the theme color
+   so the gesture-navigation inset does not expose the generic blue shell color. */
 html {
-  background-color: var(--sp-primary, #4A1521) !important;
+  background-color: #4A1521 !important;
+}
+body {
+  background-color: #FBF9F5 !important;
 }
 .dark html {
-  background-color: var(--sp-dark-primary, #210D13) !important;
+  background-color: #210D13 !important;
+}
+.dark body {
+  background-color: #140A0C !important;
 }
