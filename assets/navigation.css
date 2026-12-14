@@ -272,16 +272,6 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-index-empty {
 }
 
 
-/* System-bar canvas follows the exact colors used by this project's header. */
-html,
-body {
-  background-color: var(--header-bg, #4A1521) !important;
-}
-html.dark,
-html.dark body {
-  background-color: var(--dark-header-bg, #210D13) !important;
-}
-
 
 /* System-bar canvas follows the exact colors used by this project's header. */
 html,
