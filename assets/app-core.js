@@ -3896,7 +3896,7 @@ function normalizeMixedDirectionSubtree(root) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${safeTitle}</title>
   ${headAssets}
-  ${isFullBookPrint ? '<script>window.PagedConfig = { auto: false };<\\/script><script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"><\\/script>' : ''}
+  ${isFullBookPrint ? '<script>window.PagedConfig = { auto: false };<\/script><script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"><\/script>' : ''}
 
 
 </head>
