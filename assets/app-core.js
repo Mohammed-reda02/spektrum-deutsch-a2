@@ -2445,6 +2445,9 @@ function normalizeMixedDirectionSubtree(root) {
         const distinctSpeakers = [...new Set(germanTurns.filter(Boolean).map((turn) => turn.key))];
         if (distinctSpeakers.length < 2) return escapeA2Html(source);
 
+        const speakerColors = new Map();
+        distinctSpeakers.forEach((key) => speakerColors.set(key, speakerColors.size % 8));
+
         const aliasNames = new Map();
         const isRole = (value) => /^(?:lehrerin|schülerin|lehrer|schüler|kellner(?:in)?|gast|verkäufer(?:in)?|patient(?:in)?|interviewer|teilnehmer(?:\s+\d+)?|sekretärin|anrufer|arzt|arzthelferin)$/i.test(String(value).trim());
         germanTurns.forEach((turn) => {
