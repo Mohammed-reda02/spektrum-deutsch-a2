@@ -739,3 +739,19 @@ html.dark #redesignMobileMenu .redesign-nav-btn.is-active {
   direction: ltr !important;
   unicode-bidi: isolate !important;
 }
+
+ 
+/* V5 quiz feedback: isolate the German result line and bilingual explanation runs. */
+.quiz-feedback-message {
+  display: block;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+.quiz-feedback-detail {
+  display: block;
+  margin-top: 4px;
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: normal;
+}

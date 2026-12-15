@@ -624,16 +624,20 @@
           setStatus("جاري المزامنة...");
           const snap = await getDoc(ref());
           const cloudData = snap.exists() ? snap.data() : {};
-          const localData = hasProgressData(userProgressData)
-            ? userProgressData
-            : guestProgressData;
+          // Reconcile both local stores before comparing with the cloud.
+          // A student may have signed out, continued as a visitor, then signed
+          // in again; preferring the account cache alone would hide that guest work.
+          const localData = hasProgressData(userProgressData) && hasProgressData(guestProgressData)
+            ? merge(userProgressData, guestProgressData)
+            : hasProgressData(userProgressData)
+              ? userProgressData
+              : guestProgressData;
           let merged;
           const localMeaningful = hasProgressData(localData);
           const cloudMeaningful = hasProgressData(cloudData);
-          // Compare only student progress fields. Firestore metadata such as
-          // privacyConsent/updatedAt must not trigger a false conflict on every reload.
+          // Ask the student to resolve any genuine divergence, regardless of
+          // which copy has the newer timestamp. Global Firestore metadata is excluded.
           const hasConflict = localMeaningful && cloudMeaningful &&
-            progressStamp(localData) >= progressStamp(cloudData) &&
             JSON.stringify(progressComparable(localData)) !== JSON.stringify(progressComparable(cloudData));
           if (hasConflict) {
             const choice = await chooseProgressSource(localData, cloudData);

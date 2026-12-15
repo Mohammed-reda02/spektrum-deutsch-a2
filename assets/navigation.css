@@ -84,7 +84,7 @@
   border-radius: 18px !important;
   background: var(--sp-surface, var(--bg-card)) !important;
   color: var(--sp-text, var(--text-main)) !important;
-  box-shadow: 0 18px 48px rgba(35, 18, 22, .22) !important;
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--sp-primary) 22%, transparent) !important;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -114,7 +114,7 @@
   padding: 9px !important;
   border: 1px solid var(--sp-border, var(--border-color)) !important;
   border-radius: 14px !important;
-  background: var(--sp-surface-raised, var(--bg-card)) !important;
+  background: var(--sp-surface-raised, var(--sp-surface)) !important;
   box-shadow: none !important;
 }
 
@@ -137,7 +137,7 @@
 
 .redesign-section-submenu .redesign-chapter-title,
 .redesign-section-submenu .redesign-chapter-title * {
-  color: var(--sp-text, var(--text-main)) !important;
+  color: #fff !important;
 }
 
 .redesign-section-submenu .redesign-chapter-metrics {
@@ -262,33 +262,4 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-index-empty {
   .redesign-section-submenu .redesign-exam-link {
     transition: none !important;
   }
-}
- 
-/* Keep the floating lesson/exam index above the page surface.
-   The submenu lives inside the sidebar, so its parent stacking layer
-   must also be raised while the submenu is open. */
-.redesign-section-submenu.is-open {
-  z-index: 10002 !important;
-}
-
-
-/* System-bar canvas follows the exact colors used by this project's header. */
-html,
-body {
-  background-color: var(--header-bg, #4A1521) !important;
-}
-html.dark,
-html.dark body {
-  background-color: var(--dark-header-bg, #210D13) !important;
-}
-
-
-/* System-bar canvas follows the exact colors used by this project's header. */
-html,
-body {
-  background-color: var(--header-bg, #4A1521) !important;
-}
-html.dark,
-html.dark body {
-  background-color: var(--dark-header-bg, #210D13) !important;
 }

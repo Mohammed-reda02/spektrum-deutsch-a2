@@ -298,26 +298,6 @@ body:has(#adminDropdownMenu:not(.hidden)) #sidebarAccountActions > *:not(#adminM
 #adminDropdownMenu { z-index: 10002 !important; }
 
 
-/* Softer warm-neutral palette: coordinated with the existing cocoa/wine brand. */
-
-body { background: #F4EFEA !important; color: #403331 !important; }
-#sidebarNav { background: #F8F4F0 !important; border-color: #E3D8D1 !important; }
-#sidebarAccountActions, #sidebarFooter { background: #F5EFEB !important; border-color: #E3D8D1 !important; }
-.redesign-nav-btn { color: #554542; }
-.redesign-nav-btn i { color: #8A5A5D; }
-.redesign-nav-btn:hover, .redesign-nav-btn.is-active { background: #EDE1DA; color: #3A2023; border-color: #DCC7BE; }
-.exam-index-card { background: #FAF7F3; border-color: #E5DAD2; color: #403331; }
-.exam-index-count { background: #EDE1DA; color: #56363A; }
-.dark body { background: #211719 !important; color: #F0E7E1 !important; }
-.dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter { background: #291D20 !important; border-color: #49363A !important; }
-.dark .redesign-nav-btn { color: #E9DDD7; }
-.dark .redesign-nav-btn i { color: #C98A7F; }
-.dark .redesign-nav-btn:hover, .dark .redesign-nav-btn.is-active { background: #493438; color: #FFF7F1; border-color: #65464A; }
-.dark #sidebarAccountActions #penAdminBtn { background: #493438 !important; color: #F1DFD7 !important; border-color: #65464A; }
-.dark .exam-index-card { background: #302528; border-color: #49363A; color: #F1E8E2; }
-.dark .exam-index-count { background: #493438; color: #F1DFD7; }
-
-
 /* Expandable lesson and exam indexes in desktop sidebar and mobile menu. */
 .redesign-section-group { display:flex; flex-direction:column; gap:3px; }
 .redesign-section-row { display:flex; align-items:center; gap:4px; }
@@ -6402,70 +6382,3 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .d
     color: #E6EDF8 !important;
   }
 }
-
-/* B1 navigation: floating lesson/exam index panels beside their trigger. */
-#redesignSidebarNav .redesign-section-group { position:static !important; }
-#redesignSidebarNav .redesign-section-submenu {
-  position:fixed !important;
-  z-index:1200 !important;
-  left:var(--submenu-left, 280px) !important;
-  top:var(--submenu-top, 100px) !important;
-  width:var(--submenu-width, 320px) !important;
-  max-height:min(72vh,620px) !important;
-  margin:0 !important;
-  padding:12px !important;
-  overflow-x:hidden !important;
-  overflow-y:auto !important;
-  border:1px solid var(--sp-border) !important;
-  border-radius:18px !important;
-  background:var(--sp-surface) !important;
-  box-shadow:0 18px 48px rgba(35,18,22,.22) !important;
-  opacity:0;
-  transform:translateX(-8px) scale(.985);
-  transform-origin:left top;
-  transition:opacity .2s ease,transform .24s cubic-bezier(.22,.8,.25,1) !important;
-}
-#redesignSidebarNav .redesign-section-submenu.is-open {
-  opacity:1;
-  transform:translateX(0) scale(1);
-}
-#redesignSidebarNav .redesign-section-submenu[hidden] { display:none !important; }
-#redesignSidebarNav .redesign-section-row .redesign-section-main,
-#redesignSidebarNav .redesign-section-row .redesign-section-main:hover,
-#redesignSidebarNav .redesign-section-row .redesign-section-main[aria-expanded="true"] {
-  background:transparent !important;
-  border-color:transparent !important;
-  box-shadow:none !important;
-}
-#redesignSidebarNav .redesign-section-row .redesign-nav-arrow {
-  border-radius:12px !important;
-}
-#redesignSidebarNav .redesign-section-row .redesign-nav-arrow i {
-  transform:rotate(-90deg);
-}
-#redesignSidebarNav .redesign-section-row .redesign-nav-arrow[aria-expanded="true"] i {
-  transform:rotate(0deg);
-}
-@media (max-width:767px) {
-  #redesignSidebarNav .redesign-section-submenu {
-    left:12px !important;
-    top:auto !important;
-    bottom:84px !important;
-    width:calc(100vw - 24px) !important;
-    max-height:calc(100dvh - 120px) !important;
-    transform:translateY(8px) scale(.985);
-    transform-origin:center bottom;
-  }
-  #redesignSidebarNav .redesign-section-submenu.is-open {
-    transform:translateY(0) scale(1);
-  }
-}
-
-/* Exam attempt chart inside the Testergebnisse banner. */
-.exam-attempts-chart { display:block; width:100%; min-width:760px; height:auto; overflow:visible; color:var(--sp-text); }
-.exam-chart-point { cursor:pointer; transition:r .14s ease,stroke-width .14s ease; }
-.exam-chart-point:hover,.exam-chart-point:focus-visible { r:10px; stroke-width:4px; outline:none; }
-.exam-chart-wrap { background:var(--sp-surface); color:var(--sp-text); }
-.dark .exam-chart-wrap { background:var(--sp-dark-surface); color:var(--sp-dark-text); }
-.dark .exam-chart-point { fill:var(--sp-dark-secondary,#3ba7f2); }
-.dark .exam-attempts-chart polyline { stroke:var(--sp-dark-secondary,#3ba7f2); }
