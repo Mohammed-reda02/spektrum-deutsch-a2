@@ -3901,7 +3901,8 @@ function normalizeMixedDirectionSubtree(root) {
           const coverPrimary = getComputedStyle(coverThemeHeader || document.body).backgroundColor;
           const coverAccent = getComputedStyle(coverThemeBadge || document.body).backgroundColor;
           const coverLight = getComputedStyle(coverThemeLogo || document.body).backgroundColor;
-          const coverMarkup = `<section class="print-book-cover" style="--print-cover-primary:${coverPrimary};--print-cover-accent:${coverAccent};--print-cover-light:${coverLight}"><div class="print-book-cover-orbit"></div><div class="print-book-cover-content"><div class="print-book-cover-mark">SPEKTRUM <span>DEUTSCH</span></div><div class="print-book-cover-level">${escapeA2Html(level)}</div><div class="print-book-cover-rule"></div><h1>${escapeA2Html(siteTitle)}</h1><p>Grammatik · Wortschatz · Kommunikation</p><div class="print-book-cover-bottom">Lernen. Verstehen. Anwenden.</div></div></section>`;
+          const coverImageUrl = new URL("SPEKTRUM DEUTSCH A2+ v2.jpeg", window.location.href).href;
+          const coverMarkup = `<section class="print-book-cover"><img class="print-book-cover-image" src="${coverImageUrl}" alt="${escapeA2Html(siteTitle)}"></section>`;
           const indexMarkup = `<section class="print-book-index"><div class="print-book-index-brand">SPEKTRUM DEUTSCH <span>${escapeA2Html(level)}</span></div><h1>Inhaltsverzeichnis</h1><p class="print-book-index-subtitle">Kapitelübersicht</p><ol>${tocRows}</ol><div class="print-book-index-footer">Deutsch lernen – Schritt für Schritt</div></section>`;
           printMarkup = coverMarkup + indexMarkup + printMarkup;
         }
