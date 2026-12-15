@@ -624,9 +624,14 @@
           setStatus("جاري المزامنة...");
           const snap = await getDoc(ref());
           const cloudData = snap.exists() ? snap.data() : {};
-          const localData = hasProgressData(userProgressData)
-            ? userProgressData
-            : guestProgressData;
+          // Reconcile both local stores before comparing with the cloud.
+          // A student may have signed out, continued as a visitor, then signed
+          // in again; preferring the account cache alone would hide that guest work.
+          const localData = hasProgressData(userProgressData) && hasProgressData(guestProgressData)
+            ? merge(userProgressData, guestProgressData)
+            : hasProgressData(userProgressData)
+              ? userProgressData
+              : guestProgressData;
           let merged;
           const localMeaningful = hasProgressData(localData);
           const cloudMeaningful = hasProgressData(cloudData);
