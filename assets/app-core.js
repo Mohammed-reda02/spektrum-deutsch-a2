@@ -2535,7 +2535,7 @@ function normalizeMixedDirectionSubtree(root) {
             escapeA2Html(shownLabel + ":") +
             '</span><span dir="' + direction + '" class="dialogue-speaker-line">' + escapeA2Html(turn.text) + '</span></div>';
         }).join("");
-        return '<div class="dialogue-speaker-transcript">' + renderedLines + '</div>';
+        return '<div class="dialogue-speaker-transcript" dir="' + (isArabic ? "rtl" : "ltr") + '">' + renderedLines + '</div>';
       }
 
       function renderDialoguesView() {
