@@ -3022,15 +3022,10 @@ function normalizeMixedDirectionSubtree(root) {
         if (explanation) {
           const detail = document.createElement("p");
           detail.className = "quiz-feedback-detail";
-          detail.dir = "auto";
-          detail.style.unicodeBidi = "plaintext";
-          const runs = String(explanation).match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+|[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g) || [];
-          runs.forEach((run) => {
-            const part = document.createElement("bdi");
-            part.dir = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(run) ? "rtl" : "ltr";
-            part.textContent = run;
-            detail.appendChild(part);
-          });
+          detail.dir = "rtl";
+          detail.style.direction = "rtl";
+          detail.style.textAlign = "right";
+          detail.textContent = String(explanation);
           feedback.appendChild(detail);
         }
         const options = card.querySelector(".grid.grid-cols-1");
