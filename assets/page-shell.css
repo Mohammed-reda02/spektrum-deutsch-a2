@@ -1301,3 +1301,7 @@ html, body { min-height: 100%; height: auto !important; overflow: visible !impor
 }
 
 
+
+
+/* Use the existing project cover artwork in the print document. */
+.print-book-cover-image { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
