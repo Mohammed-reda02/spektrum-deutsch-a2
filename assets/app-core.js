@@ -3931,7 +3931,6 @@ function normalizeMixedDirectionSubtree(root) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${safeTitle}</title>
   ${headAssets}
-  ${isFullBookPrint ? '<script>window.PagedConfig = { auto: false };<\/script><script defer src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"><\/script>' : ''}
 
 
 </head>
@@ -3953,6 +3952,7 @@ function normalizeMixedDirectionSubtree(root) {
     }
     window.addEventListener("load", function () {
       updatePrintStatus("بدأ تجهيز محتوى الطباعة وتحميل الخطوط والصور...", "progress");
+      var printStartedAt = performance.now();
       var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       var printImages = Array.from(document.querySelectorAll("#printContent img"));
       printImages.forEach(function (img) { img.loading = "eager"; });
@@ -3966,7 +3966,7 @@ function normalizeMixedDirectionSubtree(root) {
 
       Promise.all([fontsReady, imagesReady]).then(function () {
         updatePrintStatus("تم تحميل الموارد؛ جاري تنسيق صفحات الطباعة...");
-        // Fit lesson covers before pagination so Paged.js measures their final height.
+        // Fit lesson covers before the browser's native print layout measures their final height.
         document.querySelectorAll("#printContent .print-lesson-cover, #contentViewport .print-lesson-cover").forEach(function (cover) {
           var scale = 1;
           cover.style.setProperty("--cover-fit-scale", scale);
@@ -3978,16 +3978,11 @@ function normalizeMixedDirectionSubtree(root) {
           }
         });
 
-        var pagination = window.PagedPolyfill && typeof window.PagedPolyfill.preview === "function"
-          ? window.PagedPolyfill.preview()
-          : Promise.resolve();
-
-        return Promise.resolve(pagination).then(function () {
-          // Let the final paginated layout paint before opening the print dialog.
-          return new Promise(function (resolve) {
-            requestAnimationFrame(function () {
-              requestAnimationFrame(resolve);
-            });
+        console.info("Spektrum native print layout ready:", Math.round(performance.now() - printStartedAt) + "ms");
+        // Let the browser's native print layout finish painting before opening the print dialog.
+        return new Promise(function (resolve) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(resolve);
           });
         });
       }).then(function () {
