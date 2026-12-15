@@ -298,26 +298,6 @@ body:has(#adminDropdownMenu:not(.hidden)) #sidebarAccountActions > *:not(#adminM
 #adminDropdownMenu { z-index: 10002 !important; }
 
 
-/* Softer warm-neutral palette: coordinated with the existing cocoa/wine brand. */
-
-body { background: #F4EFEA !important; color: #403331 !important; }
-#sidebarNav { background: #F8F4F0 !important; border-color: #E3D8D1 !important; }
-#sidebarAccountActions, #sidebarFooter { background: #F5EFEB !important; border-color: #E3D8D1 !important; }
-.redesign-nav-btn { color: #554542; }
-.redesign-nav-btn i { color: #8A5A5D; }
-.redesign-nav-btn:hover, .redesign-nav-btn.is-active { background: #EDE1DA; color: #3A2023; border-color: #DCC7BE; }
-.exam-index-card { background: #FAF7F3; border-color: #E5DAD2; color: #403331; }
-.exam-index-count { background: #EDE1DA; color: #56363A; }
-.dark body { background: #211719 !important; color: #F0E7E1 !important; }
-.dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter { background: #291D20 !important; border-color: #49363A !important; }
-.dark .redesign-nav-btn { color: #E9DDD7; }
-.dark .redesign-nav-btn i { color: #C98A7F; }
-.dark .redesign-nav-btn:hover, .dark .redesign-nav-btn.is-active { background: #493438; color: #FFF7F1; border-color: #65464A; }
-.dark #sidebarAccountActions #penAdminBtn { background: #493438 !important; color: #F1DFD7 !important; border-color: #65464A; }
-.dark .exam-index-card { background: #302528; border-color: #49363A; color: #F1E8E2; }
-.dark .exam-index-count { background: #493438; color: #F1DFD7; }
-
-
 /* Expandable lesson and exam indexes in desktop sidebar and mobile menu. */
 .redesign-section-group { display:flex; flex-direction:column; gap:3px; }
 .redesign-section-row { display:flex; align-items:center; gap:4px; }
