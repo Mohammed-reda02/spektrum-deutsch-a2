@@ -2443,7 +2443,7 @@ function normalizeMixedDirectionSubtree(root) {
           return { ...turn, key, alias: alias ? alias[1].toUpperCase() : "" };
         });
         const distinctSpeakers = [...new Set(germanTurns.filter(Boolean).map((turn) => turn.key))];
-        if (distinctSpeakers.length < 2) return escapeA2Html(source);
+        if (!germanTurns.some(Boolean)) return escapeA2Html(source);
 
         const speakerColors = new Map();
         distinctSpeakers.forEach((key) => speakerColors.set(key, speakerColors.size % 8));
@@ -2515,7 +2515,7 @@ function normalizeMixedDirectionSubtree(root) {
           return toArabicName(label);
         };
 
-        return lines.map((line, index) => {
+        const renderedLines = lines.map((line, index) => {
           const turn = parseTurn(line);
           if (!turn) {
             return line.trim()
@@ -2535,6 +2535,7 @@ function normalizeMixedDirectionSubtree(root) {
             escapeA2Html(shownLabel + ":") +
             '</span><span dir="' + direction + '" class="dialogue-speaker-line">' + escapeA2Html(turn.text) + '</span></div>';
         }).join("");
+        return '<div class="dialogue-speaker-transcript">' + renderedLines + '</div>';
       }
 
       function renderDialoguesView() {
