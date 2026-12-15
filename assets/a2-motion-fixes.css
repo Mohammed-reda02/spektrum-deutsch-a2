@@ -751,9 +751,7 @@ html.dark #redesignMobileMenu .redesign-nav-btn.is-active {
 .quiz-feedback-detail {
   display: block;
   margin-top: 4px;
-  text-align: start;
-  unicode-bidi: plaintext;
-}
-.quiz-feedback-detail bdi {
-  unicode-bidi: isolate;
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: normal;
 }
