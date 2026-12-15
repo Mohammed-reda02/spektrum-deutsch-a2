@@ -3024,10 +3024,10 @@ function normalizeMixedDirectionSubtree(root) {
           detail.className = "quiz-feedback-detail";
           detail.dir = "auto";
           detail.style.unicodeBidi = "plaintext";
-          const runs = String(explanation).match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+|[^\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+/g) || [];
+          const runs = String(explanation).match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+|[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g) || [];
           runs.forEach((run) => {
             const part = document.createElement("bdi");
-            part.dir = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]/.test(run) ? "rtl" : "ltr";
+            part.dir = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(run) ? "rtl" : "ltr";
             part.textContent = run;
             detail.appendChild(part);
           });
