@@ -44,11 +44,6 @@
         try {
           saved = JSON.parse(localStorage.getItem(NAV_STATE_KEY) || "null");
         } catch (e) {}
-        try {
-          const lastExamKey = localStorage.getItem(EXAM_LAST_KEY);
-          const validExamKey = lastExamKey === "ALL" || /^MODEL_[1-5]$/.test(lastExamKey || "") || (Array.isArray(bookData) && bookData.some((chapter) => String(chapter.id) === String(lastExamKey)));
-          if (validExamKey && (!saved || saved.view !== "progress")) saved = { ...(saved || {}), view: "quiz", quizChapter: lastExamKey };
-        } catch (e) {}
 
         const allowedViews = [
           "home",
@@ -3014,16 +3009,28 @@ function normalizeMixedDirectionSubtree(root) {
         feedback.className = "quiz-answer-feedback " +
           (isCorrect ? "quiz-feedback-correct" : "quiz-feedback-wrong");
         const message = document.createElement("strong");
+        message.className = "quiz-feedback-message";
+        message.dir = "ltr";
         message.textContent = isCorrect
           ? "Richtig, sehr gut!"
           : "Falsch — die richtige Antwort ist (" +
             ["A", "B", "C", "D"][question.correct] + "): " +
             question.options[question.correct];
         feedback.appendChild(message);
+
         const explanation = question.explain || question.explanation || "";
         if (explanation) {
           const detail = document.createElement("p");
-          detail.textContent = explanation;
+          detail.className = "quiz-feedback-detail";
+          detail.dir = "auto";
+          detail.style.unicodeBidi = "plaintext";
+          const runs = String(explanation).match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+|[^\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+/g) || [];
+          runs.forEach((run) => {
+            const part = document.createElement("bdi");
+            part.dir = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]/.test(run) ? "rtl" : "ltr";
+            part.textContent = run;
+            detail.appendChild(part);
+          });
           feedback.appendChild(detail);
         }
         const options = card.querySelector(".grid.grid-cols-1");
@@ -3884,7 +3891,7 @@ function normalizeMixedDirectionSubtree(root) {
             const chapterAnchor = String(chapter.id || chapter.code || "chapter").replace(/[^a-zA-Z0-9_-]/g, "");
             const chapterCode = String(chapter.code || ("Kapitel " + (index + 1)));
             const chapterTitle = String(chapter.titleDe || chapter.title || chapterCode);
-            return `<li class="print-book-toc-row"><a href="#print-chapter-${chapterAnchor}"><span class="print-book-toc-code">${escapeA2Html(chapterCode)}</span><span class="print-book-toc-title">${escapeA2Html(chapterTitle)}</span><span class="print-book-toc-page"></span></a></li>`;
+            return `<li class="print-book-toc-row"><a href="#print-chapter-${chapterAnchor}"><span class="print-book-toc-code">${escapeA2Html(chapterCode)}</span><span class="print-book-toc-title">${escapeA2Html(chapterTitle)}</span></a></li>`;
           }).join("");
           const level = String((window.SITE_CONFIG && window.SITE_CONFIG.LOGO) || "Deutsch");
           const siteTitle = String((window.SITE_CONFIG && window.SITE_CONFIG.TITLE) || "SPEKTRUM DEUTSCH");
