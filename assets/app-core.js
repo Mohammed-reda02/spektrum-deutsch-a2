@@ -2256,6 +2256,7 @@ function normalizeMixedDirectionSubtree(root) {
                   <ol class="dictionary-meanings-list mt-2 space-y-2">${entry.meanings.map((meaning,index)=>`
                     <li class="dictionary-meaning-item"><p class="dictionary-meaning-de" dir="ltr" lang="de">${index+1}. ${meaning.de}</p><p class="dictionary-meaning-ar" dir="rtl" lang="ar">${meaning.ar}</p></li>
                   `).join("")}</ol>
+                  ${(entry.examples || []).length ? `<div class="mt-2 space-y-1">${entry.examples.map(example => `<p class="dictionary-meaning-de text-xs" dir="ltr" lang="de">${example.de}</p>${example.ar ? `<p class="dictionary-meaning-ar text-xs" dir="rtl" lang="ar">${example.ar}</p>` : ""}`).join("")}</div>` : ""}
                 </article>`).join("")}
             </div>
             ${(chapterDictionary.synonymGroups || []).length ? `
