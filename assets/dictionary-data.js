@@ -145,10 +145,10 @@ window.SPEKTRUM_DICTIONARY = {
         {
           "words": [
             "vereinbaren",
-            "abmachen"
+            "festlegen"
           ],
-          "meaning": "gemeinsam etwas festlegen, zum Beispiel einen Termin",
-          "ar": "يتفق مع شخص على أمر، مثل تحديد موعد"
+          "meaning": "gemeinsam einen Termin oder eine Regel bestimmen",
+          "ar": "يتفق على موعد أو قاعدة ويحددها"
         }
       ]
     },
@@ -186,10 +186,10 @@ window.SPEKTRUM_DICTIONARY = {
         {
           "words": [
             "der Beruf",
-            "der Job"
+            "der Ausbildungsberuf"
           ],
-          "meaning": "eine regelmäßige berufliche Arbeit",
-          "ar": "مهنة أو عمل يمارسه الشخص بانتظام"
+          "meaning": "eine berufliche Tätigkeit, für die man qualifiziert ist",
+          "ar": "مهنة أو عمل يحتاج إلى تأهيل"
         }
       ]
     },
@@ -309,10 +309,10 @@ window.SPEKTRUM_DICTIONARY = {
         {
           "words": [
             "die Nachricht",
-            "die Meldung"
+            "die Information"
           ],
-          "meaning": "eine Information über ein Ereignis",
-          "ar": "معلومة أو خبر عن حدث"
+          "meaning": "eine Mitteilung über etwas, das passiert ist",
+          "ar": "معلومة أو رسالة عن حدث"
         }
       ]
     },
@@ -350,10 +350,10 @@ window.SPEKTRUM_DICTIONARY = {
         {
           "words": [
             "das Gerät",
-            "der Apparat"
+            "die Maschine"
           ],
-          "meaning": "ein technischer Gegenstand mit einer bestimmten Funktion",
-          "ar": "جهاز تقني له وظيفة محددة"
+          "meaning": "ein technischer Gegenstand, der eine Aufgabe erfüllt",
+          "ar": "آلة أو جهاز تقني يؤدي وظيفة"
         }
       ]
     },
