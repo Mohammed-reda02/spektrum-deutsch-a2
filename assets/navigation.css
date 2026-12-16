@@ -295,3 +295,18 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-index-empty {
   color: var(--sp-primary, var(--brand-primary));
   font-size: 30px;
 }
+
+
+/* Dictionary cards use each level's existing theme tokens. */
+#contentViewport .dictionary-chapter-section,
+#contentViewport .chapter-dictionary-section,
+#contentViewport .dictionary-word-card {
+  color: var(--sp-text, var(--text-main));
+  background: var(--sp-surface, var(--bg-card));
+  border: 1px solid var(--sp-border, var(--border-color));
+}
+#contentViewport .dictionary-word-term { color: var(--sp-primary, var(--brand-primary)); }
+#contentViewport .dictionary-meaning-item { padding-top: 8px; border-top: 1px solid var(--sp-border, var(--border-color)); }
+#contentViewport .dictionary-meaning-item:first-child { padding-top: 0; border-top: 0; }
+#contentViewport .dictionary-meaning-de { color: var(--sp-text, var(--text-main)); font-size: 13px; line-height: 1.55; font-weight: 650; }
+#contentViewport .dictionary-meaning-ar { color: var(--sp-muted, var(--text-muted)); font-size: 12px; line-height: 1.65; }
