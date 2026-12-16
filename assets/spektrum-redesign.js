@@ -107,21 +107,22 @@
         "redesign-chapter-title"
       );
       card.appendChild(titleButton);
+
       const topics = document.createElement("div");
       topics.className = "redesign-chapter-metrics";
       const rules = Array.isArray(chapter.rules) ? chapter.rules.length : 0;
       const structures = Array.isArray(chapter.structures) ? chapter.structures.length : 0;
       const dialogues = Array.isArray(chapter.dialogues) ? chapter.dialogues.length : 0;
       [
-        ["G" + rules, "fa-scale-balanced", "Grammatik: " + rules],
-        ["R" + structures, "fa-comments", "Redemittel: " + structures],
-        ["D" + dialogues, "fa-message", "Dialoge: " + dialogues]
-      ].forEach(([label, icon, description]) => {
+        ["Grammatik", rules, "fa-scale-balanced"],
+        ["Redemittel", structures, "fa-comments"],
+        ["Dialoge", dialogues, "fa-message"]
+      ].forEach(([label, count, icon]) => {
         const metric = document.createElement("span");
         metric.className = "redesign-chapter-metric";
-        metric.setAttribute("aria-label", description);
-        metric.title = description;
-        metric.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><strong>' + label + '</strong>';
+        metric.setAttribute("aria-label", label + ": " + count);
+        metric.title = label + ": " + count;
+        metric.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><strong>' + count + '</strong>';
         topics.appendChild(metric);
       });
       card.appendChild(topics);
@@ -134,7 +135,6 @@
       submenu.appendChild(empty);
     }
   }
-
   function buildExamIndex(submenu) {
     submenu.replaceChildren();
     getChapters().forEach((chapter) => {
