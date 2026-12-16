@@ -5775,7 +5775,7 @@ function normalizeMixedDirectionSubtree(root) {
             <div data-role="list" class="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4 space-y-2"></div>
             <footer class="p-4 border-t border-slate-200 dark:border-slate-700 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
               <button type="button" data-action="close" class="rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-2.5 font-bold">إلغاء</button>
-              <button type="button" data-action="print" class="rounded-xl bg-brand-700 hover:bg-brand-800 px-5 py-2.5 font-extrabold text-white">طباعة المحدد PDF</button>
+              <button type="button" data-action="print-all" class="rounded-xl border border-brand-600 px-4 py-2.5 font-bold text-brand-700 dark:text-brand-300">طباعة الكل</button><button type="button" data-action="print" class="rounded-xl bg-brand-700 hover:bg-brand-800 px-5 py-2.5 font-extrabold text-white">طباعة المحدد PDF</button>
             </footer>
           </section>`;
         document.body.appendChild(overlay);
@@ -5834,6 +5834,12 @@ function normalizeMixedDirectionSubtree(root) {
           const markup = generalMarkup && chapterMarkup ? generalMarkup + '<div class="print-page-break"></div>' + chapterMarkup : (generalMarkup || chapterMarkup);
           overlay.remove();
           printCurrentViewAsPDF(markup);
+        });
+        overlay.querySelector('[data-action="print-all"]').addEventListener("click",()=>{
+          const general=items.filter(item=>item.category==="general").map(item=>item.html).join("");
+          const chapters=items.filter(item=>item.category==="chapter").map(item=>item.html).join("");
+          const markup=general&&chapters?general+'<div class="print-page-break"></div>'+chapters:(general||chapters);
+          overlay.remove();printCurrentViewAsPDF(markup);
         });
         renderList(); updateCount();
       }
