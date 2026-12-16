@@ -643,7 +643,7 @@
           }
           // Reauthenticate first so a stale session cannot partially erase cloud data.
           await reauthenticateWithPopup(account, new GoogleAuthProvider());
-          await ensureFirestore();
+          if (typeof ensureFirestore === "function") await ensureFirestore();
           const uid = account.uid;
           const subcollections = ["data", "examAttempts", "activeExams"];
           for (const name of subcollections) {
