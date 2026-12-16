@@ -605,7 +605,12 @@
           if (icon) icon.className = "fa-solid fa-circle-notch fa-spin w-5 text-center";
           try {
             if (selectedAction === "delete") {
-              await window.CLOUD_SYNC?.deleteAccount();
+              window.closeProfileMenu();
+              window.showDeleteAccountConfirm(async () => { await window.CLOUD_SYNC?.deleteAccount(); });
+              if (label) label.textContent = oldLabel;
+              if (icon) icon.className = "fa-solid fa-user-xmark w-5 text-center";
+              target.classList.remove("is-busy");
+              return;
             } else {
               const ok = await window.CLOUD_SYNC?.logout();
               if (!ok) throw new Error("تعذر تسجيل الخروج. راجع حالة المزامنة وحاول مرة أخرى.");
