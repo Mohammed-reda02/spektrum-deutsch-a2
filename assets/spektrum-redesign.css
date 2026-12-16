@@ -5,12 +5,12 @@ html { scroll-behavior: smooth; }
 body { background: var(--sp-paper); color: var(--sp-ink); }
 body, button, input { -webkit-font-smoothing: antialiased; }
 header.no-print {
-  background: var(--sp-wine) !important;
+  background: var(--sp-primary) !important;
   border-color: rgba(255,178,157,.18) !important;
   box-shadow: 0 8px 28px rgba(53,16,22,.14) !important;
 }
 header.no-print > div { max-width: none !important; padding-inline: clamp(14px,2vw,28px) !important; }
-#siteLogo { background: var(--sp-light) !important; color: var(--sp-wine) !important; }
+#siteLogo { background: var(--sp-light) !important; color: var(--sp-primary) !important; }
 #siteBadge { background: var(--sp-crimson) !important; }
 #globalSearchInput { background: rgba(29,12,17,.52) !important; border-color: rgba(255,178,157,.28) !important; }
 header #themeIcon { color: var(--sp-light) !important; }
@@ -38,9 +38,9 @@ header button[onclick="toggleSidebar()"] { display: none !important; }
   font-weight:700; transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease;
 }
 .redesign-nav-btn i { width:19px; text-align:center; color:var(--sp-primary); font-size:15px; }
-.redesign-nav-btn:hover { background:var(--sp-primary-soft); color:var(--sp-wine); transform:translateX(2px); }
+.redesign-nav-btn:hover { background:var(--sp-primary-soft); color:var(--sp-primary); transform:translateX(2px); }
 .redesign-nav-btn:focus-visible { outline:3px solid rgba(226,84,84,.35); outline-offset:2px; }
-.redesign-nav-btn.is-active { background:var(--sp-primary-soft); color:var(--sp-wine); border-color:var(--sp-border); }
+.redesign-nav-btn.is-active { background:var(--sp-primary-soft); color:var(--sp-primary); border-color:var(--sp-border); }
 .redesign-nav-btn.is-active i { color:var(--sp-crimson); }
 .redesign-nav-btn .nav-chevron { margin-left:auto; width:auto; font-size:11px; color:#a98a89; transition:transform .2s ease; }
 .redesign-nav-btn[aria-expanded="true"] .nav-chevron { transform:rotate(180deg); }
@@ -54,12 +54,12 @@ header button[onclick="toggleSidebar()"] { display: none !important; }
   background:#fffaf8 !important; justify-content:space-between !important;
 }
 #sidebarAccountActions #loginBtn {
-  background:var(--sp-wine) !important; color:#fff !important; border-radius:12px !important;
+  background:var(--sp-primary) !important; color:#fff !important; border-radius:12px !important;
   min-height:40px; padding-inline:14px !important;
 }
 #sidebarAccountActions #loginBtn span { color:#fff !important; }
 #sidebarAccountActions #penAdminBtn {
-  background:var(--sp-pink) !important; color:var(--sp-wine) !important;
+  background:var(--sp-pink) !important; color:var(--sp-primary) !important;
   border:1px solid #f1c9be;
 }
 #sidebarFooter {
@@ -68,7 +68,7 @@ header button[onclick="toggleSidebar()"] { display: none !important; }
 }
 #sidebarFooter > div:first-child { display:none !important; }
 #sidebarFooter button {
-  min-height:42px; background:var(--sp-wine) !important; color:#fff !important;
+  min-height:42px; background:var(--sp-primary) !important; color:#fff !important;
   border-radius:12px !important; font-weight:750 !important; border:0 !important;
 }
 #sidebarFooter button:hover { background:var(--sp-crimson) !important; }
@@ -88,7 +88,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
 #contentViewport .book-page h1 { letter-spacing:-.025em; }
 #homeLoginBtn {
   display:inline-flex; align-items:center; gap:8px; margin:10px 0 0 12px;
-  padding:9px 15px; border-radius:12px; background:var(--sp-wine); color:white;
+  padding:9px 15px; border-radius:12px; background:var(--sp-primary); color:white;
   font-size:12px; font-weight:800; box-shadow:0 5px 14px rgba(53,16,22,.15);
 }
 #homeLoginBtn:hover { background:var(--sp-crimson); }
@@ -183,7 +183,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
 
 
 /* Smooth, in-place theme transition. The page background, header, sidebar and
-   mobile dock retain the existing wine palette; reading surfaces become navy. */
+   mobile dock retain the existing theme palette; reading surfaces become navy. */
 
 html, body, #mainContentArea, #contentViewport,
 #contentViewport .book-page, #contentViewport .bg-white,
@@ -602,7 +602,7 @@ body { background:#FFFFFF !important; color:#171717 !important; }
   color:#FFFFFF !important;
 }
 
-/* The home/dashboard hero keeps its original dark wine-to-red gradient.
+/* The home/dashboard hero keeps its original dark theme-to-red gradient.
    White text is applied without recoloring the surrounding lesson cards. */
 #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
   background:linear-gradient(105deg,var(--sp-primary) 0%,var(--sp-secondary) 58%,#E25454 100%) !important;
@@ -617,7 +617,7 @@ body { background:#FFFFFF !important; color:#171717 !important; }
 
 
 /* =========================================================
-   SPEKTRUM DESIGN SYSTEM — canonical wine / coral palette
+   SPEKTRUM DESIGN SYSTEM — canonical theme primary / coral palette
    One coherent palette for navigation, cards and reading UI.
    ========================================================= */
 
@@ -638,19 +638,19 @@ body { background:var(--sp-paper) !important; color:var(--sp-ink) !important; }
 }
 #sidebarNav { box-shadow:8px 0 28px rgba(53,16,22,.06) !important; }
 header.no-print {
-  background:var(--sp-wine) !important;
+  background:var(--sp-primary) !important;
   border-color:var(--sp-crimson) !important;
 }
 #siteLogo, #siteBadge {
   background:#FFFFFF !important;
-  color:var(--sp-wine) !important;
+  color:var(--sp-primary) !important;
   border-color:rgba(255,255,255,.22) !important;
 }
 .redesign-nav-btn { color:#292020 !important; }
 .redesign-nav-btn i { color:var(--sp-crimson) !important; }
 .redesign-nav-btn:hover, .redesign-nav-btn.is-active {
   background:var(--sp-pink) !important;
-  color:var(--sp-wine) !important;
+  color:var(--sp-primary) !important;
   border-color:#F1C9C1 !important;
 }
 .redesign-nav-btn.is-active i { color:var(--sp-crimson) !important; }
@@ -661,24 +661,24 @@ header.no-print {
 }
 .redesign-nav-arrow:hover, .redesign-nav-arrow[aria-expanded="true"] {
   background:var(--sp-pink) !important;
-  color:var(--sp-wine) !important;
+  color:var(--sp-primary) !important;
 }
 .redesign-section-submenu { border-color:#E8B9AD !important; }
 .redesign-index-link { color:#292020 !important; }
 .redesign-index-link:hover {
   background:var(--sp-primary-soft) !important;
   border-color:#F1C9C1 !important;
-  color:var(--sp-wine) !important;
+  color:var(--sp-primary) !important;
 }
 .redesign-index-link-main > i { color:var(--sp-crimson) !important; }
 .redesign-index-link-meta { color:#80696A !important; }
 
-/* Chapter title chips: solid dark wine, never a pale fill or gradient. */
+/* Chapter title chips: solid dark theme, never a pale fill or gradient. */
 #redesignSidebarNav .redesign-chapter-title,
 #redesignMobileMenu .redesign-chapter-title {
-  background:var(--sp-wine) !important;
+  background:var(--sp-primary) !important;
   background-image:none !important;
-  border-color:var(--sp-wine) !important;
+  border-color:var(--sp-primary) !important;
   color:#FFFFFF !important;
   box-shadow:0 3px 9px rgba(53,16,22,.12);
 }
@@ -690,11 +690,11 @@ header.no-print {
   border-color:var(--sp-crimson) !important;
 }
 
-/* Home hero: a single, consistent dark-wine surface. */
+/* Home hero: a single, consistent dark theme surface. */
 #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
-  background:var(--sp-wine) !important;
+  background:var(--sp-primary) !important;
   background-image:none !important;
-  border:1px solid var(--sp-wine) !important;
+  border:1px solid var(--sp-primary) !important;
   color:#FFFFFF !important;
 }
 #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r * { color:#FFFFFF !important; }
@@ -726,7 +726,7 @@ header.no-print {
 }
 .exam-index-count {
   background:var(--sp-pink) !important;
-  color:var(--sp-wine) !important;
+  color:var(--sp-primary) !important;
 }
 .redesign-chapter-metric {
   background:#FFFFFF !important;
@@ -736,7 +736,7 @@ header.no-print {
 .redesign-chapter-metric i,
 .redesign-chapter-metric strong { color:var(--sp-crimson) !important; }
 
-/* Mobile navigation uses the same dark-wine identity. */
+/* Mobile navigation uses the same dark theme identity. */
 #redesignMobileDock {
   background:rgba(53,16,22,.97) !important;
   border-color:rgba(255,229,222,.2) !important;
@@ -768,7 +768,7 @@ header.no-print {
 /* Dark mode: true charcoal surfaces with the same wine/coral accents. */
 .dark body { background:#101010 !important; color:#F5F5F5 !important; }
 .dark header.no-print { background:#171012 !important; border-color:var(--sp-dark-border) !important; }
-.dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:var(--sp-wine) !important; }
+.dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:var(--sp-primary) !important; }
 .dark #sidebarNav, .dark #sidebarAccountActions, .dark #sidebarFooter {
   background:#181818 !important; border-color:#333333 !important;
 }
@@ -788,7 +788,7 @@ header.no-print {
 .dark .redesign-index-link:hover { background:var(--sp-dark-surface) !important; color:#FFFFFF !important; }
 .dark #redesignSidebarNav .redesign-chapter-title,
 .dark #redesignMobileMenu .redesign-chapter-title {
-  background:var(--sp-wine) !important;
+  background:var(--sp-primary) !important;
   background-image:none !important;
   border-color:var(--sp-crimson) !important;
   color:#FFFFFF !important;
@@ -819,7 +819,7 @@ header.no-print {
 .dark .redesign-chapter-metric i,
 .dark .redesign-chapter-metric strong { color:var(--sp-light) !important; }
 .dark #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
-  background:var(--sp-wine) !important;
+  background:var(--sp-primary) !important;
   background-image:none !important;
 }
 .dark #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r * { color:#FFFFFF !important; }
@@ -872,7 +872,7 @@ header.no-print {
 
 /* Search results use the same restrained palette and a very short entrance. */
 #contentViewport .space-y-6 > .bg-brand-800 {
-  background:var(--sp-wine) !important;
+  background:var(--sp-primary) !important;
   background-image:none !important;
   color:#FFFFFF !important;
 }
@@ -882,7 +882,7 @@ header.no-print {
 #contentViewport .bg-orange-100,
 #contentViewport .bg-purple-100 { background:var(--sp-pink) !important; }
 #contentViewport .text-orange-800,
-#contentViewport .text-purple-800 { color:var(--sp-wine) !important; }
+#contentViewport .text-purple-800 { color:var(--sp-primary) !important; }
 .dark #contentViewport .bg-orange-100,
 .dark #contentViewport .bg-purple-100 { background:var(--sp-dark-surface) !important; }
 .dark #contentViewport .text-orange-800,
@@ -1311,7 +1311,7 @@ header #themeIcon { color:#FCD34D !important; }
 .dark #contentViewport .grammar-rule-card .sb-tok-4 { color: #C4B5FD !important; }
 
 
-/* Balanced identity palette: wine remains primary; muted green is a restrained accent. */
+/* Balanced identity palette: theme primary remains primary; muted green is a restrained accent. */
 
 
 /* Header brand blocks: remove the amber/teal clash and use a crisp wine treatment. */
@@ -1459,7 +1459,7 @@ header.no-print #siteBadge {
     flex:1.12 1 0 !important;
     height:48px !important;
     border-radius:15px !important;
-    background:var(--sp-wine) !important;
+    background:var(--sp-primary) !important;
     color:#FFFFFF !important;
     box-shadow:0 4px 12px rgba(0,0,0,.18) !important;
   }
@@ -1472,8 +1472,8 @@ header.no-print #siteBadge {
 
 /* ==========================================================
    SPEKTRUM PREMIUM PALETTE — unified desktop + mobile
-   Light: burgundy / forest emerald / warm ivory
-   Dark: soft burgundy / sage emerald / wine charcoal
+   Light: theme primary / forest emerald / warm ivory
+   Dark: soft theme primary / sage emerald / theme charcoal
    ========================================================== */
 /* Theme 5 tokens are centralized in the final canonical palette block below. */
 html, body { background:var(--sp-page) !important; color:var(--sp-text) !important; }
@@ -1860,7 +1860,7 @@ header.no-print #themeIcon { color:#FFFFFF !important; }
   }
 }
 
-/* Heading gradient follows the active theme instead of remaining wine-red. */
+/* Heading gradient follows the active theme instead of remaining theme red. */
 #contentViewport .sp-gradient-heading {
   display: inline-block;
   background-image: linear-gradient(105deg, var(--sp-primary), var(--sp-secondary));
@@ -1891,7 +1891,7 @@ header.no-print button[onclick="toggleSidebar()"] {
   background:none !important; -webkit-text-fill-color:#FFFFFF !important;
 }
 
-/* Chapter hero: put the wine-to-green gradient on the whole card, not the
+/* Chapter hero: put the primary-to-green gradient on the whole card, not the
    German heading. Keep the two titles distinct and all supporting copy unified. */
 #contentViewport .book-page.chapter-hero {
   background-color:var(--sp-primary) !important;
@@ -1924,7 +1924,7 @@ header.no-print button[onclick="toggleSidebar()"] {
   color:#F4EDEB !important;
 }
 
-/* Lesson title card: vivid wine-red to fresh green gradient. */
+/* Lesson title card: vivid theme red to fresh green gradient. */
 #contentViewport .book-page.lesson-hero {
   background-color:var(--sp-primary) !important;
   background-image:linear-gradient(
@@ -2141,7 +2141,7 @@ header.no-print button[onclick="toggleSidebar()"] i {
 }
 
 
-/* Header brand mark and course badge: champagne gold with burgundy text. */
+/* Header brand mark and course badge: champagne gold with theme primary text. */
 header.no-print #siteLogo {
   background: var(--sp-premium) !important;
   color: var(--sp-primary) !important;
@@ -2212,7 +2212,7 @@ header.no-print #siteBadge {
   box-shadow: none !important;
 }
 
-/* Softer burgundy chapter-title chips in light mode only. */
+/* Softer theme primary chapter-title chips in light mode only. */
 #redesignSidebarNav .redesign-chapter-title,
 #redesignMobileMenu .redesign-chapter-title,
 .redesign-chapter-title {
@@ -2844,7 +2844,7 @@ header.no-print #siteBadge {
 }
 
 /* SPEKTRUM THEME 5 — final palette normalization.
-   All general UI uses burgundy / sage / champagne / warm ivory.
+   All general UI uses theme primary / sage / champagne / warm ivory.
    Grammar explanation, Satzbau and token colors are preserved as teaching exceptions. */
 :root {
   color-scheme: light;
@@ -2910,7 +2910,6 @@ header.no-print #siteBadge {
   --sp-dark-secondary-soft:#123324;
   --sp-dark-accent-soft:#332A15;
   --sp-dark-border:#2A3759;
-  --sp-wine:var(--sp-primary);
   --sp-crimson:var(--sp-primary);
   --sp-coral:var(--badge-pink-text);
   --sp-bright:var(--sp-dark-primary);
@@ -3020,7 +3019,7 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
    Keep the existing layout/behavior; normalize only visual colors.
    Semantic success/warning/danger actions remain distinguishable. */
 
-/* Home and lesson banners use the same burgundy -> olive -> sage family. */
+/* Home and lesson banners use the same theme primary -> olive -> sage family. */
 #contentViewport .book-page.chapter-hero,
 #contentViewport .book-page.lesson-hero {
   background:linear-gradient(112deg,var(--sp-primary) 0%,var(--sp-secondary) 62%,var(--sp-accent) 100%) !important;
@@ -3067,7 +3066,7 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
   border-left-color:var(--sp-dark-premium) !important;
 }
 
-/* Primary actions: burgundy. This includes the many Tailwind-built lesson,
+/* Primary actions: theme primary. This includes the many Tailwind-built lesson,
    quiz, progress and navigation controls without changing their handlers. */
 #contentViewport button[class*="bg-brand-700"],
 #contentViewport button[class*="bg-brand-800"],
@@ -3098,7 +3097,7 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
   border-color:var(--sp-accent) !important;
 }
 
-/* Premium actions: champagne gold with readable burgundy text. */
+/* Premium actions: champagne gold with readable theme primary text. */
 #contentViewport button[class*="bg-amber-500"],
 #contentViewport button[class*="bg-yellow-500"] {
   background:var(--sp-premium) !important;
@@ -3268,7 +3267,7 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
 
 
 /* =========================================================
-   FINAL THEME AUTHORITY — Rich Luxury Burgundy & Educational Pastels
+   FINAL THEME AUTHORITY — Rich Luxury theme primary & Educational Pastels
    Appended intentionally after legacy overrides so this palette
    wins without deleting or restructuring existing layout rules.
    ========================================================= */
@@ -3795,7 +3794,7 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
 
 
 /* Dark home canvas fix:
-   The burgundy slab is painted by the main content-area ancestor, not by
+   The theme primary slab is painted by the main content-area ancestor, not by
    the dashboard cards. Force the entire content canvas to the exact page
    background; individual .book-page cards keep their own surface colors. */
 html.dark #mainWorkspace,
@@ -3810,7 +3809,7 @@ html.dark #contentViewport > .space-y-6 {
 }
 
 
-/* Chapter index badges — use the existing A2 Burgundy/Sage theme tokens. */
+/* Chapter index badges — use the existing A2 theme primary/Sage theme tokens. */
 #contentViewport .chapter-index-action,
 #contentViewport .chapter-count-badge {
   background:var(--header-bg)!important;
