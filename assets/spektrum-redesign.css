@@ -2847,6 +2847,11 @@ header.no-print #siteBadge {
    All general UI uses theme primary / sage / champagne / warm ivory.
    Grammar explanation, Satzbau and token colors are preserved as teaching exceptions. */
 :root {
+/* Project primary tokens: A2 theme palette. */
+  --primary-ocean: #0B3D91;
+  --secondary-sky: #3BA7F2;
+  --dark-primary-ocean: #0F2B5B;
+  --dark-secondary-sky: #3BA7F2;
   color-scheme: light;
 
   /* Ocean blue, forest green and warm amber — Light */
