@@ -2844,19 +2844,14 @@ header.no-print #siteBadge {
 }
 
 /* SPEKTRUM THEME 5 — final palette normalization.
-   All general UI uses theme primary / sage / champagne / warm ivory.
+   All general UI uses burgundy / sage / champagne / warm ivory.
    Grammar explanation, Satzbau and token colors are preserved as teaching exceptions. */
 :root {
-/* Project primary tokens: A2 theme palette. */
-  --primary-ocean: #0B3D91;
-  --secondary-sky: #3BA7F2;
-  --dark-primary-ocean: #0F2B5B;
-  --dark-secondary-sky: #3BA7F2;
   color-scheme: light;
 
-  /* Ocean blue, forest green and warm amber — Light */
-  --header-bg:var(--primary-ocean);
-  --banner-bg:var(--primary-ocean);
+  /* Rich Luxury Burgundy & Educational Pastels — Light */
+  --header-bg:#4A1521;
+  --banner-bg:#4A1521;
   --accent-gold:#E2B25B;
   --accent-gold-hover:#C99A46;
   --rule-bg:#E3F2FD;
@@ -2866,55 +2861,56 @@ header.no-print #siteBadge {
   --structure-bg:#E6F4EA;
   --structure-border:#16A34A;
   --badge-pink-bg:#FFEEEA;
-  --badge-pink-text:var(--sp-primary);
-  --site-bg:#E8F6FF;
+  --badge-pink-text:#C93B2B;
+  --site-bg:#FBF9F5;
   --card-bg:#FFFFFF;
-  --text-main:#051B40;
-  --text-muted:#5C7CA6;
-  --ui-border:#D1E5F7;
+  --text-main:#2B0B13;
+  --text-muted:#6B5E61;
+  --ui-border:#E8DDE0;
 
   /* Dark-mode semantic counterparts */
-  --dark-header-bg:var(--dark-primary-ocean);
-  --dark-banner-bg:var(--dark-primary-ocean);
+  --dark-header-bg:#210D13;
+  --dark-banner-bg:#210D13;
   --dark-accent-gold:#E2B25B;
   --dark-accent-gold-hover:#F0C879;
-  --dark-rule-bg:#132E4F;
+  --dark-rule-bg:#172B3D;
   --dark-rule-border:#60A5FA;
-  --dark-explain-bg:#332A15;
+  --dark-explain-bg:#3A2D18;
   --dark-explain-border:#F2B84B;
-  --dark-structure-bg:#123324;
+  --dark-structure-bg:#173329;
   --dark-structure-border:#4ADE80;
-  --dark-badge-pink-bg:var(--sp-primary);
+  --dark-badge-pink-bg:#3B211F;
   --dark-badge-pink-text:#FFB6A7;
-  --dark-site-bg:#0B132B;
-  --dark-card-bg:#1C2541;
-  --dark-text-main:#F1F5F9;
-  --dark-text-muted:#94A3B8;
-  --dark-ui-border:#2A3759;
+  --dark-site-bg:#140A0C;
+  --dark-card-bg:#211318;
+  --dark-text-main:#F8EDF0;
+  --dark-text-muted:#C5B2B6;
+  --dark-ui-border:#49333A;
 
   /* Backwards-compatible tokens used by the existing redesign layers */
-  --sp-primary:var(--primary-ocean);
-  --sp-secondary:var(--secondary-sky);
-  --sp-accent:#D97706;
+  --sp-primary:#4A1521;
+  --sp-secondary:#6B3440;
+  --sp-accent:#E2B25B;
   --sp-premium:#E2B25B;
-  --sp-page:#E8F6FF;
+  --sp-page:#FBF9F5;
   --sp-surface:#FFFFFF;
-  --sp-text:#051B40;
-  --sp-primary-soft:var(--rule-bg);
-  --sp-secondary-soft:var(--structure-bg);
-  --sp-accent-soft:#FFF9C4;
-  --sp-border:#D1E5F7;
-  --sp-dark-primary:var(--dark-secondary-sky);
-  --sp-dark-secondary:#4ADE80;
-  --sp-dark-accent:#F2B84B;
+  --sp-text:#2B0B13;
+  --sp-primary-soft:#F6E9EB;
+  --sp-secondary-soft:#F4E9E7;
+  --sp-accent-soft:#FFF3D8;
+  --sp-border:#E8DDE0;
+  --sp-dark-primary:#9B4657;
+  --sp-dark-secondary:#D09A64;
+  --sp-dark-accent:#E2B25B;
   --sp-dark-premium:#E2B25B;
-  --sp-dark-page:var(--dark-site-bg);
-  --sp-dark-surface:var(--dark-card-bg);
-  --sp-dark-text:#F1F5F9;
-  --sp-dark-primary-soft:var(--dark-rule-bg);
-  --sp-dark-secondary-soft:var(--dark-structure-bg);
-  --sp-dark-accent-soft:#332A15;
-  --sp-dark-border:var(--dark-border-color);
+  --sp-dark-page:#140A0C;
+  --sp-dark-surface:#211318;
+  --sp-dark-text:#F8EDF0;
+  --sp-dark-primary-soft:#3B2028;
+  --sp-dark-secondary-soft:#382A22;
+  --sp-dark-accent-soft:#3A2D18;
+  --sp-dark-border:#49333A;
+  --sp-wine:var(--sp-primary);
   --sp-crimson:var(--sp-primary);
   --sp-coral:var(--badge-pink-text);
   --sp-bright:var(--sp-dark-primary);
@@ -2923,7 +2919,7 @@ header.no-print #siteBadge {
   --sp-paper:var(--site-bg);
   --sp-ink:var(--text-main);
   --sp-dark-bg:var(--dark-site-bg);
-  --sp-dark-surface-raised:#263454;
+  --sp-dark-surface-raised:#302027;
 
   /* Repair legacy references to previously undefined tokens */
   --sp-reading-ivory:var(--site-bg);
@@ -2939,7 +2935,7 @@ header.no-print #siteBadge {
 }
 .dark { color-scheme:dark; }
 html,body,#mainWorkspace,#mainContentShell,#mainContentArea { background:var(--sp-page)!important; color:var(--sp-text)!important; }
-header.no-print { background:var(--sp-primary)!important; color:#fff!important; border-color:rgba(255,255,255,.16)!important; box-shadow:0 8px 26px rgba(11,61,145,.16)!important; }
+header.no-print { background:var(--sp-primary)!important; color:#fff!important; border-color:rgba(255,255,255,.16)!important; box-shadow:0 8px 26px rgba(74,21,33,.16)!important; }
 header.no-print #siteLogo,header.no-print #siteBadge { background:var(--sp-premium)!important; color:var(--sp-primary)!important; border-color:var(--sp-premium)!important; }
 header.no-print #globalSearchInput { background:rgba(11,19,43,.32)!important; color:#fff!important; border-color:rgba(255,255,255,.25)!important; }
 header.no-print #globalSearchInput::placeholder { color:rgba(255,255,255,.72)!important; }
