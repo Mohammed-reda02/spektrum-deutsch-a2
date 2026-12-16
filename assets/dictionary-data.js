@@ -13,20 +13,7 @@ window.SPEKTRUM_DICTIONARY = {
             },
             {
               "de": "etwas herstellen oder vorbereiten",
-              "ar": "يصنع أو يجهز شيئًا"
-            }
-          ]
-        },
-        {
-          "word": "vorhaben",
-          "meanings": [
-            {
-              "de": "etwas planen",
-              "ar": "يخطط لشيء"
-            },
-            {
-              "de": "eine Absicht haben",
-              "ar": "ينوي أو يقصد"
+              "ar": "يصنع أو يُحضّر شيئًا"
             }
           ]
         }
@@ -128,28 +115,15 @@ window.SPEKTRUM_DICTIONARY = {
       "id": "k4",
       "words": [
         {
-          "word": "ausmachen",
+          "word": "passen",
           "meanings": [
             {
-              "de": "ein Gerät ausschalten",
-              "ar": "يطفئ جهازًا"
+              "de": "die richtige Größe oder Form haben",
+              "ar": "يكون بالمقاس أو الشكل المناسب"
             },
             {
-              "de": "einen Termin oder eine Vereinbarung festlegen",
-              "ar": "يتفق على موعد أو يحدده"
-            }
-          ]
-        },
-        {
-          "word": "besprechen",
-          "meanings": [
-            {
-              "de": "über ein Thema sprechen",
-              "ar": "يناقش موضوعًا"
-            },
-            {
-              "de": "etwas gemeinsam planen oder klären",
-              "ar": "يتشاور لتخطيط شيء أو توضيحه"
+              "de": "für eine Person oder einen Zeitpunkt geeignet sein",
+              "ar": "يناسب شخصًا أو توقيتًا"
             }
           ]
         }
@@ -202,7 +176,7 @@ window.SPEKTRUM_DICTIONARY = {
             "der Job"
           ],
           "meaning": "eine regelmäßige berufliche Arbeit",
-          "ar": "عمل أو مهنة يمارسها الشخص بانتظام"
+          "ar": "مهنة أو عمل يمارسه الشخص بانتظام"
         }
       ]
     },
@@ -210,28 +184,15 @@ window.SPEKTRUM_DICTIONARY = {
       "id": "k6",
       "words": [
         {
-          "word": "gefallen",
+          "word": "halten",
           "meanings": [
             {
-              "de": "einen positiven Eindruck machen",
-              "ar": "يعجب / يترك انطباعًا جيدًا"
+              "de": "eine bestimmte Dauer bestehen bleiben",
+              "ar": "يستمر أو يدوم لمدة معينة"
             },
             {
-              "de": "jemandem angenehm sein",
-              "ar": "يكون مستحبًا لشخص"
-            }
-          ]
-        },
-        {
-          "word": "schenken",
-          "meanings": [
-            {
-              "de": "jemandem ein Geschenk geben",
-              "ar": "يهدي شخصًا هدية"
-            },
-            {
-              "de": "Zeit oder Aufmerksamkeit geben",
-              "ar": "يمنح وقتًا أو اهتمامًا"
+              "de": "etwas in der Hand festhalten",
+              "ar": "يمسك شيئًا بيده"
             }
           ]
         }
@@ -254,25 +215,12 @@ window.SPEKTRUM_DICTIONARY = {
           "word": "halten",
           "meanings": [
             {
-              "de": "ein Fahrzeug stoppen",
-              "ar": "يوقف مركبة"
-            },
-            {
               "de": "einen Vortrag oder eine Rede präsentieren",
               "ar": "يلقي محاضرة أو خطابًا"
-            }
-          ]
-        },
-        {
-          "word": "ziehen",
-          "meanings": [
-            {
-              "de": "etwas zu sich bewegen",
-              "ar": "يسحب شيئًا نحوه"
             },
             {
-              "de": "in eine andere Wohnung umziehen",
-              "ar": "ينتقل إلى مسكن آخر"
+              "de": "ein Fahrzeug anhalten oder stoppen",
+              "ar": "يوقف مركبة أو يتوقف بها"
             }
           ]
         }
@@ -281,10 +229,10 @@ window.SPEKTRUM_DICTIONARY = {
         {
           "words": [
             "reisen",
-            "verreisen"
+            "eine Reise machen"
           ],
-          "meaning": "für eine Zeit an einen anderen Ort fahren",
-          "ar": "يسافر أو يغادر إلى مكان آخر لفترة"
+          "meaning": "an einen anderen Ort fahren oder unterwegs sein",
+          "ar": "يسافر أو ينتقل إلى مكان آخر"
         }
       ]
     },
