@@ -34,10 +34,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
+            "die Arbeit",
             "die Tätigkeit"
           ],
-          "meaning": "die Arbeit",
-          "ar": "نشاط / عمل"
+          "meaning": "eine Aufgabe oder Beschäftigung, die man ausführt",
+          "ar": "عمل أو نشاط يقوم به الشخص"
         }
       ]
     },
@@ -74,10 +75,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "schön"
+            "schön",
+            "wunderschön"
           ],
-          "meaning": "wunderschön",
-          "ar": "جميل / رائع الجمال"
+          "meaning": "angenehm oder besonders attraktiv",
+          "ar": "جميل أو جذاب بصورة خاصة"
         }
       ]
     },
@@ -114,10 +116,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "das Gericht"
+            "das Gericht",
+            "die Speise"
           ],
-          "meaning": "die Speise",
-          "ar": "طبق / وجبة"
+          "meaning": "eine zubereitete Portion Essen",
+          "ar": "طبق أو وجبة مُحضّرة"
         }
       ]
     },
@@ -154,10 +157,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "vereinbaren"
+            "vereinbaren",
+            "abmachen"
           ],
-          "meaning": "abmachen",
-          "ar": "يتفق على / يرتب"
+          "meaning": "gemeinsam etwas festlegen, zum Beispiel einen Termin",
+          "ar": "يتفق مع شخص على أمر، مثل تحديد موعد"
         }
       ]
     },
@@ -194,10 +198,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "der Beruf"
+            "der Beruf",
+            "der Job"
           ],
-          "meaning": "die Tätigkeit",
-          "ar": "مهنة / نشاط مهني"
+          "meaning": "eine regelmäßige berufliche Arbeit",
+          "ar": "عمل أو مهنة يمارسها الشخص بانتظام"
         }
       ]
     },
@@ -234,10 +239,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "glücklich"
+            "glücklich",
+            "zufrieden"
           ],
-          "meaning": "zufrieden",
-          "ar": "سعيد / راضٍ"
+          "meaning": "ein positives Gefühl oder innere Zufriedenheit erleben",
+          "ar": "يشعر بالسعادة أو الرضا الداخلي"
         }
       ]
     },
@@ -274,10 +280,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "die Sprache"
+            "reisen",
+            "verreisen"
           ],
-          "meaning": "die Fremdsprache",
-          "ar": "لغة / لغة أجنبية"
+          "meaning": "für eine Zeit an einen anderen Ort fahren",
+          "ar": "يسافر أو يغادر إلى مكان آخر لفترة"
         }
       ]
     },
@@ -314,10 +321,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "die Nachricht"
+            "die Nachricht",
+            "die Meldung"
           ],
-          "meaning": "die Meldung",
-          "ar": "خبر / نبأ"
+          "meaning": "eine Information über ein Ereignis",
+          "ar": "معلومة أو خبر عن حدث"
         }
       ]
     },
@@ -354,10 +362,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "das Gerät"
+            "das Gerät",
+            "der Apparat"
           ],
-          "meaning": "der Apparat",
-          "ar": "جهاز / آلة"
+          "meaning": "ein technischer Gegenstand mit einer bestimmten Funktion",
+          "ar": "جهاز تقني له وظيفة محددة"
         }
       ]
     },
@@ -394,10 +403,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
+            "fit",
             "gesund"
           ],
-          "meaning": "fit",
-          "ar": "صحي / لائق بدنيًا"
+          "meaning": "körperlich gesund und leistungsfähig sein",
+          "ar": "يكون بصحة جيدة ولياقة بدنية"
         }
       ]
     },
@@ -434,10 +444,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "die Wohnung"
+            "die Wohnung",
+            "das Zuhause"
           ],
-          "meaning": "das Zuhause",
-          "ar": "المسكن / البيت"
+          "meaning": "der Ort, an dem man lebt",
+          "ar": "المكان الذي يعيش فيه الشخص"
         }
       ]
     },
@@ -474,10 +485,11 @@ window.SPEKTRUM_DICTIONARY = {
       "synonymGroups": [
         {
           "words": [
-            "das Festival"
+            "das Festival",
+            "das Musikfest"
           ],
-          "meaning": "das Musikfest",
-          "ar": "مهرجان / مهرجان موسيقي"
+          "meaning": "eine öffentliche Veranstaltung mit Musik oder Kultur",
+          "ar": "فعالية عامة للموسيقى أو الثقافة"
         }
       ]
     }
