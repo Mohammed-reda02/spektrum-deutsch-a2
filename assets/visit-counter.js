@@ -2096,7 +2096,6 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           refreshChapterSelectDropdowns();
           renderSidebarChapters();
           restoreNavigationState();
-          switchViewMode(currentViewMode, true);
           finishAccessAtHome();
           publicContentLoaded = true;
         } catch (error) {
@@ -2252,8 +2251,6 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
         const search = document.getElementById("globalSearchInput");
         if (sidebar) sidebar.style.display = "";
         if (search && search.parentElement) search.parentElement.style.display = "";
-        renderContentSkeleton();
-
         try {
           const hasCache = hydrateFromCache();
           if (hasCache && bookData.length > 0) {
@@ -2296,6 +2293,8 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
               console.error("Background content refresh failed; cached content remains available:", error);
             });
           } else {
+            // Show the loading skeleton only when there is no usable local cache.
+            renderContentSkeleton();
             await loadBookData();
             if (window.SPEKTRUM_AUTH_STATE !== "AUTHENTICATED") return;
             if (bookData.length > 0) {
