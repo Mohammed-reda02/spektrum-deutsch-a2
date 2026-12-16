@@ -139,6 +139,19 @@ window.SPEKTRUM_DICTIONARY = {
               "ar": "يناسب شخصًا أو توقيتًا"
             }
           ]
+        },
+        {
+          "word": "liegen",
+          "meanings": [
+            {
+              "de": "sich an einem bestimmten Ort befinden",
+              "ar": "يقع أو يوجد في مكان معين"
+            },
+            {
+              "de": "die Ursache eines Problems sein",
+              "ar": "يكون سبب المشكلة أو يكمن فيها"
+            }
+          ]
         }
       ],
       "synonymGroups": [
