@@ -19,6 +19,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Meine Mutter macht einen Kuchen.",
               "exampleAr": "تحضّر أمي كعكة."
             }
+          ],
+          "similarWords": [
+            "tun",
+            "ausführen",
+            "erledigen",
+            "herstellen"
           ]
         },
         {
@@ -36,6 +42,70 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Morgen habe ich einen Termin beim Arzt.",
               "exampleAr": "لدي موعد عند الطبيب غدًا."
             }
+          ],
+          "similarWords": [
+            "besitzen",
+            "verfügen über",
+            "aufweisen",
+            "innehaben"
+          ]
+        },
+        {
+          "word": "vorstellen",
+          "meanings": [
+            {
+              "de": "sich selbst oder eine andere Person bekannt machen",
+              "ar": "يُعرّف بنفسه أو بشخص آخر",
+              "exampleDe": "Ich möchte Ihnen meine neue Kollegin vorstellen.",
+              "exampleAr": "أود أن أعرّفكم بزميلتي الجديدة."
+            },
+            {
+              "de": "eine Idee, ein Thema oder ein Projekt präsentieren",
+              "ar": "يعرض فكرة أو موضوعًا أو مشروعًا",
+              "exampleDe": "Ich möchte Ihnen meine neue Kollegin vorstellen.",
+              "exampleAr": "أود أن أعرّفكم بزميلتي الجديدة."
+            },
+            {
+              "de": "sich etwas im Kopf ausmalen",
+              "ar": "يتخيّل شيئًا في ذهنه",
+              "exampleDe": "Ich möchte Ihnen meine neue Kollegin vorstellen.",
+              "exampleAr": "أود أن أعرّفكم بزميلتي الجديدة."
+            }
+          ],
+          "similarWords": [
+            "präsentieren",
+            "darstellen",
+            "bekannt machen",
+            "sich präsentieren"
+          ]
+        },
+        {
+          "word": "treffen",
+          "meanings": [
+            {
+              "de": "eine Person verabreden und sehen",
+              "ar": "يقابل شخصًا أو يلتقي به",
+              "exampleDe": "Ich treffe mich morgen mit Anna im Café.",
+              "exampleAr": "سألتقي بآنا غدًا في المقهى."
+            },
+            {
+              "de": "eine Entscheidung treffen",
+              "ar": "يتخذ قرارًا",
+              "exampleDe": "Ich treffe mich morgen mit Anna im Café.",
+              "exampleAr": "سألتقي بآنا غدًا في المقهى."
+            },
+            {
+              "de": "ein Ziel oder einen Gegenstand erreichen",
+              "ar": "يصيب هدفًا أو شيئًا",
+              "exampleDe": "Ich treffe mich morgen mit Anna im Café.",
+              "exampleAr": "سألتقي بآنا غدًا في المقهى."
+            }
+          ],
+          "similarWords": [
+            "begegnen",
+            "sich verabreden",
+            "zusammentreffen",
+            "erwischen"
           ]
         }
       ],
@@ -68,6 +138,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Das Kind liegt im Bett.",
               "exampleAr": "الطفل مستلقٍ في السرير."
             }
+          ],
+          "similarWords": [
+            "sich befinden",
+            "ruhen",
+            "lagern",
+            "sich erstrecken"
           ]
         },
         {
@@ -85,6 +161,64 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Ich führe meinen Reisepass immer bei mir.",
               "exampleAr": "أحمل جواز سفري معي دائمًا."
             }
+          ],
+          "similarWords": [
+            "leiten",
+            "anführen",
+            "steuern",
+            "begleiten"
+          ]
+        },
+        {
+          "word": "gelten",
+          "meanings": [
+            {
+              "de": "als etwas angesehen werden",
+              "ar": "يُعتبر أو يُعدّ شيئًا",
+              "exampleDe": "Er gilt als einer der besten Ärzte der Stadt.",
+              "exampleAr": "يُعتبر واحدًا من أفضل أطباء المدينة."
+            },
+            {
+              "de": "gültig sein",
+              "ar": "يكون ساريًا أو صالحًا",
+              "exampleDe": "Er gilt als einer der besten Ärzte der Stadt.",
+              "exampleAr": "يُعتبر واحدًا من أفضل أطباء المدينة."
+            },
+            {
+              "de": "für eine Person oder Sache zutreffen",
+              "ar": "ينطبق على شخص أو شيء",
+              "exampleDe": "Er gilt als einer der besten Ärzte der Stadt.",
+              "exampleAr": "يُعتبر واحدًا من أفضل أطباء المدينة."
+            }
+          ],
+          "similarWords": [
+            "gültig sein",
+            "zutreffen",
+            "zählen",
+            "anerkannt sein"
+          ]
+        },
+        {
+          "word": "bieten",
+          "meanings": [
+            {
+              "de": "etwas zur Verfügung stellen",
+              "ar": "يوفّر أو يقدّم شيئًا",
+              "exampleDe": "Das Hotel bietet seinen Gästen kostenloses WLAN.",
+              "exampleAr": "يوفر الفندق لضيوفه إنترنت لاسلكيًا مجانيًا."
+            },
+            {
+              "de": "einen Preis für etwas nennen",
+              "ar": "يعرض سعرًا أو يزايد على شيء",
+              "exampleDe": "Das Hotel bietet seinen Gästen kostenloses WLAN.",
+              "exampleAr": "يوفر الفندق لضيوفه إنترنت لاسلكيًا مجانيًا."
+            }
+          ],
+          "similarWords": [
+            "anbieten",
+            "offerieren",
+            "ermöglichen",
+            "zur Verfügung stellen"
           ]
         }
       ],
@@ -117,6 +251,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Das Essen schmeckt mir sehr gut.",
               "exampleAr": "يعجبني مذاق الطعام جدًا."
             }
+          ],
+          "similarWords": [
+            "munden",
+            "einen Geschmack haben",
+            "nach etwas schmecken",
+            "gefallen"
           ]
         },
         {
@@ -134,6 +274,64 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Der Laden bietet frisches Brot an.",
               "exampleAr": "يعرض المتجر خبزًا طازجًا للبيع."
             }
+          ],
+          "similarWords": [
+            "offerieren",
+            "vorschlagen",
+            "bereitstellen",
+            "zur Verfügung stellen"
+          ]
+        },
+        {
+          "word": "bestellen",
+          "meanings": [
+            {
+              "de": "Essen oder Getränke im Restaurant ordern",
+              "ar": "يطلب طعامًا أو مشروبًا في مطعم",
+              "exampleDe": "Wir bestellen zwei Kaffees und eine Suppe.",
+              "exampleAr": "نطلب فنجانَي قهوة وحساءً."
+            },
+            {
+              "de": "Waren oder Produkte bei einer Firma ordern",
+              "ar": "يطلب بضاعة أو منتجات من شركة",
+              "exampleDe": "Wir bestellen zwei Kaffees und eine Suppe.",
+              "exampleAr": "نطلب فنجانَي قهوة وحساءً."
+            },
+            {
+              "de": "jemanden zu etwas bestimmen oder beauftragen",
+              "ar": "يكلّف شخصًا بمهمة أو يعيّنه",
+              "exampleDe": "Wir bestellen zwei Kaffees und eine Suppe.",
+              "exampleAr": "نطلب فنجانَي قهوة وحساءً."
+            }
+          ],
+          "similarWords": [
+            "ordern",
+            "reservieren",
+            "anfordern",
+            "beauftragen"
+          ]
+        },
+        {
+          "word": "kosten",
+          "meanings": [
+            {
+              "de": "einen bestimmten Preis haben",
+              "ar": "يكلّف مبلغًا معينًا",
+              "exampleDe": "Das Ticket kostet fünfunddreißig Euro.",
+              "exampleAr": "سعر التذكرة خمسة وثلاثون يورو."
+            },
+            {
+              "de": "eine kleine Menge probieren",
+              "ar": "يتذوّق كمية صغيرة",
+              "exampleDe": "Das Ticket kostet fünfunddreißig Euro.",
+              "exampleAr": "سعر التذكرة خمسة وثلاثون يورو."
+            }
+          ],
+          "similarWords": [
+            "einen Preis haben",
+            "betragen",
+            "probieren",
+            "kosten"
           ]
         }
       ],
@@ -166,6 +364,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Passt dir der Termin am Freitag?",
               "exampleAr": "هل يناسبك الموعد يوم الجمعة؟"
             }
+          ],
+          "similarWords": [
+            "geeignet sein",
+            "entsprechen",
+            "harmonieren",
+            "stimmen"
           ]
         },
         {
@@ -183,6 +387,93 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Das Problem liegt an der schlechten Planung.",
               "exampleAr": "تكمن المشكلة في سوء التخطيط."
             }
+          ],
+          "similarWords": [
+            "sich befinden",
+            "ruhen",
+            "lagern",
+            "sich erstrecken"
+          ]
+        },
+        {
+          "word": "ausrichten",
+          "meanings": [
+            {
+              "de": "jemandem eine Nachricht übermitteln",
+              "ar": "ينقل رسالة أو يبلغ خبرًا لشخص",
+              "exampleDe": "Kannst du deiner Schwester Grüße von mir ausrichten?",
+              "exampleAr": "هل يمكنك نقل تحياتي إلى أختك؟"
+            },
+            {
+              "de": "etwas in eine bestimmte Richtung bringen",
+              "ar": "يوجّه شيئًا في اتجاه معين",
+              "exampleDe": "Kannst du deiner Schwester Grüße von mir ausrichten?",
+              "exampleAr": "هل يمكنك نقل تحياتي إلى أختك؟"
+            },
+            {
+              "de": "ein Gerät oder Objekt korrekt positionieren",
+              "ar": "يضبط محاذاة جهاز أو شيء",
+              "exampleDe": "Kannst du deiner Schwester Grüße von mir ausrichten?",
+              "exampleAr": "هل يمكنك نقل تحياتي إلى أختك؟"
+            }
+          ],
+          "similarWords": [
+            "organisieren",
+            "veranstalten",
+            "durchführen",
+            "übermitteln"
+          ]
+        },
+        {
+          "word": "verbinden",
+          "meanings": [
+            {
+              "de": "zwei Personen telefonisch zusammenschalten",
+              "ar": "يوصل مكالمة هاتفية بين شخصين",
+              "exampleDe": "Einen Moment bitte, ich verbinde Sie mit der Personalabteilung.",
+              "exampleAr": "لحظة من فضلك، سأوصلك بقسم الموارد البشرية."
+            },
+            {
+              "de": "Dinge miteinander verknüpfen",
+              "ar": "يربط أو يصل أشياء ببعضها",
+              "exampleDe": "Einen Moment bitte, ich verbinde Sie mit der Personalabteilung.",
+              "exampleAr": "لحظة من فضلك، سأوصلك بقسم الموارد البشرية."
+            },
+            {
+              "de": "eine Verletzung medizinisch versorgen",
+              "ar": "يضمد إصابة طبيًا",
+              "exampleDe": "Einen Moment bitte, ich verbinde Sie mit der Personalabteilung.",
+              "exampleAr": "لحظة من فضلك، سأوصلك بقسم الموارد البشرية."
+            }
+          ],
+          "similarWords": [
+            "verknüpfen",
+            "koppeln",
+            "zusammenführen",
+            "anschließen"
+          ]
+        },
+        {
+          "word": "verschieben",
+          "meanings": [
+            {
+              "de": "einen Termin auf einen anderen Zeitpunkt legen",
+              "ar": "يؤجل موعدًا إلى وقت آخر",
+              "exampleDe": "Wir verschieben das Treffen auf nächste Woche.",
+              "exampleAr": "نؤجل اللقاء إلى الأسبوع القادم."
+            },
+            {
+              "de": "einen Gegenstand an eine andere Stelle bewegen",
+              "ar": "ينقل شيئًا من مكان إلى آخر",
+              "exampleDe": "Wir verschieben das Treffen auf nächste Woche.",
+              "exampleAr": "نؤجل اللقاء إلى الأسبوع القادم."
+            }
+          ],
+          "similarWords": [
+            "verlegen",
+            "aufschieben",
+            "vertagen",
+            "verlagern"
           ]
         }
       ],
@@ -215,6 +506,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Ich stelle die Heizung auf zwanzig Grad ein.",
               "exampleAr": "أضبط التدفئة على عشرين درجة."
             }
+          ],
+          "similarWords": [
+            "anstellen",
+            "beschäftigen",
+            "regulieren",
+            "justieren"
           ]
         },
         {
@@ -232,6 +529,99 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Sie bewirbt sich um einen Studienplatz in Kairo.",
               "exampleAr": "تتقدم للحصول على مقعد دراسي في القاهرة."
             }
+          ],
+          "similarWords": [
+            "sich um eine Stelle bemühen",
+            "eine Bewerbung einreichen",
+            "kandidieren",
+            "sich vorstellen"
+          ]
+        },
+        {
+          "word": "aufnehmen",
+          "meanings": [
+            {
+              "de": "ein Studium oder eine Tätigkeit beginnen",
+              "ar": "يبدأ دراسة أو نشاطًا",
+              "exampleDe": "Sie nimmt im Oktober ihr Studium an der Universität auf.",
+              "exampleAr": "تبدأ دراستها الجامعية في أكتوبر."
+            },
+            {
+              "de": "eine Person in eine Gruppe oder Institution zulassen",
+              "ar": "يقبل شخصًا في مجموعة أو مؤسسة",
+              "exampleDe": "Sie nimmt im Oktober ihr Studium an der Universität auf.",
+              "exampleAr": "تبدأ دراستها الجامعية في أكتوبر."
+            },
+            {
+              "de": "Ton oder Bilder speichern",
+              "ar": "يسجّل صوتًا أو صورًا",
+              "exampleDe": "Sie nimmt im Oktober ihr Studium an der Universität auf.",
+              "exampleAr": "تبدأ دراستها الجامعية في أكتوبر."
+            }
+          ],
+          "similarWords": [
+            "erfassen",
+            "registrieren",
+            "annehmen",
+            "beginnen"
+          ]
+        },
+        {
+          "word": "abschließen",
+          "meanings": [
+            {
+              "de": "eine Ausbildung oder ein Studium erfolgreich beenden",
+              "ar": "ينهي تدريبًا أو دراسة بنجاح",
+              "exampleDe": "Er hat seine Ausbildung erfolgreich abgeschlossen.",
+              "exampleAr": "أنهى تدريبه بنجاح."
+            },
+            {
+              "de": "eine Tür oder einen Raum mit einem Schlüssel sichern",
+              "ar": "يقفل بابًا أو غرفة بالمفتاح",
+              "exampleDe": "Er hat seine Ausbildung erfolgreich abgeschlossen.",
+              "exampleAr": "أنهى تدريبه بنجاح."
+            },
+            {
+              "de": "einen Vertrag vereinbaren",
+              "ar": "يبرم عقدًا أو اتفاقًا",
+              "exampleDe": "Er hat seine Ausbildung erfolgreich abgeschlossen.",
+              "exampleAr": "أنهى تدريبه بنجاح."
+            }
+          ],
+          "similarWords": [
+            "beenden",
+            "fertigstellen",
+            "vollenden",
+            "zu Ende bringen"
+          ]
+        },
+        {
+          "word": "bestehen",
+          "meanings": [
+            {
+              "de": "eine Prüfung erfolgreich schaffen",
+              "ar": "يجتاز امتحانًا بنجاح",
+              "exampleDe": "Sie hat die Prüfung beim ersten Versuch bestanden.",
+              "exampleAr": "اجتازت الامتحان من المحاولة الأولى."
+            },
+            {
+              "de": "aus bestimmten Teilen zusammengesetzt sein",
+              "ar": "يتكوّن من أجزاء معينة",
+              "exampleDe": "Sie hat die Prüfung beim ersten Versuch bestanden.",
+              "exampleAr": "اجتازت الامتحان من المحاولة الأولى."
+            },
+            {
+              "de": "weiter existieren oder gültig bleiben",
+              "ar": "يستمر في الوجود أو يظل ساريًا",
+              "exampleDe": "Sie hat die Prüfung beim ersten Versuch bestanden.",
+              "exampleAr": "اجتازت الامتحان من المحاولة الأولى."
+            }
+          ],
+          "similarWords": [
+            "existieren",
+            "erfolgreich sein",
+            "sich zusammensetzen",
+            "absolvieren"
           ]
         }
       ],
@@ -264,6 +654,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Heute fühle ich mich glücklich.",
               "exampleAr": "أشعر بالسعادة اليوم."
             }
+          ],
+          "similarWords": [
+            "empfinden",
+            "spüren",
+            "wahrnehmen",
+            "fühlen"
           ]
         },
         {
@@ -281,6 +677,70 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Ich schenke meinen Kindern jeden Abend Zeit.",
               "exampleAr": "أمنح أطفالي وقتًا كل مساء."
             }
+          ],
+          "similarWords": [
+            "verschenken",
+            "überreichen",
+            "spendieren",
+            "widmen"
+          ]
+        },
+        {
+          "word": "halten",
+          "meanings": [
+            {
+              "de": "eine bestimmte Zeit dauern",
+              "ar": "يدوم أو يستمر مدة معينة",
+              "exampleDe": "Die Wirkung des Medikaments hält mehrere Stunden an.",
+              "exampleAr": "يستمر مفعول الدواء عدة ساعات."
+            },
+            {
+              "de": "etwas mit der Hand festhalten",
+              "ar": "يمسك شيئًا بيده",
+              "exampleDe": "Die Wirkung des Medikaments hält mehrere Stunden an.",
+              "exampleAr": "يستمر مفعول الدواء عدة ساعات."
+            },
+            {
+              "de": "jemanden oder etwas für etwas halten",
+              "ar": "يعتبر شخصًا أو شيئًا على صفة معينة",
+              "exampleDe": "Die Wirkung des Medikaments hält mehrere Stunden an.",
+              "exampleAr": "يستمر مفعول الدواء عدة ساعات."
+            }
+          ],
+          "similarWords": [
+            "festhalten",
+            "bewahren",
+            "stoppen",
+            "andauern"
+          ]
+        },
+        {
+          "word": "stehen",
+          "meanings": [
+            {
+              "de": "aufrecht auf den Füßen sein",
+              "ar": "يقف على قدميه",
+              "exampleDe": "Die Frau steht an der Bushaltestelle.",
+              "exampleAr": "تقف المرأة عند محطة الحافلات."
+            },
+            {
+              "de": "geschrieben sein oder in einem Text vorkommen",
+              "ar": "يكون مكتوبًا أو واردًا في نص",
+              "exampleDe": "Die Frau steht an der Bushaltestelle.",
+              "exampleAr": "تقف المرأة عند محطة الحافلات."
+            },
+            {
+              "de": "jemandem stehen: gut aussehen",
+              "ar": "يليق بشخص أو يبدو مناسبًا له",
+              "exampleDe": "Die Frau steht an der Bushaltestelle.",
+              "exampleAr": "تقف المرأة عند محطة الحافلات."
+            }
+          ],
+          "similarWords": [
+            "sich befinden",
+            "aufrecht sein",
+            "stillstehen",
+            "geschrieben sein"
           ]
         }
       ],
@@ -313,6 +773,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Wir sprechen heute über unsere Reisepläne.",
               "exampleAr": "نتحدث اليوم عن خطط سفرنا."
             }
+          ],
+          "similarWords": [
+            "reden",
+            "sich unterhalten",
+            "sich äußern",
+            "erzählen"
           ]
         },
         {
@@ -330,6 +796,99 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Auf der Reise besuchen wir viele kleine Dörfer.",
               "exampleAr": "نزور قرى صغيرة كثيرة أثناء الرحلة."
             }
+          ],
+          "similarWords": [
+            "verreisen",
+            "unterwegs sein",
+            "fahren",
+            "eine Reise unternehmen"
+          ]
+        },
+        {
+          "word": "ausfallen",
+          "meanings": [
+            {
+              "de": "nicht stattfinden, z. B. ein Flug oder Zug",
+              "ar": "يُلغى ولا يُقام، مثل رحلة طيران أو قطار",
+              "exampleDe": "Der Flug fällt wegen des starken Nebels aus.",
+              "exampleAr": "أُلغيت الرحلة بسبب الضباب الكثيف."
+            },
+            {
+              "de": "nicht funktionieren oder nicht mehr arbeiten",
+              "ar": "يتعطل أو يتوقف عن العمل",
+              "exampleDe": "Der Flug fällt wegen des starken Nebels aus.",
+              "exampleAr": "أُلغيت الرحلة بسبب الضباب الكثيف."
+            },
+            {
+              "de": "eine bestimmte Wirkung oder ein Ergebnis haben",
+              "ar": "يأتي بنتيجة أو يظهر بشكل معين",
+              "exampleDe": "Der Flug fällt wegen des starken Nebels aus.",
+              "exampleAr": "أُلغيت الرحلة بسبب الضباب الكثيف."
+            }
+          ],
+          "similarWords": [
+            "entfallen",
+            "abgesagt werden",
+            "nicht stattfinden",
+            "versagen"
+          ]
+        },
+        {
+          "word": "übernehmen",
+          "meanings": [
+            {
+              "de": "eine Aufgabe oder Verantwortung annehmen",
+              "ar": "يتولى مهمة أو مسؤولية",
+              "exampleDe": "Ich übernehme die Verantwortung für diesen Fehler.",
+              "exampleAr": "أتحمل مسؤولية هذا الخطأ."
+            },
+            {
+              "de": "eine Tätigkeit oder Position von jemandem weiterführen",
+              "ar": "يحل محل شخص أو يواصل عمله",
+              "exampleDe": "Ich übernehme die Verantwortung für diesen Fehler.",
+              "exampleAr": "أتحمل مسؤولية هذا الخطأ."
+            },
+            {
+              "de": "Kosten bezahlen",
+              "ar": "يتحمّل التكاليف أو يدفعها",
+              "exampleDe": "Ich übernehme die Verantwortung für diesen Fehler.",
+              "exampleAr": "أتحمل مسؤولية هذا الخطأ."
+            }
+          ],
+          "similarWords": [
+            "annehmen",
+            "verantworten",
+            "fortführen",
+            "sich kümmern um"
+          ]
+        },
+        {
+          "word": "stehen",
+          "meanings": [
+            {
+              "de": "im Stau nicht weiterfahren können",
+              "ar": "يظل عالقًا في الزحام",
+              "exampleDe": "Dein Name steht auf dem Anmeldeformular.",
+              "exampleAr": "اسمك مكتوب في استمارة التسجيل."
+            },
+            {
+              "de": "an einem Gleis oder Gate warten",
+              "ar": "ينتظر عند رصيف قطار أو بوابة سفر",
+              "exampleDe": "Dein Name steht auf dem Anmeldeformular.",
+              "exampleAr": "اسمك مكتوب في استمارة التسجيل."
+            },
+            {
+              "de": "in einer Liste oder einem Fahrplan eingetragen sein",
+              "ar": "يكون مدرجًا في قائمة أو جدول مواعيد",
+              "exampleDe": "Dein Name steht auf dem Anmeldeformular.",
+              "exampleAr": "اسمك مكتوب في استمارة التسجيل."
+            }
+          ],
+          "similarWords": [
+            "sich befinden",
+            "aufrecht sein",
+            "stillstehen",
+            "geschrieben sein"
           ]
         }
       ],
@@ -362,6 +921,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Sie berichtet in ihrem Blog über die Reise.",
               "exampleAr": "تكتب تقريرًا عن الرحلة في مدونتها."
             }
+          ],
+          "similarWords": [
+            "mitteilen",
+            "erzählen",
+            "informieren",
+            "schildern"
           ]
         },
         {
@@ -379,6 +944,64 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Die Waschmaschine läuft wieder.",
               "exampleAr": "تعمل الغسالة مجددًا."
             }
+          ],
+          "similarWords": [
+            "rennen",
+            "gehen",
+            "funktionieren",
+            "ablaufen"
+          ]
+        },
+        {
+          "word": "steigen",
+          "meanings": [
+            {
+              "de": "größer oder höher werden, z. B. Preise oder Interesse",
+              "ar": "يرتفع أو يزداد، مثل الأسعار أو الاهتمام",
+              "exampleDe": "Die Preise für Lebensmittel steigen weiter.",
+              "exampleAr": "تواصل أسعار المواد الغذائية الارتفاع."
+            },
+            {
+              "de": "in ein Verkehrsmittel hineingehen",
+              "ar": "يركب وسيلة مواصلات",
+              "exampleDe": "Die Preise für Lebensmittel steigen weiter.",
+              "exampleAr": "تواصل أسعار المواد الغذائية الارتفاع."
+            },
+            {
+              "de": "auf einen Berg oder eine Treppe hinaufgehen",
+              "ar": "يصعد جبلًا أو درجًا",
+              "exampleDe": "Die Preise für Lebensmittel steigen weiter.",
+              "exampleAr": "تواصل أسعار المواد الغذائية الارتفاع."
+            }
+          ],
+          "similarWords": [
+            "zunehmen",
+            "ansteigen",
+            "klettern",
+            "einsteigen"
+          ]
+        },
+        {
+          "word": "sinken",
+          "meanings": [
+            {
+              "de": "kleiner oder niedriger werden",
+              "ar": "ينخفض أو يتراجع",
+              "exampleDe": "Die Zahl der Arbeitslosen sinkt langsam.",
+              "exampleAr": "ينخفض عدد العاطلين عن العمل ببطء."
+            },
+            {
+              "de": "unter die Wasseroberfläche gehen",
+              "ar": "يغرق أو يهبط تحت سطح الماء",
+              "exampleDe": "Die Zahl der Arbeitslosen sinkt langsam.",
+              "exampleAr": "ينخفض عدد العاطلين عن العمل ببطء."
+            }
+          ],
+          "similarWords": [
+            "abnehmen",
+            "fallen",
+            "zurückgehen",
+            "absinken"
           ]
         }
       ],
@@ -411,6 +1034,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Gib nicht auf, du schaffst das!",
               "exampleAr": "لا تستسلم، ستنجح في ذلك!"
             }
+          ],
+          "similarWords": [
+            "abbrechen",
+            "verzichten",
+            "kapitulieren",
+            "erteilen"
           ]
         },
         {
@@ -428,6 +1057,64 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Die Stadt entwickelt sich schnell.",
               "exampleAr": "تتطور المدينة بسرعة."
             }
+          ],
+          "similarWords": [
+            "entwerfen",
+            "gestalten",
+            "hervorbringen",
+            "sich entfalten"
+          ]
+        },
+        {
+          "word": "bedienen",
+          "meanings": [
+            {
+              "de": "ein Gerät oder eine Maschine benutzen/steuern",
+              "ar": "يشغّل جهازًا أو يتحكم في آلة",
+              "exampleDe": "Kannst du diese Maschine sicher bedienen?",
+              "exampleAr": "هل تستطيع تشغيل هذه الآلة بأمان؟"
+            },
+            {
+              "de": "einen Kunden im Geschäft oder Restaurant betreuen",
+              "ar": "يخدم زبونًا في متجر أو مطعم",
+              "exampleDe": "Kannst du diese Maschine sicher bedienen?",
+              "exampleAr": "هل تستطيع تشغيل هذه الآلة بأمان؟"
+            },
+            {
+              "de": "eine Person bedienen: ihr Essen oder Getränke bringen",
+              "ar": "يقدّم الطعام أو الشراب لشخص",
+              "exampleDe": "Kannst du diese Maschine sicher bedienen?",
+              "exampleAr": "هل تستطيع تشغيل هذه الآلة بأمان؟"
+            }
+          ],
+          "similarWords": [
+            "benutzen",
+            "steuern",
+            "betreuen",
+            "servieren"
+          ]
+        },
+        {
+          "word": "herstellen",
+          "meanings": [
+            {
+              "de": "ein Produkt produzieren",
+              "ar": "يصنّع منتجًا",
+              "exampleDe": "Die Firma stellt Möbel aus Holz her.",
+              "exampleAr": "تصنع الشركة أثاثًا من الخشب."
+            },
+            {
+              "de": "eine Verbindung oder einen Kontakt schaffen",
+              "ar": "ينشئ اتصالًا أو تواصلًا",
+              "exampleDe": "Die Firma stellt Möbel aus Holz her.",
+              "exampleAr": "تصنع الشركة أثاثًا من الخشب."
+            }
+          ],
+          "similarWords": [
+            "produzieren",
+            "fertigen",
+            "erzeugen",
+            "anfertigen"
           ]
         }
       ],
@@ -460,6 +1147,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Nach dem Gespräch fühle ich mich erleichtert.",
               "exampleAr": "أشعر بالارتياح بعد المحادثة."
             }
+          ],
+          "similarWords": [
+            "empfinden",
+            "spüren",
+            "sich erleben",
+            "sich befinden"
           ]
         },
         {
@@ -477,6 +1170,87 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Der Film hat mich tief bewegt.",
               "exampleAr": "أثر الفيلم فيّ بشدة."
             }
+          ],
+          "similarWords": [
+            "verschieben",
+            "verlagern",
+            "rühren",
+            "emotional berühren"
+          ]
+        },
+        {
+          "word": "behandeln",
+          "meanings": [
+            {
+              "de": "einen kranken Menschen medizinisch versorgen",
+              "ar": "يعالج مريضًا طبيًا",
+              "exampleDe": "Die Ärztin behandelt den Patienten wegen einer Infektion.",
+              "exampleAr": "تعالج الطبيبة المريض بسبب عدوى."
+            },
+            {
+              "de": "ein Thema ausführlich besprechen",
+              "ar": "يتناول موضوعًا ويناقشه بالتفصيل",
+              "exampleDe": "Die Ärztin behandelt den Patienten wegen einer Infektion.",
+              "exampleAr": "تعالج الطبيبة المريض بسبب عدوى."
+            },
+            {
+              "de": "eine Person auf eine bestimmte Weise behandeln",
+              "ar": "يعامل شخصًا بطريقة معينة",
+              "exampleDe": "Die Ärztin behandelt den Patienten wegen einer Infektion.",
+              "exampleAr": "تعالج الطبيبة المريض بسبب عدوى."
+            }
+          ],
+          "similarWords": [
+            "therapieren",
+            "versorgen",
+            "erörtern",
+            "umgehen mit"
+          ]
+        },
+        {
+          "word": "verschreiben",
+          "meanings": [
+            {
+              "de": "ein Medikament oder eine Therapie ärztlich verordnen",
+              "ar": "يصف دواءً أو علاجًا طبيًا",
+              "exampleDe": "Der Arzt verschreibt ihr ein Antibiotikum.",
+              "exampleAr": "يصف لها الطبيب مضادًا حيويًا."
+            },
+            {
+              "de": "ein Wort falsch schreiben",
+              "ar": "يكتب كلمة بطريقة إملائية خاطئة",
+              "exampleDe": "Der Arzt verschreibt ihr ein Antibiotikum.",
+              "exampleAr": "يصف لها الطبيب مضادًا حيويًا."
+            }
+          ],
+          "similarWords": [
+            "verordnen",
+            "auf Rezept geben",
+            "aufschreiben",
+            "sich verschreiben"
+          ]
+        },
+        {
+          "word": "überweisen",
+          "meanings": [
+            {
+              "de": "einen Patienten zu einem Facharzt schicken",
+              "ar": "يحوّل مريضًا إلى طبيب متخصص",
+              "exampleDe": "Die Hausärztin überweist den Patienten an einen Kardiologen.",
+              "exampleAr": "تحوّل طبيبة الأسرة المريض إلى طبيب قلب."
+            },
+            {
+              "de": "Geld auf ein anderes Konto transferieren",
+              "ar": "يحوّل أموالًا إلى حساب آخر",
+              "exampleDe": "Die Hausärztin überweist den Patienten an einen Kardiologen.",
+              "exampleAr": "تحوّل طبيبة الأسرة المريض إلى طبيب قلب."
+            }
+          ],
+          "similarWords": [
+            "transferieren",
+            "weiterleiten",
+            "übermitteln",
+            "an einen Facharzt schicken"
           ]
         }
       ],
@@ -509,6 +1283,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Darf ich Ihnen eine Frage stellen?",
               "exampleAr": "هل يمكنني أن أطرح عليك سؤالًا؟"
             }
+          ],
+          "similarWords": [
+            "aufstellen",
+            "platzieren",
+            "positionieren",
+            "abstellen"
           ]
         },
         {
@@ -526,6 +1306,64 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Die Lampe hängt über dem Esstisch.",
               "exampleAr": "يتدلى المصباح فوق طاولة الطعام."
             }
+          ],
+          "similarWords": [
+            "aufhängen",
+            "befestigen",
+            "baumeln",
+            "herunterhängen"
+          ]
+        },
+        {
+          "word": "ziehen",
+          "meanings": [
+            {
+              "de": "in eine andere Wohnung oder Stadt umziehen",
+              "ar": "ينتقل للسكن في شقة أو مدينة أخرى",
+              "exampleDe": "Wir ziehen im März nach Hamburg.",
+              "exampleAr": "سننتقل إلى هامبورج في مارس."
+            },
+            {
+              "de": "etwas mit Kraft bewegen oder hinter sich her bewegen",
+              "ar": "يسحب أو يجر شيئًا بقوة",
+              "exampleDe": "Wir ziehen im März nach Hamburg.",
+              "exampleAr": "سننتقل إلى هامبورج في مارس."
+            },
+            {
+              "de": "eine Linie oder Grenze zeichnen",
+              "ar": "يرسم خطًا أو حدًا",
+              "exampleDe": "Wir ziehen im März nach Hamburg.",
+              "exampleAr": "سننتقل إلى هامبورج في مارس."
+            }
+          ],
+          "similarWords": [
+            "umziehen",
+            "schleppen",
+            "zerren",
+            "heranziehen"
+          ]
+        },
+        {
+          "word": "einziehen",
+          "meanings": [
+            {
+              "de": "in eine neue Wohnung einziehen und dort wohnen",
+              "ar": "ينتقل إلى شقة جديدة ويسكنها",
+              "exampleDe": "Wir ziehen nächste Woche in die neue Wohnung ein.",
+              "exampleAr": "سننتقل إلى الشقة الجديدة الأسبوع القادم."
+            },
+            {
+              "de": "Geld oder eine Zahlung kassieren",
+              "ar": "يحصل على مبلغ أو يستوفي دفعة مالية",
+              "exampleDe": "Wir ziehen nächste Woche in die neue Wohnung ein.",
+              "exampleAr": "سننتقل إلى الشقة الجديدة الأسبوع القادم."
+            }
+          ],
+          "similarWords": [
+            "eine Wohnung beziehen",
+            "umziehen",
+            "Geld kassieren",
+            "einnehmen"
           ]
         }
       ],
@@ -558,6 +1396,12 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Die Sitzung findet morgen um zehn Uhr statt.",
               "exampleAr": "يُعقد الاجتماع غدًا الساعة العاشرة."
             }
+          ],
+          "similarWords": [
+            "geschehen",
+            "sich ereignen",
+            "veranstaltet werden",
+            "sich abspielen"
           ]
         },
         {
@@ -575,6 +1419,64 @@ window.SPEKTRUM_DICTIONARY = {
               "exampleDe": "Wir wählen zwischen zwei Angeboten aus.",
               "exampleAr": "نختار بين عرضين."
             }
+          ],
+          "similarWords": [
+            "aussuchen",
+            "wählen",
+            "selektieren",
+            "bestimmen"
+          ]
+        },
+        {
+          "word": "geben",
+          "meanings": [
+            {
+              "de": "jemandem etwas überreichen",
+              "ar": "يعطي شخصًا شيئًا",
+              "exampleDe": "Gib mir bitte den Schlüssel.",
+              "exampleAr": "من فضلك أعطني المفتاح."
+            },
+            {
+              "de": "eine Veranstaltung organisieren, z. B. ein Konzert geben",
+              "ar": "يحيي أو يقدم فعالية، مثل حفل موسيقي",
+              "exampleDe": "Gib mir bitte den Schlüssel.",
+              "exampleAr": "من فضلك أعطني المفتاح."
+            },
+            {
+              "de": "es gibt: vorhanden sein",
+              "ar": "يوجد أو يتوفر",
+              "exampleDe": "Gib mir bitte den Schlüssel.",
+              "exampleAr": "من فضلك أعطني المفتاح."
+            }
+          ],
+          "similarWords": [
+            "überreichen",
+            "aushändigen",
+            "anbieten",
+            "veranstalten"
+          ]
+        },
+        {
+          "word": "ausverkauft",
+          "meanings": [
+            {
+              "de": "alle Eintrittskarten oder Waren sind verkauft",
+              "ar": "نفدت كل التذاكر أو البضائع",
+              "exampleDe": "Die Konzertkarten sind schon ausverkauft.",
+              "exampleAr": "نفدت تذاكر الحفل بالفعل."
+            },
+            {
+              "de": "keine Plätze oder Exemplare mehr verfügbar haben",
+              "ar": "لم تعد هناك أماكن أو نسخ متاحة",
+              "exampleDe": "Die Konzertkarten sind schon ausverkauft.",
+              "exampleAr": "نفدت تذاكر الحفل بالفعل."
+            }
+          ],
+          "similarWords": [
+            "vergriffen",
+            "restlos verkauft",
+            "nicht mehr erhältlich",
+            "ausgebucht"
           ]
         }
       ],
