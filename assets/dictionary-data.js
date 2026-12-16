@@ -16,6 +16,19 @@ window.SPEKTRUM_DICTIONARY = {
               "ar": "يصنع أو يُحضّر شيئًا"
             }
           ]
+        },
+        {
+          "word": "haben",
+          "meanings": [
+            {
+              "de": "etwas besitzen",
+              "ar": "يمتلك شيئًا"
+            },
+            {
+              "de": "Zeit, einen Termin oder eine Verpflichtung haben",
+              "ar": "يكون لديه وقت أو موعد أو التزام"
+            }
+          ]
         }
       ],
       "synonymGroups": [
@@ -184,15 +197,28 @@ window.SPEKTRUM_DICTIONARY = {
       "id": "k6",
       "words": [
         {
-          "word": "halten",
+          "word": "fühlen",
           "meanings": [
             {
-              "de": "eine bestimmte Dauer bestehen bleiben",
-              "ar": "يستمر أو يدوم لمدة معينة"
+              "de": "eine körperliche Empfindung wahrnehmen",
+              "ar": "يشعر بإحساس جسدي"
             },
             {
-              "de": "etwas in der Hand festhalten",
-              "ar": "يمسك شيئًا بيده"
+              "de": "einen emotionalen Zustand erleben",
+              "ar": "يشعر بحالة عاطفية أو نفسية"
+            }
+          ]
+        },
+        {
+          "word": "schenken",
+          "meanings": [
+            {
+              "de": "jemandem ein Geschenk geben",
+              "ar": "يهدي شخصًا هدية"
+            },
+            {
+              "de": "jemandem Zeit oder Aufmerksamkeit geben",
+              "ar": "يمنح شخصًا وقتًا أو اهتمامًا"
             }
           ]
         }
@@ -212,15 +238,28 @@ window.SPEKTRUM_DICTIONARY = {
       "id": "k7",
       "words": [
         {
-          "word": "halten",
+          "word": "sprechen",
           "meanings": [
             {
-              "de": "einen Vortrag oder eine Rede präsentieren",
-              "ar": "يلقي محاضرة أو خطابًا"
+              "de": "eine Sprache benutzen",
+              "ar": "يتحدث بلغة معينة"
             },
             {
-              "de": "ein Fahrzeug anhalten oder stoppen",
-              "ar": "يوقف مركبة أو يتوقف بها"
+              "de": "mit jemandem ein Gespräch führen oder ein Thema besprechen",
+              "ar": "يتحدث مع شخص أو يناقش موضوعًا"
+            }
+          ]
+        },
+        {
+          "word": "reisen",
+          "meanings": [
+            {
+              "de": "an einen anderen Ort fahren",
+              "ar": "يسافر إلى مكان آخر"
+            },
+            {
+              "de": "unterwegs sein und verschiedene Orte besuchen",
+              "ar": "يتنقل ويزور أماكن مختلفة"
             }
           ]
         }
