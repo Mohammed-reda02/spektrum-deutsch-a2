@@ -2259,7 +2259,7 @@ header.no-print #siteBadge {
    for the edit action and keep the visit counter visible on small screens. */
 #sidebarAccountActions #penAdminBtn {
   background: var(--sp-premium, #C5A059) !important;
-  color: var(--sp-primary, #5E1D24) !important;
+  color: var(--sp-primary, #0B3D91) !important;
   border: 1px solid var(--sp-premium, #C5A059) !important;
 }
 #sidebarAccountActions #penAdminBtn:hover {
@@ -3027,7 +3027,7 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
   background-color:var(--sp-primary) !important;
   color:#FFFFFF !important;
   border-color:rgba(197,160,89,.42) !important;
-  box-shadow:0 14px 34px rgba(94,29,36,.14) !important;
+  box-shadow:0 14px 34px rgba(11,61,145,.14) !important;
 }
 #contentViewport .chapter-hero .home-book-title,
 #contentViewport .chapter-hero .chapter-title-de,
@@ -3611,7 +3611,7 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
   border-color:var(--dark-accent-gold-hover) !important;
 }
 .dark #editModeBanner {
-  background:#3A2D18 !important;
+  background:var(--dark-explain-bg) !important;
   color:#FFF2D6 !important;
   border-color:var(--dark-accent-gold) !important;
 }
