@@ -312,3 +312,41 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-index-empty {
 #contentViewport .dictionary-meaning-item:first-child { padding-top: 0; border-top: 0; }
 #contentViewport .dictionary-meaning-de { color: var(--sp-text, var(--text-main)); font-size: 13px; line-height: 1.55; font-weight: 650; }
 #contentViewport .dictionary-meaning-ar { color: var(--sp-muted, var(--text-muted)); font-size: 12px; line-height: 1.65; }
+
+/* Compact lesson rows: keep all 12 chapters visible like the exam index. */
+.redesign-section-submenu .redesign-chapter-group {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 34px;
+  padding: 3px 6px !important;
+}
+.redesign-section-submenu .redesign-chapter-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+  gap: 6px;
+  padding: 4px 7px !important;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.redesign-section-submenu .redesign-chapter-metrics {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 0;
+  flex-wrap: nowrap;
+  gap: 7px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.redesign-section-submenu .redesign-chapter-metric {
+  gap: 3px;
+  font-size: 10px;
+}
+.redesign-section-submenu .redesign-chapter-metric strong {
+  font-size: 10px;
+}
