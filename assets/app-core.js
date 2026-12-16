@@ -48,6 +48,7 @@
         const allowedViews = [
           "home",
           "book",
+          "dictionary",
           "appendix",
           "dialogues",
           "quiz",
@@ -73,6 +74,7 @@
         switchViewMode(
           saved.view,
           saved.view === "book" && !isChapterIndexView,
+          true,
         );
 
         requestAnimationFrame(() => {
@@ -84,6 +86,12 @@
           });
         });
       }
+      // Persist the active page and reading position when the tab is hidden or reloaded.
+      window.addEventListener("pagehide", saveNavigationState);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") saveNavigationState();
+      });
+
       let isEditMode = false;
       let editingContentTarget = null;
 
@@ -1347,7 +1355,7 @@
         }
       }
 
-      function switchViewMode(mode, preserveBookLesson = false) {
+      function switchViewMode(mode, preserveBookLesson = false, skipScrollToTop = false) {
         if (currentViewMode === "quiz" && mode !== "quiz") examSaveActive();
         currentViewMode = mode;
         updateModeButtonsUI();
@@ -1372,8 +1380,10 @@
           renderProgressView();
         }
         const mainScroller = document.getElementById("mainContentArea");
-        if (mainScroller) mainScroller.scrollTop = 0;
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (!skipScrollToTop) {
+          if (mainScroller) mainScroller.scrollTop = 0;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
         saveNavigationState();
       }
 
@@ -2302,9 +2312,9 @@ function normalizeMixedDirectionSubtree(root) {
           </div>
 
           <div class="space-y-2">${rulesHTML}</div>
+          ${dictionaryHTML}
           ${dialoguesHTML}
           ${structuresHTML}
-          ${dictionaryHTML}
 
           <div class="no-print pt-4 flex flex-wrap items-center justify-between gap-3">
             ${
@@ -2996,9 +3006,12 @@ function normalizeMixedDirectionSubtree(root) {
       // ==================== QUIZ & EXAM ENGINE ====================
       function selectQuizChapter(chId) {
         selectedQuizChapter = chId;
+        currentViewMode = "quiz";
+        updateModeButtonsUI();
         initQuizSession(chId);
         renderSidebarChapters();
         renderQuizView();
+        saveNavigationState();
         window.scrollTo({ top: 0, behavior: "smooth" });
         const sidebar = document.getElementById("sidebarNav");
         if (
@@ -3008,7 +3021,6 @@ function normalizeMixedDirectionSubtree(root) {
           toggleSidebar();
         }
       }
-
       function getAllOrderedQuestions() {
         let allQ = [];
         bookData.forEach((ch) => {
