@@ -500,7 +500,7 @@ body { background:#FFFFFF !important; color:#171717 !important; }
 #contentViewport a, #contentViewport .text-brand-700,
 #contentViewport .text-brand-800 { color:var(--sp-primary); }
 
-/* Dark mode stays genuinely dark, with the original wine/red accents. */
+/* Dark mode stays genuinely dark, with the original theme/red accents. */
 
 
 .dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:var(--sp-dark-surface) !important; }
@@ -703,7 +703,7 @@ header.no-print {
   color:#FFFFFF !important;
 }
 
-/* Dashboard cards and exam cards: neutral surfaces, wine/coral accents only. */
+/* Dashboard cards and exam cards: neutral surfaces, primary/coral accents only. */
 #contentViewport .book-page,
 #contentViewport .bg-white,
 #contentViewport .bg-slate-50,
@@ -765,7 +765,7 @@ header.no-print {
   color:#FFFFFF !important;
 }
 
-/* Dark mode: true charcoal surfaces with the same wine/coral accents. */
+/* Dark mode: true charcoal surfaces with the same primary/coral accents. */
 .dark body { background:#101010 !important; color:#F5F5F5 !important; }
 .dark header.no-print { background:#171012 !important; border-color:var(--sp-dark-border) !important; }
 .dark #siteLogo, .dark #siteBadge { background:#FFFFFF !important; color:var(--sp-primary) !important; }
@@ -1314,7 +1314,7 @@ header #themeIcon { color:#FCD34D !important; }
 /* Balanced identity palette: theme primary remains primary; muted green is a restrained accent. */
 
 
-/* Header brand blocks: remove the amber/teal clash and use a crisp wine treatment. */
+/* Header brand blocks: remove the amber/teal clash and use a crisp theme treatment. */
 header.no-print #siteLogo {
   background: var(--sp-primary) !important;
   color: #FFFFFF !important;
@@ -1366,7 +1366,7 @@ header.no-print #siteBadge {
   color: #FFFFFF !important;
 }
 
-/* Keep the mobile navigation consistent with the same wine + muted-green balance. */
+/* Keep the mobile navigation consistent with the same primary + muted-green balance. */
 .dock-action:hover,
 .dock-action[aria-expanded="true"] {
   background: var(--sp-accent-green) !important;
@@ -1992,7 +1992,7 @@ header.no-print button[onclick="toggleSidebar()"] {
 
 
 /* Premium palette refinement: sage for interaction, champagne gold for
-   exceptional highlights, and the specified ivory/wine surfaces in both modes. */
+   exceptional highlights, and the specified ivory/theme surfaces in both modes. */
 .redesign-nav-btn:hover,
 .redesign-nav-btn.is-active,
 .redesign-index-link:hover,
