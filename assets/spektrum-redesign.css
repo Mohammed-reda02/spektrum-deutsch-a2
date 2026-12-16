@@ -6382,3 +6382,21 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .d
     color: #E6EDF8 !important;
   }
 }
+ 
+/* Final dark-mode counterpart for section-level Tailwind gradient banners.
+   This must follow the light rule above so it wins in dark mode as well. */
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] {
+  background-color:var(--dark-banner-bg) !important;
+  background-image:linear-gradient(112deg,var(--dark-banner-bg) 0%,var(--sp-dark-primary) 58%,var(--sp-dark-secondary) 100%) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(226,178,91,.42) !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h1,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h2,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h3,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] p,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .ar-text {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
