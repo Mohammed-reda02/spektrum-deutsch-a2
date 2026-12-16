@@ -1357,6 +1357,8 @@
         } else if (mode === "book") {
           if (!preserveBookLesson) isChapterIndexView = true;
           renderBookView();
+        } else if (mode === "dictionary") {
+          if (typeof window.openDictionaryPage === "function") window.openDictionaryPage();
         } else if (mode === "appendix") {
           renderAppendixView();
         } else if (mode === "dialogues") {
@@ -1593,6 +1595,14 @@
             title: "Kapitel",
             desc: "Alle Grammatikregeln, Tabellen und Beispiele.",
             count: `${totalChapters} Kapitel`,
+          },
+          {
+            mode: "dictionary",
+            icon: "fa-book-atlas",
+            color: "brand",
+            title: "Wörterbuch",
+            desc: "Mehrere Bedeutungen und Synonyme nach Kapitel.",
+            count: "K1–K12",
           },
           {
             mode: "appendix",
@@ -2235,6 +2245,25 @@ function normalizeMixedDirectionSubtree(root) {
       `
             : "";
 
+        const chapterDictionary = (window.SPEKTRUM_DICTIONARY?.chapters || []).find((item) => item.id === ch.id);
+        const dictionaryHTML = chapterDictionary ? `
+          <section class="chapter-dictionary-section book-page rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-base sm:text-lg">Wörterbuch • Mehrere Bedeutungen & Synonyme</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${(chapterDictionary.words || []).map(entry => `
+                <article class="dictionary-word-card rounded-xl p-3.5">
+                  <h4 class="dictionary-word-term font-extrabold" dir="ltr" lang="de">${entry.word}</h4>
+                  <ol class="dictionary-meanings-list mt-2 space-y-2">${entry.meanings.map((meaning,index)=>`
+                    <li class="dictionary-meaning-item"><p class="dictionary-meaning-de" dir="ltr" lang="de">${index+1}. ${meaning.de}</p><p class="dictionary-meaning-ar" dir="rtl" lang="ar">${meaning.ar}</p></li>
+                  `).join("")}</ol>
+                </article>`).join("")}
+            </div>
+            ${(chapterDictionary.synonymGroups || []).length ? `
+              <h4 class="font-bold text-sm">Synonyme • كلمات مترادفة أو متقاربة</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${chapterDictionary.synonymGroups.map(group=>`
+                <article class="dictionary-word-card rounded-xl p-3.5"><p class="dictionary-word-term font-extrabold" dir="ltr" lang="de">${group.words.join(" • ")}</p><p class="dictionary-meaning-de mt-1" dir="ltr" lang="de">${group.meaning}</p><p class="dictionary-meaning-ar" dir="rtl" lang="ar">${group.ar}</p></article>
+              `).join("")}</div>` : ""}
+          </section>` : "";
         const idx = bookData.findIndex((c) => c.id === ch.id);
         const prevCh = idx > 0 ? bookData[idx - 1] : null;
         const nextCh = idx < bookData.length - 1 ? bookData[idx + 1] : null;
@@ -2274,6 +2303,7 @@ function normalizeMixedDirectionSubtree(root) {
           <div class="space-y-2">${rulesHTML}</div>
           ${dialoguesHTML}
           ${structuresHTML}
+          ${dictionaryHTML}
 
           <div class="no-print pt-4 flex flex-wrap items-center justify-between gap-3">
             ${
