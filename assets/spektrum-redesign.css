@@ -2850,8 +2850,8 @@ header.no-print #siteBadge {
   color-scheme: light;
 
   /* Ocean blue, forest green and warm amber — Light */
-  --header-bg:#0B3D91;
-  --banner-bg:#0B3D91;
+  --header-bg:var(--primary-ocean);
+  --banner-bg:var(--primary-ocean);
   --accent-gold:#E2B25B;
   --accent-gold-hover:#C99A46;
   --rule-bg:#E3F2FD;
@@ -2869,8 +2869,8 @@ header.no-print #siteBadge {
   --ui-border:#D1E5F7;
 
   /* Dark-mode semantic counterparts */
-  --dark-header-bg:#0F2B5B;
-  --dark-banner-bg:#0F2B5B;
+  --dark-header-bg:var(--dark-primary-ocean);
+  --dark-banner-bg:var(--dark-primary-ocean);
   --dark-accent-gold:#E2B25B;
   --dark-accent-gold-hover:#F0C879;
   --dark-rule-bg:#132E4F;
@@ -2888,28 +2888,28 @@ header.no-print #siteBadge {
   --dark-ui-border:#2A3759;
 
   /* Backwards-compatible tokens used by the existing redesign layers */
-  --sp-primary:#0B3D91;
-  --sp-secondary:#15803D;
+  --sp-primary:var(--primary-ocean);
+  --sp-secondary:var(--secondary-sky);
   --sp-accent:#D97706;
   --sp-premium:#E2B25B;
   --sp-page:#E8F6FF;
   --sp-surface:#FFFFFF;
   --sp-text:#051B40;
-  --sp-primary-soft:#E3F2FD;
-  --sp-secondary-soft:#E6F4EA;
+  --sp-primary-soft:var(--rule-bg);
+  --sp-secondary-soft:var(--structure-bg);
   --sp-accent-soft:#FFF9C4;
   --sp-border:#D1E5F7;
-  --sp-dark-primary:#60A5FA;
+  --sp-dark-primary:var(--dark-secondary-sky);
   --sp-dark-secondary:#4ADE80;
   --sp-dark-accent:#F2B84B;
   --sp-dark-premium:#E2B25B;
-  --sp-dark-page:#0B132B;
-  --sp-dark-surface:#1C2541;
+  --sp-dark-page:var(--dark-site-bg);
+  --sp-dark-surface:var(--dark-card-bg);
   --sp-dark-text:#F1F5F9;
-  --sp-dark-primary-soft:#132E4F;
-  --sp-dark-secondary-soft:#123324;
+  --sp-dark-primary-soft:var(--dark-rule-bg);
+  --sp-dark-secondary-soft:var(--dark-structure-bg);
   --sp-dark-accent-soft:#332A15;
-  --sp-dark-border:#2A3759;
+  --sp-dark-border:var(--dark-border-color);
   --sp-crimson:var(--sp-primary);
   --sp-coral:var(--badge-pink-text);
   --sp-bright:var(--sp-dark-primary);
