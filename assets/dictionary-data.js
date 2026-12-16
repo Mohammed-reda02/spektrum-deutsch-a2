@@ -145,7 +145,9 @@ window.SPEKTRUM_DICTIONARY = {
           "meanings": [
             {
               "de": "sich an einem bestimmten Ort befinden",
-              "ar": "يقع أو يوجد في مكان معين"
+              "ar": "يقع أو يوجد في مكان معين",
+              "exampleDe": "Das Museum befindet sich an einem bestimmten Ort im Stadtzentrum.",
+              "exampleAr": "يقع المتحف في موقع محدد بوسط المدينة."
             },
             {
               "de": "die Ursache eines Problems sein",
