@@ -1545,7 +1545,7 @@ header.no-print #themeIcon { color:#FFFFFF !important; }
 .redesign-section-submenu { border-left-color:#B8CFC1 !important; }
 .redesign-index-link { color:var(--sp-text) !important; }
 .redesign-index-link-meta, .redesign-index-empty { color:#75676A !important; }
-.redesign-chapter-title, .redesign-exam-link {
+.redesign-exam-link {
   background:var(--sp-surface) !important;
   color:var(--sp-primary) !important;
   border-color:var(--sp-border) !important;
@@ -2107,7 +2107,6 @@ html, body,
 #contentViewport .overflow-hidden.bg-white,
 #contentViewport .grammar-rule-card,
 .exam-index-card,
-.redesign-chapter-title,
 .redesign-exam-link {
   background: var(--sp-surface) !important;
 }
