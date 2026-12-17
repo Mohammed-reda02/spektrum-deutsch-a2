@@ -20,6 +20,14 @@
         measurementId: "G-HGWDFQF483",
       });
       const auth = getAuth(app);
+      // Set persistent auth before the user taps the Google button. Awaiting
+      // setPersistence inside the click handler can consume mobile user activation
+      // and cause the browser/PWA to block the Google popup.
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+      } catch (persistenceError) {
+        console.warn("Could not set Firebase browser persistence:", persistenceError);
+      }
       let db = null;
       let doc, getDoc, setDoc, collection, getDocs, deleteDoc, onSnapshot;
       let firestoreApiPromise = null;
@@ -522,41 +530,51 @@
 
       let profileMenuHome = null;
       let profileMenuAnchor = null;
+      function getProfileMenuTrigger() {
+        const userBox = document.getElementById("userBox");
+        const signedIn = userBox && getComputedStyle(userBox).display !== "none";
+        return signedIn
+          ? document.getElementById("userPhotoButton")
+          : document.getElementById("loginBtn");
+      }
       window.toggleProfileMenu = function(event) {
         event?.stopPropagation();
         const menu = document.getElementById("profileDropdownMenu");
-        const button = document.getElementById("userPhotoButton");
+        const button = getProfileMenuTrigger();
         if (!menu || !button) return;
         if (!menu.classList.contains("hidden")) { window.closeProfileMenu(); return; }
         profileMenuHome = menu.parentElement;
         profileMenuAnchor = menu.nextSibling;
         document.body.appendChild(menu);
         const rect = button.getBoundingClientRect();
-        menu.style.position = "fixed";
-        menu.style.zIndex = "2147483647";
         const menuWidth = Math.min(288, window.innerWidth - 16);
         const preferredLeft = rect.right + 8;
-        const menuLeft = preferredLeft + menuWidth <= window.innerWidth - 8 ? preferredLeft : Math.max(8, rect.left - menuWidth - 8);
-        menu.style.left = menuLeft + "px";
-        menu.style.top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - 320)) + "px";
-        menu.style.right = "auto"; menu.style.bottom = "auto";
+        const menuLeft = preferredLeft + menuWidth <= window.innerWidth - 8
+          ? preferredLeft
+          : Math.max(8, rect.left - menuWidth - 8);
+        menu.style.cssText = "position:fixed;z-index:2147483647;left:" + menuLeft + "px;top:" +
+          Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - 320)) + "px;right:auto;bottom:auto";
         menu.classList.remove("hidden");
         button.setAttribute("aria-expanded", "true");
       };
       window.closeProfileMenu = function() {
         const menu = document.getElementById("profileDropdownMenu");
-        const button = document.getElementById("userPhotoButton");
+        const userButton = document.getElementById("userPhotoButton");
+        const loginButton = document.getElementById("loginBtn");
         if (menu) {
           menu.classList.add("hidden");
           menu.removeAttribute("style");
           if (profileMenuHome) profileMenuHome.insertBefore(menu, profileMenuAnchor);
         }
-        button?.setAttribute("aria-expanded", "false");
+        userButton?.setAttribute("aria-expanded", "false");
+        loginButton?.setAttribute("aria-expanded", "false");
       };
       document.addEventListener("click", (event) => {
         const menu = document.getElementById("profileDropdownMenu");
-        const button = document.getElementById("userPhotoButton");
-        if (menu && !menu.contains(event.target) && button && !button.contains(event.target)) window.closeProfileMenu();
+        const userButton = document.getElementById("userPhotoButton");
+        const loginButton = document.getElementById("loginBtn");
+        const clickedTrigger = userButton?.contains(event.target) || loginButton?.contains(event.target);
+        if (menu && !menu.contains(event.target) && !clickedTrigger) window.closeProfileMenu();
       });
 
       window.setSiteFontSize = function(level) {
@@ -669,17 +687,27 @@
           }, 1500);
         },
         async login() {
+          if (!localStorage.getItem(SITE_CONFIG.ID + "_PRIVACY_CONSENT")) {
+            window.openLoginPage?.();
+            return;
+          }
           try {
-            if (!localStorage.getItem(SITE_CONFIG.ID + "_PRIVACY_CONSENT")) {
-              window.openLoginPage?.();
-              return;
-            }
-            // Persist the Google session across browser restarts and reloads.
-            await setPersistence(auth, browserLocalPersistence);
-            await signInWithPopup(auth, new GoogleAuthProvider());
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+            // Start the popup synchronously from the tap/click before awaiting anything.
+            await signInWithPopup(auth, provider);
           } catch (error) {
-            console.error("Persistent Google sign-in failed:", error);
-            setStatus("تعذر تثبيت تسجيل الدخول. حاول فتح الموقع في المتصفح مباشرة.");
+            console.error("Google sign-in failed:", error);
+            const messages = {
+              "auth/popup-blocked": "المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة للموقع وحاول مرة أخرى.",
+              "auth/popup-closed-by-user": "تم إغلاق نافذة Google قبل اكتمال تسجيل الدخول.",
+              "auth/unauthorized-domain": "عنوان الموقع غير مضاف إلى النطاقات المسموح بها في Firebase Authentication.",
+              "auth/network-request-failed": "تعذر الاتصال بخدمة Google. تحقق من الإنترنت وحاول مرة أخرى.",
+              "auth/operation-not-allowed": "تسجيل الدخول باستخدام Google غير مفعّل في إعدادات Firebase لهذا المشروع."
+            };
+            const message = messages[error?.code] || ("تعذر تسجيل الدخول بحساب Google: " + (error?.code || error?.message || "خطأ غير معروف"));
+            setStatus(message);
+            window.showToast?.(message);
           }
         },
         async logout() {
@@ -797,6 +825,10 @@
         window.SPEKTRUM_PROGRESS_STORAGE_KEY = userProgressKey;
         $("loginBtn").style.display = u ? "none" : "";
         $("userBox").style.display = u ? "flex" : "none";
+        const profileHeader = $("profileAccountHeader");
+        const loginAction = $("profileLoginAction");
+        if (profileHeader) profileHeader.style.display = u ? "" : "none";
+        if (loginAction) loginAction.style.display = u ? "none" : "";
 
         if (!u) {
           if (typeof window.SPEKTRUM_HANDLE_AUTH_CHANGE === "function") {
