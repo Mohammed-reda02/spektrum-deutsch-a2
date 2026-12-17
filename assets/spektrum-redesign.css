@@ -6399,3 +6399,29 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .d
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }
+
+
+
+/* Theme reveal and lesson-banner surface audit: the circular snapshot must be the only transition layer. */
+#contentViewport .chapter-hero .chapter-description,
+#contentViewport .chapter-hero .chapter-curriculum,
+#contentViewport .lesson-hero .chapter-description,
+#contentViewport .lesson-hero .chapter-curriculum,
+#contentViewport .chapter-hero .index-curriculum-banner,
+#contentViewport .lesson-hero .index-curriculum-banner {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#contentViewport .chapter-hero .chapter-description::before,
+#contentViewport .chapter-hero .chapter-description::after,
+#contentViewport .chapter-hero .chapter-curriculum::before,
+#contentViewport .chapter-hero .chapter-curriculum::after,
+#contentViewport .lesson-hero .chapter-description::before,
+#contentViewport .lesson-hero .chapter-description::after,
+#contentViewport .lesson-hero .chapter-curriculum::before,
+#contentViewport .lesson-hero .chapter-curriculum::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
