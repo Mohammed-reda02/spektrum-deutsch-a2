@@ -2844,14 +2844,14 @@ header.no-print #siteBadge {
 }
 
 /* SPEKTRUM THEME 5 — final palette normalization.
-   All general UI uses theme primary / sage / champagne / warm ivory.
+   All general UI uses burgundy / sage / champagne / warm ivory.
    Grammar explanation, Satzbau and token colors are preserved as teaching exceptions. */
 :root {
   color-scheme: light;
 
-  /* Ocean blue, forest green and warm amber — Light */
-  --header-bg:var(--primary-ocean);
-  --banner-bg:var(--primary-ocean);
+  /* Rich Luxury Burgundy & Educational Pastels — Light */
+  --header-bg:#4A1521;
+  --banner-bg:#4A1521;
   --accent-gold:#E2B25B;
   --accent-gold-hover:#C99A46;
   --rule-bg:#E3F2FD;
@@ -2861,55 +2861,56 @@ header.no-print #siteBadge {
   --structure-bg:#E6F4EA;
   --structure-border:#16A34A;
   --badge-pink-bg:#FFEEEA;
-  --badge-pink-text:var(--sp-primary);
-  --site-bg:#E8F6FF;
+  --badge-pink-text:#C93B2B;
+  --site-bg:#FBF9F5;
   --card-bg:#FFFFFF;
-  --text-main:#051B40;
-  --text-muted:#5C7CA6;
-  --ui-border:#D1E5F7;
+  --text-main:#2B0B13;
+  --text-muted:#6B5E61;
+  --ui-border:#E8DDE0;
 
   /* Dark-mode semantic counterparts */
-  --dark-header-bg:var(--dark-primary-ocean);
-  --dark-banner-bg:var(--dark-primary-ocean);
+  --dark-header-bg:#210D13;
+  --dark-banner-bg:#210D13;
   --dark-accent-gold:#E2B25B;
   --dark-accent-gold-hover:#F0C879;
-  --dark-rule-bg:#132E4F;
+  --dark-rule-bg:#172B3D;
   --dark-rule-border:#60A5FA;
-  --dark-explain-bg:#332A15;
+  --dark-explain-bg:#3A2D18;
   --dark-explain-border:#F2B84B;
-  --dark-structure-bg:#123324;
+  --dark-structure-bg:#173329;
   --dark-structure-border:#4ADE80;
-  --dark-badge-pink-bg:var(--sp-primary);
+  --dark-badge-pink-bg:#3B211F;
   --dark-badge-pink-text:#FFB6A7;
-  --dark-site-bg:#0B132B;
-  --dark-card-bg:#1C2541;
-  --dark-text-main:#F1F5F9;
-  --dark-text-muted:#94A3B8;
-  --dark-ui-border:#2A3759;
+  --dark-site-bg:#140A0C;
+  --dark-card-bg:#211318;
+  --dark-text-main:#F8EDF0;
+  --dark-text-muted:#C5B2B6;
+  --dark-ui-border:#49333A;
 
   /* Backwards-compatible tokens used by the existing redesign layers */
-  --sp-primary:var(--primary-ocean);
-  --sp-secondary:var(--secondary-sky);
-  --sp-accent:#D97706;
+  --sp-primary:#4A1521;
+  --sp-secondary:#6B3440;
+  --sp-accent:#E2B25B;
   --sp-premium:#E2B25B;
-  --sp-page:#E8F6FF;
+  --sp-page:#FBF9F5;
   --sp-surface:#FFFFFF;
-  --sp-text:#051B40;
-  --sp-primary-soft:var(--rule-bg);
-  --sp-secondary-soft:var(--structure-bg);
-  --sp-accent-soft:#FFF9C4;
-  --sp-border:#D1E5F7;
-  --sp-dark-primary:var(--dark-secondary-sky);
-  --sp-dark-secondary:#4ADE80;
-  --sp-dark-accent:#F2B84B;
+  --sp-text:#2B0B13;
+  --sp-primary-soft:#F6E9EB;
+  --sp-secondary-soft:#F4E9E7;
+  --sp-accent-soft:#FFF3D8;
+  --sp-border:#E8DDE0;
+  --sp-dark-primary:#9B4657;
+  --sp-dark-secondary:#D09A64;
+  --sp-dark-accent:#E2B25B;
   --sp-dark-premium:#E2B25B;
-  --sp-dark-page:var(--dark-site-bg);
-  --sp-dark-surface:var(--dark-card-bg);
-  --sp-dark-text:#F1F5F9;
-  --sp-dark-primary-soft:var(--dark-rule-bg);
-  --sp-dark-secondary-soft:var(--dark-structure-bg);
-  --sp-dark-accent-soft:#332A15;
-  --sp-dark-border:var(--dark-border-color);
+  --sp-dark-page:#140A0C;
+  --sp-dark-surface:#211318;
+  --sp-dark-text:#F8EDF0;
+  --sp-dark-primary-soft:#3B2028;
+  --sp-dark-secondary-soft:#382A22;
+  --sp-dark-accent-soft:#3A2D18;
+  --sp-dark-border:#49333A;
+  --sp-wine:var(--sp-primary);
   --sp-crimson:var(--sp-primary);
   --sp-coral:var(--badge-pink-text);
   --sp-bright:var(--sp-dark-primary);
@@ -2918,7 +2919,7 @@ header.no-print #siteBadge {
   --sp-paper:var(--site-bg);
   --sp-ink:var(--text-main);
   --sp-dark-bg:var(--dark-site-bg);
-  --sp-dark-surface-raised:#263454;
+  --sp-dark-surface-raised:#302027;
 
   /* Repair legacy references to previously undefined tokens */
   --sp-reading-ivory:var(--site-bg);
@@ -2934,7 +2935,7 @@ header.no-print #siteBadge {
 }
 .dark { color-scheme:dark; }
 html,body,#mainWorkspace,#mainContentShell,#mainContentArea { background:var(--sp-page)!important; color:var(--sp-text)!important; }
-header.no-print { background:var(--sp-primary)!important; color:#fff!important; border-color:rgba(255,255,255,.16)!important; box-shadow:0 8px 26px rgba(11,61,145,.16)!important; }
+header.no-print { background:var(--sp-primary)!important; color:#fff!important; border-color:rgba(255,255,255,.16)!important; box-shadow:0 8px 26px rgba(74,21,33,.16)!important; }
 header.no-print #siteLogo,header.no-print #siteBadge { background:var(--sp-premium)!important; color:var(--sp-primary)!important; border-color:var(--sp-premium)!important; }
 header.no-print #globalSearchInput { background:rgba(11,19,43,.32)!important; color:#fff!important; border-color:rgba(255,255,255,.25)!important; }
 header.no-print #globalSearchInput::placeholder { color:rgba(255,255,255,.72)!important; }
@@ -3197,7 +3198,7 @@ header.no-print #visitCounterBadge { background:rgba(255,255,255,.12)!important;
 .dark #contentViewport button[class*="bg-teal-600"],
 .dark #contentViewport button[class*="bg-purple-700"] {
   background:var(--sp-dark-secondary) !important;
-  color:#0B132B !important;
+  color:var(--dark-banner-bg) !important;
   border-color:var(--sp-dark-secondary) !important;
 }
 .dark #contentViewport button[class*="bg-amber-500"],
@@ -3376,11 +3377,11 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
   border-color:var(--ui-border);
 }
 
-/* Main banners use the shared ocean-blue theme; primary CTAs use warm gold. */
+/* Main banners follow the A2 burgundy theme; primary CTAs use warm gold. */
 #contentViewport .chapter-hero,
 #contentViewport .lesson-hero,
 #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
-  background:linear-gradient(112deg,#0B3D91 0%,#1768B5 62%,#3BA7F2 100%) !important;
+  background:linear-gradient(112deg,var(--sp-primary) 0%,var(--sp-secondary) 62%,var(--sp-accent) 100%) !important;
   color:#FFFFFF !important;
   border-color:rgba(226,178,91,.52) !important;
 }
@@ -3590,7 +3591,7 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
 .dark #contentViewport .chapter-hero,
 .dark #contentViewport .lesson-hero,
 .dark #contentViewport > .space-y-6 > .book-page.bg-gradient-to-r {
-  background:linear-gradient(112deg,#0B132B 0%,#0F2B5B 62%,#17427D 100%) !important;
+  background:linear-gradient(112deg,var(--dark-banner-bg) 0%,var(--sp-dark-primary) 62%,var(--sp-dark-secondary) 100%) !important;
   color:#FFFFFF !important;
   border-color:rgba(226,178,91,.42) !important;
 }
@@ -3703,7 +3704,7 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
    ========================================================= */
 #contentViewport > .space-y-6 > div[class*="bg-gradient-"] {
   background-color:var(--header-bg) !important;
-  background-image:linear-gradient(112deg,#0B3D91 0%,#1768B5 58%,#3BA7F2 100%) !important;
+  background-image:linear-gradient(112deg,var(--sp-primary) 0%,var(--sp-secondary) 58%,var(--sp-accent) 100%) !important;
   color:#FFFFFF !important;
   border:1px solid rgba(226,178,91,.48) !important;
 }
@@ -3737,8 +3738,8 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
 #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > div > div > span.bg-amber-400,
 #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span.bg-amber-400 {
   background:#E2B25B !important;
-  color:#0B3D91 !important;
-  -webkit-text-fill-color:#0B3D91 !important;
+  color:var(--sp-primary) !important;
+  -webkit-text-fill-color:var(--sp-primary) !important;
 }
 #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .bg-amber-400\/20 {
   background:rgba(226,178,91,.17) !important;
@@ -3757,7 +3758,7 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
 /* Matching banner treatment in Dark Mode: deep ocean blue, restrained gold. */
 .dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] {
   background-color:var(--dark-header-bg) !important;
-  background-image:linear-gradient(112deg,#0B132B 0%,#351722 58%,var(--sp-primary) 100%) !important;
+  background-image:linear-gradient(112deg,var(--dark-banner-bg) 0%,var(--sp-dark-primary) 58%,var(--sp-dark-secondary) 100%) !important;
   color:var(--dark-text-main) !important;
   border-color:rgba(226,178,91,.4) !important;
 }
@@ -3784,7 +3785,7 @@ header.no-print #themeIcon { color:var(--accent-gold) !important; }
 .dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span.bg-amber-400 {
   background:#E2B25B !important;
   color:#0B132B !important;
-  -webkit-text-fill-color:#0B132B !important;
+  -webkit-text-fill-color:var(--dark-banner-bg) !important;
 }
 .dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .bg-amber-400\/20 {
   background:rgba(226,178,91,.14) !important;
@@ -6380,4 +6381,22 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .d
     border-color: #46566F !important;
     color: #E6EDF8 !important;
   }
+}
+ 
+/* Final dark-mode counterpart for section-level Tailwind gradient banners.
+   This must follow the light rule above so it wins in dark mode as well. */
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] {
+  background-color:var(--dark-banner-bg) !important;
+  background-image:linear-gradient(112deg,var(--dark-banner-bg) 0%,var(--sp-dark-primary) 58%,var(--sp-dark-secondary) 100%) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(226,178,91,.42) !important;
+}
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h1,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h2,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] h3,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] p,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] > span,
+.dark #contentViewport > .space-y-6 > div[class*="bg-gradient-"] .ar-text {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
 }
