@@ -558,6 +558,24 @@
         const button = document.getElementById("userPhotoButton");
         if (menu && !menu.contains(event.target) && button && !button.contains(event.target)) window.closeProfileMenu();
       });
+
+      window.setSiteFontSize = function(level) {
+        const scales = {1:"0.88",2:"0.94",3:"1",4:"1.10"};
+        const chosen = scales[Number(level)] ? Number(level) : 3;
+        try { localStorage.setItem("SPEKTRUM_FONT_SIZE", String(chosen)); } catch (_) {}
+        document.documentElement.style.fontSize = "calc(16px * " + scales[chosen] + ")";\n        document.documentElement.style.setProperty("--sp-font-scale", scales[chosen]);
+        document.querySelectorAll("#profileDropdownMenu [data-font-level]").forEach((button) => {
+          const active = Number(button.dataset.fontLevel) === chosen;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+      };
+      (function initSiteFontSize() {
+        let level = 3;
+        try { level = Number(localStorage.getItem("SPEKTRUM_FONT_SIZE") || 3); } catch (_) {}
+        window.setSiteFontSize(level);
+      })();
+
       window.showDeleteAccountConfirm = function(onConfirm) {
         let layer = document.getElementById("accountDeleteConfirmLayer");
         if (!layer) {
