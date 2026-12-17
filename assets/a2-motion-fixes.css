@@ -755,3 +755,21 @@ html.dark #redesignMobileMenu .redesign-nav-btn.is-active {
   text-align: right;
   unicode-bidi: normal;
 }
+
+
+
+/* Prevent the browser's default root cross-fade from competing with the circular reveal. */
+::view-transition-group(root) {
+  animation: none !important;
+}
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+::view-transition-old(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: a2-theme-circle-reveal 720ms cubic-bezier(.2,.72,.22,1) both !important;
+  mix-blend-mode: normal;
+}
