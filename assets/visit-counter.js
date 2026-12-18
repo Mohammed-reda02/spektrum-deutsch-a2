@@ -1454,6 +1454,7 @@ Erklärung: Die feste Verbindung ist eine Frage stellen.`;
           targetWrap.classList.remove("hidden");
           posWrap.classList.add("hidden");
           refreshAddTargetSelectForType();
+          refreshDictionaryChapterOptions();
         } else if (type === "question") {
           targetWrap.classList.remove("hidden");
           posWrap.classList.add("hidden");
