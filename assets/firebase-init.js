@@ -49,7 +49,7 @@
           };
           const headers = { "Content-Type": "application/json" };
           if (currentUser) headers.Authorization = "Bearer " + await currentUser.getIdToken();
-          await fetch("https://deutsch-admin-center-git-stage-f-draft-ui-reda-ae55.vercel.app/api/analytics/events", {
+          await fetch("https://deutsch-admin-center-reda-ae55.vercel.app/api/analytics/events", {
             method: "POST", headers, body: JSON.stringify(payload),
             keepalive: true, credentials: "omit"
           });
