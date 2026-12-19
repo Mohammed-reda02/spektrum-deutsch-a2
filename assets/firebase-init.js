@@ -20,6 +20,43 @@
         measurementId: "G-HGWDFQF483",
       });
       const auth = getAuth(app);
+
+      // Central learning analytics. Only event metadata and verified Firebase identity are sent.
+      let analyticsPageViewSent = false;
+      function getAnalyticsVisitorId() {
+        const key = SITE_CONFIG.ID + "_ANALYTICS_VISITOR";
+        try {
+          let value = localStorage.getItem(key);
+          if (!value) {
+            value = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+            localStorage.setItem(key, value);
+          }
+          return value;
+        } catch {
+          return "session_" + Date.now().toString(36);
+        }
+      }
+      window.SPEKTRUM_TRACK_ANALYTICS = async (type, metadata = {}, eventUser = null) => {
+        try {
+          const siteId = String(SITE_CONFIG.ID || "").toLowerCase();
+          const project = siteId.startsWith("a1") ? "A1" : siteId.startsWith("a2") ? "A2" : siteId.startsWith("b1") ? "B1" : "";
+          if (!project) return;
+          const currentUser = eventUser || auth.currentUser;
+          const payload = {
+            project, type, visitorId: getAnalyticsVisitorId(),
+            path: location.pathname + location.hash,
+            ...(metadata && typeof metadata === "object" ? metadata : {})
+          };
+          const headers = { "Content-Type": "application/json" };
+          if (currentUser) headers.Authorization = "Bearer " + await currentUser.getIdToken();
+          await fetch("https://deutsch-admin-center-git-stage-f-draft-ui-reda-ae55.vercel.app/api/analytics/events", {
+            method: "POST", headers, body: JSON.stringify(payload),
+            keepalive: true, credentials: "omit"
+          });
+        } catch (error) {
+          console.debug("Analytics event skipped:", error?.message || "unavailable");
+        }
+      };
       // Set persistent auth before the user taps the Google button. Awaiting
       // setPersistence inside the click handler can consume mobile user activation
       // and cause the browser/PWA to block the Google popup.
@@ -719,7 +756,8 @@
             const provider = new GoogleAuthProvider();
             provider.setCustomParameters({ prompt: "select_account" });
             // Start the popup synchronously from the tap/click before awaiting anything.
-            await signInWithPopup(auth, provider);
+            const credential = await signInWithPopup(auth, provider);
+            if (credential.user) window.SPEKTRUM_TRACK_ANALYTICS?.("login", {}, credential.user);
           } catch (error) {
             console.error("Google sign-in failed:", error);
             const messages = {
@@ -830,6 +868,10 @@
       window.addEventListener("online", syncAfterReconnect);
 
       onAuthStateChanged(auth, async (u) => {
+        if (!analyticsPageViewSent) {
+          analyticsPageViewSent = true;
+          window.SPEKTRUM_TRACK_ANALYTICS?.("page_view", {}, u || null);
+        }
         unsubscribeProgressSnapshot?.();
         unsubscribeExamAttemptsSnapshot?.();
         unsubscribeActiveExamsSnapshot?.();
