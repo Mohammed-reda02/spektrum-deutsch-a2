@@ -9,7 +9,7 @@ const APP_SHELL = [
   "/icon-12.png",
   "assets/tailwind.generated.css?v=20261216-r1",
   "assets/page-shell.css?v=20261221-a2-bg-toc-r1",
-  "assets/spektrum-redesign.css?v=20261222-nav-motion-r3",
+  "assets/spektrum-redesign.css?v=20261222-dark-burgundy-r1",
   "assets/a2-motion-fixes.css?v=20261218-theme-override-cleanup-r3",
   "assets/navigation.css?v=20261221-dark-contrast-r3",
   "assets/reveal-on-scroll.css?v=20261218-reveal-scroll-r1",
