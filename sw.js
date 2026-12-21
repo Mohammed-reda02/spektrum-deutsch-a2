@@ -6,7 +6,6 @@ const APP_SHELL = [
   "./manifest.json",
   "./icon-12.png",
   "assets/site-config.js",
-  "/icon-12.png",
   "assets/tailwind.generated.css?v=20261216-r1",
   "assets/page-shell.css?v=v6-theme-palette-r9",
   "assets/spektrum-redesign.css?v=20261220-navigation-controls-r4",
@@ -40,8 +39,10 @@ async function networkFirst(request, fallbackUrl = request) {
     if (response && response.ok && response.type !== "opaque") {
       const cache = await caches.open(CACHE_NAME);
       await cache.put(request, response.clone());
+      return response;
     }
-    return response;
+    const cached = await caches.match(fallbackUrl);
+    return cached || response;
   } catch (error) {
     const cached = await caches.match(fallbackUrl);
     if (cached) return cached;
