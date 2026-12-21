@@ -2613,8 +2613,8 @@ header.no-print #siteBadge {
   --ui-border:#E8DDE0;
 
   /* Dark-mode semantic counterparts */
-  --dark-header-bg:#210D13;
-  --dark-banner-bg:#210D13;
+  --dark-header-bg:#2A1119;
+  --dark-banner-bg:#2A1119;
   --dark-accent-gold:#E2B25B;
   --dark-accent-gold-hover:#F0C879;
   --dark-rule-bg:#172B3D;
@@ -2625,11 +2625,11 @@ header.no-print #siteBadge {
   --dark-structure-border:#4ADE80;
   --dark-badge-pink-bg:#3B211F;
   --dark-badge-pink-text:#FFB6A7;
-  --dark-site-bg:#140A0C;
-  --dark-card-bg:#211318;
+  --dark-site-bg:#24131A;
+  --dark-card-bg:#302027;
   --dark-text-main:#F8EDF0;
   --dark-text-muted:#C5B2B6;
-  --dark-ui-border:#49333A;
+  --dark-ui-border:#59404A;
 
   /* Backwards-compatible tokens used by the existing redesign layers */
   --sp-primary:#4A1521;
@@ -2647,13 +2647,13 @@ header.no-print #siteBadge {
   --sp-dark-secondary:#D09A64;
   --sp-dark-accent:#E2B25B;
   --sp-dark-premium:#E2B25B;
-  --sp-dark-page:#140A0C;
-  --sp-dark-surface:#211318;
+  --sp-dark-page:#24131A;
+  --sp-dark-surface:#302027;
   --sp-dark-text:#F8EDF0;
   --sp-dark-primary-soft:#3B2028;
   --sp-dark-secondary-soft:#382A22;
   --sp-dark-accent-soft:#3A2D18;
-  --sp-dark-border:#49333A;
+  --sp-dark-border:#59404A;
   --sp-wine:var(--sp-primary);
   --sp-crimson:var(--sp-primary);
   --sp-coral:var(--badge-pink-text);
@@ -2663,7 +2663,7 @@ header.no-print #siteBadge {
   --sp-paper:var(--site-bg);
   --sp-ink:var(--text-main);
   --sp-dark-bg:var(--dark-site-bg);
-  --sp-dark-surface-raised:#302027;
+  --sp-dark-surface-raised:#3A2830;
 
   /* Repair legacy references to previously undefined tokens */
   --sp-reading-ivory:var(--site-bg);
