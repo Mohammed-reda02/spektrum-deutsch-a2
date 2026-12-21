@@ -381,10 +381,10 @@ body:has(#adminDropdownMenu:not(.hidden)) #sidebarAccountActions > *:not(#adminM
   transition:background .16s ease,border-color .16s ease,color .16s ease;
 }
 .redesign-index-link:hover { background:#EFE5DF; border-color:#E1D1C8; color:var(--sp-border); }
-.redesign-index-link-main { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+.redesign-index-link-main { display:flex; align-items:center; gap:8px; min-width:0; }
 .redesign-index-link-main > i { width:15px; margin-top:2px; color:#94666A; text-align:center; flex:0 0 15px; }
 .redesign-index-link-text { display:flex; flex-direction:column; min-width:0; }
-.redesign-index-link-title { font-weight:750; overflow-wrap:anywhere; }
+.redesign-index-link-title { font-weight:750; line-height:1.5; unicode-bidi:plaintext; overflow-wrap:anywhere; }
 .redesign-index-link-meta { margin-top:2px; color:#927E78; font-size:10px; }
 .redesign-chapter-title {
   font-size:11px; padding:5px 4px 3px;
@@ -947,7 +947,7 @@ header #themeIcon { color:#FCD34D !important; }
 #contentViewport .text-slate-700 { color:#334155 !important; }
 #contentViewport .text-slate-600,
 #contentViewport .text-slate-500 { color:#475569 !important; }
-.dark body { background:#0F172A !important; color:#E2E8F0 !important; }
+.dark body { background:var(--dark-site-bg, var(--sp-dark-page)) !important; color:var(--dark-text-main, var(--sp-dark-text)) !important; }
 .dark header.no-print { background:#0F172A !important; border-color:#1E293B !important; }
 .dark #sidebarNav,
 .dark #sidebarAccountActions,
@@ -6146,4 +6146,25 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .d
   box-shadow: none !important;
 }
 
+}
+
+/* Desktop navigation: fixed full menu, no collapse rail or horizontal slider. */
+@media (min-width: 768px) {
+  .sp-nav-header { display: none; }
+  #sidebarNav { --sp-nav-width: 17.5rem; }
+  #redesignSidebarNav {
+    gap: 4px;
+    padding: 12px 10px;
+    overflow-x: hidden;
+  }
+  .redesign-nav-btn {
+    min-height: 40px;
+    gap: 8px;
+    padding: 7px 9px;
+  }
+  .redesign-nav-btn i {
+    width: 18px;
+    font-size: 14px;
+  }
+  .redesign-section-row { gap: 3px; }
 }
