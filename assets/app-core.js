@@ -171,6 +171,10 @@
       let isEditMode = false;
       let editingContentTarget = null;
 
+      // Service-worker updates may reload only when no quiz/exam or live edit is active.
+      window.SPEKTRUM_CAN_APPLY_PWA_UPDATE = () =>
+        currentViewMode !== "quiz" && !isEditMode;
+
       let selectedQuizChapter = "k1";
       let activeQuizQuestions = [];
       let userQuizAnswers = {};
@@ -1471,6 +1475,7 @@
       function switchViewMode(mode, preserveBookLesson = false, skipScrollToTop = false) {
         if (currentViewMode === "quiz" && mode !== "quiz") examSaveActive();
         currentViewMode = mode;
+        window.dispatchEvent(new Event("spektrum:safe-update-check"));
         updateModeButtonsUI();
         renderSidebarChapters();
         if (mode === "home") {
@@ -4803,6 +4808,7 @@ function normalizeMixedDirectionSubtree(root) {
       // ==================== LIVE EDIT MODE & STANDALONE HTML EXPORT ====================
       function toggleEditMode() {
         isEditMode = !isEditMode;
+        window.dispatchEvent(new Event("spektrum:safe-update-check"));
         const banner = document.getElementById("editModeBanner");
         const btn = document.getElementById("editModeBtn");
         if (isEditMode) {
