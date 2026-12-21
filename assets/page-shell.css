@@ -11,8 +11,8 @@
 
       /* Dark Mode Background */
       .dark body {
-        background-color: #0f172a;
-        color: #e2e8f0;
+        background-color: var(--sp-dark-page, var(--dark-site-bg, #140A0C));
+        color: var(--sp-dark-text, var(--dark-text-main, #F8EDF0));
       }
 
       .book-page {
