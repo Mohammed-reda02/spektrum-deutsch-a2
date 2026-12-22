@@ -1383,6 +1383,7 @@
       function switchViewMode(mode, preserveBookLesson = false, skipScrollToTop = false) {
         if (currentViewMode === "quiz" && mode !== "quiz") examSaveActive();
         currentViewMode = mode;
+        if (window.LESETEXTE?.setSidebarControl) window.LESETEXTE.setSidebarControl(mode === "lesetexte");
         updateModeButtonsUI();
         renderSidebarChapters();
         if (mode === "home") {
