@@ -54,6 +54,7 @@
           "quiz",
           "shortcuts",
           "progress",
+          "lesetexte",
         ];
         if (!saved || !allowedViews.includes(saved.view)) {
           switchViewMode("home");
@@ -103,7 +104,7 @@
       const GH_CONFIG = {
         OWNER: "Mohammed-reda02",
         REPO: "spektrum-deutsch-a2",
-        BRANCH: "v2",
+        BRANCH: "v7",
       };
 
       const GH_META = {
@@ -513,6 +514,7 @@
           }
         }
 
+        let extraUploadQueue = [];
         async function pushChanges() {
           const token = getToken();
           if (!token) {
@@ -528,6 +530,7 @@
 
           const toUpload = [];
           const toDelete = [];
+          if (extraUploadQueue.length) toUpload.push(...extraUploadQueue);
 
           // 1. فحص تعديلات الدروس (book)
           if (GH_META.bookArrayPath) {
@@ -637,6 +640,7 @@
           try {
             for (const item of toUpload)
               await putFile(item.path, item.content, token);
+            extraUploadQueue = [];
             for (const delPath of toDelete) await deleteFile(delPath, token);
             showToast(
               "تم حفظ التعديلات على GitHub بنجاح ✔ (تظهر للزوار خلال دقيقة)",
@@ -658,6 +662,7 @@
 
         return {
           pushChanges,
+          queueFiles: (files) => { extraUploadQueue.push(...files); },
           closeModal: function () {
             const m = document.getElementById("ghTokenModal");
             if (m) m.classList.add("hidden");
@@ -676,6 +681,7 @@
           },
         };
       })();
+      window.SPEKTRUM_GH_SYNC = { saveFiles: async (files) => { GH_SYNC.queueFiles(files); await GH_SYNC.pushChanges(); } };
       // ==================== MEIN FORTSCHRITT & LESEZEICHEN ====================
       window._BM_REGISTRY = {};
       let progressBookmarkFilter = "ALL";
@@ -689,6 +695,7 @@
             lastChapter: null,
             quizResults: {},
             bookmarks: [],
+            lesetexteState: { completed: [], bookmarks: [], sentenceBookmarks: [], attempts: {} },
             completedChaptersUpdatedAt: 0,
             bookmarksUpdatedAt: 0,
             quizResultsResetAt: 0,
@@ -713,6 +720,7 @@
               bookmarks: Array.isArray(parsed.bookmarks)
                 ? parsed.bookmarks
                 : [],
+              lesetexteState: parsed.lesetexteState && typeof parsed.lesetexteState === "object" ? parsed.lesetexteState : { completed: [], bookmarks: [], sentenceBookmarks: [], attempts: {} },
               completedChaptersUpdatedAt: Number(parsed.completedChaptersUpdatedAt) || 0,
               bookmarksUpdatedAt: Number(parsed.bookmarksUpdatedAt) || 0,
               quizResultsResetAt: Number(parsed.quizResultsResetAt) || 0,
@@ -900,6 +908,7 @@
 
         return {
           load,
+          saveLesetexteState: (lesetexteState) => { const data = load(); data.lesetexteState = lesetexteState; save(data); },
           isChapterCompleted,
           toggleChapterCompleted,
           setLastChapter,
@@ -912,6 +921,7 @@
           resetAll,
         };
       })();
+      window.PROGRESS_APP = PROGRESS_APP;
 
       function filterProgressBookmarks(type) {
         progressBookmarkFilter = type;
@@ -1378,6 +1388,8 @@
           renderShortcutsView();
         } else if (mode === "progress") {
           renderProgressView();
+        } else if (mode === "lesetexte") {
+          if (typeof window.renderLesetexteView === "function") window.renderLesetexteView();
         }
         const mainScroller = document.getElementById("mainContentArea");
         if (!skipScrollToTop) {
@@ -1533,6 +1545,7 @@
           quiz: document.getElementById("modeQuizBtn"),
           shortcuts: document.getElementById("modeShortcutsBtn"),
           progress: document.getElementById("modeProgressBtn"),
+          lesetexte: document.getElementById("modeLesetexteBtn"),
         };
         Object.keys(modes).forEach((k) => {
           if (!modes[k]) return;
