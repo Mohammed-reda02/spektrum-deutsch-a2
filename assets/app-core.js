@@ -1938,7 +1938,7 @@
                     <i class="fa-solid ${c.icon}"></i>
                   </div>
                   <div>
-                    <h2 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">${c.title}</h2>
+                    <div class="flex flex-wrap items-center gap-2"><h2 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">${c.title}</h2>${c.mode === "lesetexte" ? '<span lang="de" dir="ltr" style="font-size:10px;font-weight:800;white-space:nowrap;padding:3px 7px;border-radius:999px;background:rgba(245,158,11,.16);color:#b45309">🚧 Bald verfügbar</span>' : ""}</div>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${c.desc}</p>
                   </div>
                 </div>
