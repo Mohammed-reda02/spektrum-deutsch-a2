@@ -675,7 +675,10 @@
     nav.appendChild(navButton("Wörterbuch", "fa-book-atlas", () => go("dictionary")));
     nav.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
     nav.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
-    nav.appendChild(navButton("Lesetexte", "fa-book", () => go("lesetexte")));
+    const lesetexteButton = navButton("Lesetexte", "fa-book", () => go("lesetexte"));
+    lesetexteButton.insertAdjacentHTML("beforeend", '<span class="lesetexte-coming-soon-badge" lang="de" dir="ltr" style="margin-inline-start:auto;font-size:9px;font-weight:800;white-space:nowrap;padding:2px 6px;border-radius:999px;background:rgba(245,158,11,.16);color:#b45309">🚧 Bald verfügbar</span>');
+    lesetexteButton.setAttribute("aria-label", "Lesetexte – Bald verfügbar");
+    nav.appendChild(lesetexteButton);
     nav.appendChild(navButton("Fortschritt", "fa-chart-line", () => go("progress")));
     const account = $("sidebarAccountActions");
     if (account) sidebar.insertBefore(nav, account);
