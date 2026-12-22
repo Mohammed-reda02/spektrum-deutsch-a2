@@ -493,8 +493,14 @@
         }
 
         async function deleteFile(path, token) {
-          if (!GH_META.shas[path]) return;
           const url = `https://api.github.com/repos/${GH_CONFIG.OWNER}/${GH_CONFIG.REPO}/contents/${encodePath(path)}`;
+          if (!GH_META.shas[path]) {
+            try {
+              const metaRes = await fetch(`${url}?ref=${GH_CONFIG.BRANCH}`, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+              if (metaRes.ok) { const metaJson = await metaRes.json(); if (metaJson && metaJson.sha) GH_META.shas[path] = metaJson.sha; }
+            } catch (e) {}
+          }
+          if (!GH_META.shas[path]) return;
           const res = await fetch(url, {
             method: "DELETE",
             headers: {
@@ -515,6 +521,7 @@
         }
 
         let extraUploadQueue = [];
+        let extraDeleteQueue = [];
         async function pushChanges() {
           const token = getToken();
           if (!token) {
@@ -530,6 +537,8 @@
 
           const toUpload = [];
           const toDelete = [];
+          if (extraUploadQueue.length) toUpload.push(...extraUploadQueue);
+          if (extraDeleteQueue.length) toDelete.push(...extraDeleteQueue);
           if (extraUploadQueue.length) toUpload.push(...extraUploadQueue);
 
           // 1. فحص تعديلات الدروس (book)
@@ -641,7 +650,9 @@
             for (const item of toUpload)
               await putFile(item.path, item.content, token);
             extraUploadQueue = [];
-            for (const delPath of toDelete) await deleteFile(delPath, token);
+            for (const delPath of [...new Set(toDelete)]) await deleteFile(delPath, token);
+            extraUploadQueue = [];
+            extraDeleteQueue = [];
             showToast(
               "تم حفظ التعديلات على GitHub بنجاح ✔ (تظهر للزوار خلال دقيقة)",
             );
@@ -663,6 +674,7 @@
         return {
           pushChanges,
           queueFiles: (files) => { extraUploadQueue.push(...files); },
+          queueDeletes: (paths) => { extraDeleteQueue.push(...paths); },
           closeModal: function () {
             const m = document.getElementById("ghTokenModal");
             if (m) m.classList.add("hidden");
@@ -681,7 +693,7 @@
           },
         };
       })();
-      window.SPEKTRUM_GH_SYNC = { saveFiles: async (files) => { GH_SYNC.queueFiles(files); await GH_SYNC.pushChanges(); } };
+      window.SPEKTRUM_GH_SYNC = { saveFiles: async (files) => { GH_SYNC.queueFiles(files); await GH_SYNC.pushChanges(); }, deleteFiles: async (paths) => { GH_SYNC.queueDeletes(paths); await GH_SYNC.pushChanges(); } };
       // ==================== MEIN FORTSCHRITT & LESEZEICHEN ====================
       window._BM_REGISTRY = {};
       let progressBookmarkFilter = "ALL";
