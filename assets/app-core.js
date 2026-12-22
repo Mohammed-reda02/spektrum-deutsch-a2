@@ -662,7 +662,6 @@
           } catch (e) {
             console.error(e);
             showToast("فشل الحفظ على GitHub: " + e.message);
-            return false;
             if (
               String(e.message).includes("401") ||
               String(e.message).includes("Bad credentials")
@@ -672,6 +671,7 @@
                 .getElementById("ghTokenModal")
                 .classList.remove("hidden");
             }
+            return false;
           }
         }
 
