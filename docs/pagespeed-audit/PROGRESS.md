@@ -128,3 +128,10 @@
 - Final CI run passed: https://github.com/Mohammed-reda02/spektrum-deutsch-a2/actions/runs/51351545791 (source JS checks, minified JS syntax checks, CSS minification, and Tailwind compilation).
 - Relevant commits: index.html 41f9e66730099fc74f11bb77ae1c76958c00858e; sw.js 264d8b56c11e6c0b23c91f336625e69a048afd34.
 - Browser functional checks and fresh PageSpeed measurements are still pending because Vercel Preview access is behind SSO. No merge, production deployment, or production-site change.
+
+
+### Final source/worker validation and branch boundary
+- Added sw.js to the CI trigger paths and node --check sw.js to the JavaScript syntax validation step.
+- Final CI run passed, including service-worker syntax, original/minified JavaScript syntax, minification generation, and Tailwind compilation: https://github.com/Mohammed-reda02/spektrum-deutsch-a2/actions/runs/51351888791
+- Compared V8-audit with main: branch is 31 commits ahead and 0 behind. All intended changes remain confined to V8-audit; main was not modified and no merge was performed.
+- Remaining acceptance gate: browser smoke tests for startup, login/auth, navigation, dictionary, Lesetexte, print, admin editing, and online/offline/update flows, followed by six PageSpeed re-measurements. Preview access is still blocked by Vercel SSO, so no score improvement is claimed.
