@@ -1,4 +1,4 @@
-const CACHE_NAME = "spektrum-pwa-shell-v27";
+const CACHE_NAME = "spektrum-pwa-shell-v28";
 const CACHE_PREFIX = "spektrum-pwa-shell-";
 const APP_SHELL = [
   "./",
@@ -11,7 +11,7 @@ const APP_SHELL = [
   "assets/page-shell.css?v=20261221-a2-bg-toc-r1",
   "assets/spektrum-redesign.css?v=20261223-nav-unified-r2",
   "assets/a2-motion-fixes.css?v=20261218-theme-override-cleanup-r3",
-  "assets/navigation.css?v=20261223-sidebar-states-r2",
+  "assets/navigation.css?v=20261223-sidebar-states-r3",
   "assets/reveal-on-scroll.css?v=20261218-reveal-scroll-r1",
   "assets/dictionary-data.js?v=20261216-v6-dictionary-merge-r4",
   "assets/dictionary-manager.js?v=20261216-import-v1",
