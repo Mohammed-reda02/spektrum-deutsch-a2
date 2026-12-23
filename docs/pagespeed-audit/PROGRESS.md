@@ -120,3 +120,11 @@
 - B1 includes its additional b1-theme.css stylesheet in the comparison.
 - The generated minified CSS/JS copies remain unreferenced by index.html. No runtime change or PageSpeed gain is claimed. Browser QA remains blocked by Vercel SSO; no merge or production deployment.
 - Before switching any references, the matching sw.js APP_SHELL entries and CACHE_NAME must also be updated so offline installation and update behavior remain correct.
+
+
+### Minified assets activated on V8-audit
+- Updated index.html to serve 11 minified classic JavaScript files and 5 minified local stylesheets. The synchronous site-config.js, Firebase module, and already-minified Tailwind output retain their existing handling.
+- Updated sw.js APP_SHELL to use the exact new asset URLs and incremented the cache version to v29. Static verification found no local script/stylesheet URL missing from APP_SHELL.
+- Final CI run passed: https://github.com/Mohammed-reda02/spektrum-deutsch-a2/actions/runs/51351545791 (source JS checks, minified JS syntax checks, CSS minification, and Tailwind compilation).
+- Relevant commits: index.html 41f9e66730099fc74f11bb77ae1c76958c00858e; sw.js 264d8b56c11e6c0b23c91f336625e69a048afd34.
+- Browser functional checks and fresh PageSpeed measurements are still pending because Vercel Preview access is behind SSO. No merge, production deployment, or production-site change.
