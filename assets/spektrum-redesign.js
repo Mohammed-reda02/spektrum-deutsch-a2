@@ -675,6 +675,10 @@
     nav.appendChild(navButton("Wörterbuch", "fa-book-atlas", () => go("dictionary")));
     nav.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
     nav.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
+    const lesetexteButton = navButton("Lesetexte", "fa-book", () => go("lesetexte"));
+    lesetexteButton.insertAdjacentHTML("beforeend", '<span class="lesetexte-coming-soon-badge" lang="de" dir="ltr" style="margin-inline-start:auto;font-size:9px;font-weight:800;white-space:nowrap;padding:2px 6px;border-radius:999px;background:rgba(245,158,11,.16);color:#b45309">🚧 Bald verfügbar</span>');
+    lesetexteButton.setAttribute("aria-label", "Lesetexte – Bald verfügbar");
+    nav.appendChild(lesetexteButton);
     nav.appendChild(navButton("Fortschritt", "fa-chart-line", () => go("progress")));
     const account = $("sidebarAccountActions");
     if (account) sidebar.insertBefore(nav, account);
@@ -948,6 +952,7 @@
         dictionary: ".fa-book-atlas",
         dialogues: ".fa-message",
         appendix: ".fa-comments",
+        lesetexte: ".fa-book",
         progress: ".fa-chart-line"
       };
       const icon = icons[mode];
@@ -981,12 +986,14 @@
         const hash = window.location.hash || "";
         if (hash.startsWith("#/lessons")) activate(sectionButton("desktopLessons"));
         else if (hash.startsWith("#/exams")) activate(sectionButton("desktopExams"));
+        else if (hash.startsWith("#/lesetexte")) activate(buttonForMode("lesetexte"));
       });
     });
 
     const hash = window.location.hash || "";
     if (hash.startsWith("#/lessons")) activate(sectionButton("desktopLessons"));
     else if (hash.startsWith("#/exams")) activate(sectionButton("desktopExams"));
+    else if (hash.startsWith("#/lesetexte")) activate(buttonForMode("lesetexte"));
   }
 
   function init() {
