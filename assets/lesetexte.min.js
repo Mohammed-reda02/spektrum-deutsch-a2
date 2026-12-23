@@ -17,7 +17,7 @@ async function getCatalog(force=false){
   async function getTopic(meta){if(topicData?.topicId===meta.id)return topicData;const r=await fetch(meta.path||("data/lesetexte/topics/"+meta.id+".json"),{cache:"no-cache"});if(!r.ok)throw Error("تعذر تحميل الموضوع.");const d=await r.json();if(d.topicId!==meta.id||!Array.isArray(d.texts))throw Error("ملف الموضوع غير صالح.");topicData=d;return d;}
   function shell(html){const el=$("contentViewport");if(el)el.innerHTML='<section class="space-y-4 lesetexte-root">'+html+'</section>';}
   function heading(title,back=""){return '<div class="flex items-center justify-between gap-3 flex-wrap"><h1 class="text-2xl font-extrabold de-text">'+esc(title)+'</h1>'+(back?'<button onclick="'+back+'" class="px-3 py-2 rounded-xl border text-sm">رجوع</button>':"")+'</div>';}
-const normTitle=value=>String(value||"").toLocaleLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const normTitle=value=>String(value||"").toLocaleLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
   function topicMetaForSubtopic(main,sub,index){
     return (index.topics||[]).find(t=>String(t.subtopicId||"")===String(sub.id)&&String(t.mainTopicId||"")===String(main.id))
       ||(index.topics||[]).find(t=>normTitle(t.subtopicTitleDe||t.titleDe)===normTitle(sub.titleDe));
