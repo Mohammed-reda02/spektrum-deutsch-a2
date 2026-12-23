@@ -191,3 +191,12 @@
 - The comparison is main versus the current audit branch, not an isolated A/B test of this one change. Mobile Performance remains mixed: A1 57 vs 52, A2 54 vs 52, B1 47 vs 55. B1 mobile TBT reached 804ms and is a priority diagnostic. Desktop V8 scores were higher in this run. These local simulated results do not replace PSI.
 - Local CLS remained low; however, font swap and visual appearance still require real browser QA. No performance gain is attributed specifically to the font-link change.
 - No merge, deploy, production changes, TinyFish, or login automation.
+
+
+## 2026-12-23 — Self-hosted font delivery
+
+- Switched Cairo, Inter and ADLaM Display from Google Fonts to the repository's local `fonts/` assets using `fonts/fonts.css`; existing family names and variable weight ranges are retained, with `font-display: swap`.
+- Removed Google Fonts stylesheet/preconnect requests; retained the cdnjs preconnect for Font Awesome.
+- Added the local font stylesheet and all three font binaries to the PWA app shell and incremented the cache from v30 to v31.
+- Added the upstream SIL Open Font License texts for all three font families in `fonts/OFL-LICENSES.txt`.
+- Static checks: index uses the local stylesheet and contains no Google Fonts host references; service-worker app shell contains the stylesheet and all font files. Browser rendering/offline QA and new PageSpeed measurements remain outstanding; no score gain is claimed.

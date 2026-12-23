@@ -182,3 +182,11 @@ These are candidate bundles to inspect for code actually needed at first paint. 
 - The Lighthouse workflow still compares `main` with the current `V8-audit` snapshot; it is not a before/after isolation of this font-link change. The results are directional only. Mobile scores remain mixed (A1 V8 57 vs main 52; A2 V8 54 vs main 52; B1 V8 47 vs main 55), while desktop V8 scores were higher (A1 84 vs 77; A2 85 vs 81; B1 85 vs 82). B1 mobile TBT rose to 804ms in this run, so it remains a clear investigation item. Do not attribute these differences specifically to Google Fonts loading.
 - CLS stayed low in the local tests (mobile A1/A2/B1: 0.060/0.060/0.000; desktop: 0.064/0.064/0.014). Browser visual QA is still required to check font swap/layout behavior.
 - No JavaScript/CSS feature removal, data splitting, merge, deployment, or changes to `main` occurred.
+
+
+## 2026-12-23 — Self-hosted fonts (supersedes the earlier Google Fonts loading notes)
+
+- Cairo, Inter and ADLaM Display are served from the repository's `fonts/` directory through `fonts/fonts.css`; font family names and variable weights are retained.
+- Removed Google Fonts stylesheet and preconnect references. Font Awesome's cdnjs dependency is unchanged.
+- The local CSS and three font binaries are included in the PWA app shell; cache version incremented to v31.
+- Added SIL Open Font License texts for Cairo, Inter and ADLaM Display. Static URL/cache checks passed. Browser visual/offline checks and fresh PageSpeed measurements are still required.
