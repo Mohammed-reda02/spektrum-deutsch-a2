@@ -1593,6 +1593,7 @@
       function switchViewMode(mode, preserveBookLesson = false, skipScrollToTop = false) {
         if (currentViewMode === "quiz" && mode !== "quiz") examSaveActive();
         currentViewMode = mode;
+        document.body.classList.toggle("lesetexte-coming-soon-active", mode === "lesetexte");
         if (window.LESETEXTE?.setSidebarControl) window.LESETEXTE.setSidebarControl(mode === "lesetexte");
         window.dispatchEvent(new Event("spektrum:safe-update-check"));
         updateModeButtonsUI();
