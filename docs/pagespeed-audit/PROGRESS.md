@@ -288,3 +288,11 @@
 - Added a build-time Node validation step that reads data/book/index.json and every referenced per-lesson content/question file.
 - CI now rejects missing/duplicate lesson IDs, duplicate or invalid order values, mismatched lesson/question IDs or file types, missing question prompts, invalid options, and out-of-range correct-answer indices.
 - The new validation step and the complete build workflow passed in A1, A2, and B1.
+
+
+## Model 6 selection limit — 2026-12-23
+
+- Restricted Model 6 to selecting 1–4 lessons; a fifth unchecked lesson becomes disabled while four are selected.
+- Restored navigation validation now rejects saved Model 6 routes containing more than four lessons.
+- Kept the 10–70 question choices and availability-based disabling; no questions are borrowed from unselected lessons.
+- Browser interaction/restore tests remain pending; CI syntax/build validation is required before treating this as verified.
