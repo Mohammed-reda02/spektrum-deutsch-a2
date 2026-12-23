@@ -1383,9 +1383,9 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-chapter-title * {
     left: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     z-index: 35;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 9px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
   }
   #siteNavigationControls #sidebarMenuToggle,
   #siteNavigationControls #lesetexteSidebarTranslations {
@@ -1402,6 +1402,34 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-chapter-title * {
   #siteNavigationControls #lesetexteSidebarTranslations:not(.hidden) {
     display: inline-flex;
   }
+  #sidebarNav.sp-student-nav {
+    position: fixed !important;
+    inset: auto auto calc(80px + env(safe-area-inset-bottom, 0px)) 16px !important;
+    width: min(360px, calc(100vw - 32px)) !important;
+    max-width: calc(100vw - 32px) !important;
+    height: min(74dvh, 640px) !important;
+    max-height: calc(100dvh - 112px) !important;
+    min-height: 260px !important;
+    z-index: 10001 !important;
+    transform: translateY(calc(100% + 20px)) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+    box-shadow: 0 18px 50px rgba(0,0,0,.25) !important;
+    transition: transform .26s cubic-bezier(.22,.8,.25,1), opacity .2s ease, visibility .2s ease !important;
+  }
+  #sidebarNav.sp-student-nav.sp-nav-sheet-open {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  #sidebarNav .sp-nav-header { display: none !important; }
+  #sidebarNav.sp-nav-mobile-expanded #sidebarAccountActions,
+  #sidebarNav.sp-nav-mobile-expanded #sidebarFooter { display: block !important; }
+  #sidebarBackdrop { z-index: 10000 !important; }
 }
 @media print {
   #siteNavigationControls { display: none !important; }
