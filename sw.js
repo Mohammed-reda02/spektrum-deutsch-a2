@@ -1,4 +1,4 @@
-const CACHE_NAME = "spektrum-pwa-shell-v28";
+const CACHE_NAME = "spektrum-pwa-shell-v29";
 const CACHE_PREFIX = "spektrum-pwa-shell-";
 const APP_SHELL = [
   "./",
@@ -8,24 +8,24 @@ const APP_SHELL = [
   "assets/site-config.js",
   "/icon-12.png",
   "assets/tailwind.generated.css?v=20261222-v8-lesetexte-r2",
-  "assets/page-shell.css?v=20261221-a2-bg-toc-r1",
-  "assets/spektrum-redesign.css?v=20261223-nav-unified-r2",
-  "assets/a2-motion-fixes.css?v=20261218-theme-override-cleanup-r3",
-  "assets/navigation.css?v=20261223-sidebar-states-r3",
-  "assets/reveal-on-scroll.css?v=20261218-reveal-scroll-r1",
-  "assets/dictionary-data.js?v=20261216-v6-dictionary-merge-r4",
-  "assets/dictionary-manager.js?v=20261216-import-v1",
-  "assets/app-core.js?v=20261223-lesetexte-open-r2",
-  "assets/auto-update-check.js?v=20261223-auto-update-r1",
-  "assets/lesson-translation-controls.js?v=20261223-lesson-translation-r1",
-  "assets/lesetexte.js?v=20261223-translation-controls-r2",
+  "assets/page-shell.min.css?v=20261223-minify-r1",
+  "assets/spektrum-redesign.min.css?v=20261223-minify-r1",
+  "assets/a2-motion-fixes.min.css?v=20261223-minify-r1",
+  "assets/navigation.min.css?v=20261223-minify-r1",
+  "assets/reveal-on-scroll.min.css?v=20261223-minify-r1",
+  "assets/dictionary-data.min.js?v=20261223-minify-r1",
+  "assets/dictionary-manager.min.js?v=20261223-minify-r1",
+  "assets/app-core.min.js?v=20261223-minify-r1",
+  "assets/auto-update-check.min.js?v=20261223-minify-r1",
+  "assets/lesson-translation-controls.min.js?v=20261223-minify-r1",
+  "assets/lesetexte.min.js?v=20261223-minify-r1",
   "data/lesetexte/index.json",
-  "assets/visit-counter.js?v=20261221-pwa-offline-r1",
+  "assets/visit-counter.min.js?v=20261223-minify-r1",
   "assets/firebase-init.js?v=20261222-v8-lesetexte-r2",
-  "assets/spektrum-redesign.js?v=20261223-nav-unified-r3",
-  "assets/student-navigation.js?v=20261223-sidebar-states-r2",
-  "assets/a2-motion-fixes.js?v=20261218-theme-circle-r2",
-  "assets/reveal-on-scroll.js?v=20261218-reveal-scroll-r1"
+  "assets/spektrum-redesign.min.js?v=20261223-minify-r1",
+  "assets/student-navigation.min.js?v=20261223-minify-r1",
+  "assets/a2-motion-fixes.min.js?v=20261223-minify-r1",
+  "assets/reveal-on-scroll.min.js?v=20261223-minify-r1"
 ];
 
 async function fetchWithTimeout(request, timeoutMs = 3000) {
