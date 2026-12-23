@@ -41,7 +41,32 @@
   }
 
   function go(mode) {
-    if (typeof window.switchViewMode === "function") window.switchViewMode(mode);
+    if (typeof window.switchViewMode === "function") {
+      try {
+        window.switchViewMode(mode);
+      } catch (error) {
+        console.error("Spektrum navigation failed:", error);
+      }
+    }
+    if (mode === "lesetexte") {
+      const viewport = $("contentViewport");
+      const renderLesetexte = window.renderLesetexteView || window.LESETEXTE?.render;
+      if (!viewport?.querySelector(".lesetexte-root") && typeof renderLesetexte === "function") {
+        try {
+          const result = renderLesetexte();
+          if (result && typeof result.catch === "function") {
+            result.catch((error) => {
+              console.error("Lesetexte render failed:", error);
+              const target = $("contentViewport");
+              if (target) target.innerHTML = '<section class="lesetexte-root p-5 rounded-xl border border-red-200 bg-red-50 text-red-700">تعذر فتح صفحة Lesetexte. حدّث الصفحة وحاول مرة أخرى.</section>';
+            });
+          }
+        } catch (error) {
+          console.error("Lesetexte render failed:", error);
+          if (viewport) viewport.innerHTML = '<section class="lesetexte-root p-5 rounded-xl border border-red-200 bg-red-50 text-red-700">تعذر فتح صفحة Lesetexte. حدّث الصفحة وحاول مرة أخرى.</section>';
+        }
+      }
+    }
     closeMenus();
     closeGuestSidebar();
   }
@@ -675,8 +700,18 @@
     nav.appendChild(navButton("Wörterbuch", "fa-book-atlas", () => go("dictionary")));
     nav.appendChild(navButton("Dialoge", "fa-message", () => go("dialogues")));
     nav.appendChild(navButton("Redemittel", "fa-comments", () => go("appendix")));
-    const lesetexteButton = navButton("Lesetexte", "fa-book", () => go("lesetexte"));
-    lesetexteButton.insertAdjacentHTML("beforeend", '<span class="lesetexte-coming-soon-badge" lang="de" dir="ltr" style="margin-inline-start:auto;font-size:9px;font-weight:800;white-space:nowrap;padding:2px 6px;border-radius:999px;background:rgba(245,158,11,.16);color:#b45309">🚧 Bald verfügbar</span>');
+    const lesetexteButton = navButton("Lesetexte", "fa-book", () => go("lesetexte"), "sp-nav-lesetexte");
+    const lesetexteLabel = lesetexteButton.querySelector(":scope > span");
+    if (lesetexteLabel) {
+      lesetexteLabel.classList.add("sp-nav-label-stack");
+      const comingSoonBadge = document.createElement("span");
+      comingSoonBadge.className = "lesetexte-coming-soon-badge";
+      comingSoonBadge.lang = "de";
+      comingSoonBadge.dir = "ltr";
+      comingSoonBadge.textContent = "🚧 Bald verfügbar";
+      comingSoonBadge.style.cssText = "background:rgba(245,158,11,.16);color:#b45309";
+      lesetexteLabel.appendChild(comingSoonBadge);
+    }
     lesetexteButton.setAttribute("aria-label", "Lesetexte – Bald verfügbar");
     nav.appendChild(lesetexteButton);
     nav.appendChild(navButton("Fortschritt", "fa-chart-line", () => go("progress")));
