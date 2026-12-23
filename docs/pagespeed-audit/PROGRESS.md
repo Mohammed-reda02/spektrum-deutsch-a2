@@ -67,3 +67,15 @@
 
 ### Deployment check
 - Re-checked Vercel deployment history for `V8-audit` after the CI runs; no Vercel deployment was listed for the branch.
+
+
+## 2026-12-23 — Controlled script scheduling batch
+
+- Traced the dependency boundary between `app-core.js`, `lesetexte.js`, `visit-counter.js`, Firebase module initialization, navigation scripts, and the inline PWA registration.
+- Confirmed Lesetexte exposes its global API before DOMContentLoaded and accesses `PROGRESS_APP` when its user-facing functions run. The script's existing document position after `app-core.js` and translation controls was preserved.
+- Added `defer` to `assets/lesetexte.js` in A1/A2/B1.
+- A1 also now defers `app-core.js`, `visit-counter.js`, `spektrum-redesign.js`, `student-navigation.js`, and `a1-motion-fixes.js`, matching the existing A2/B1 pattern without reordering any script tags.
+- Kept synchronous head `site-config.js` and all Firebase, analytics, dictionary, PWA, admin, navigation, and print code unchanged.
+- No CSS loading-mode changes were made: external Google Fonts and Font Awesome remain render-blocking pending a safe strategy that avoids FOUC/icon flash and CLS.
+- This change addresses parser-blocking execution, not bundle size; no PageSpeed improvement is claimed until measured.
+- GitHub Actions validation was triggered by these commits. Browser verification requires a preview; no Vercel deployment, merge, or production change was performed.
