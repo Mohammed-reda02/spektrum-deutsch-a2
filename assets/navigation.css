@@ -1427,8 +1427,8 @@ html[data-theme="dark"] .redesign-section-submenu .redesign-chapter-title * {
     pointer-events: auto !important;
   }
   #sidebarNav .sp-nav-header { display: none !important; }
-  #sidebarNav.sp-nav-mobile-expanded #sidebarAccountActions,
-  #sidebarNav.sp-nav-mobile-expanded #sidebarFooter { display: block !important; }
+  #sidebarNav.sp-nav-mobile-expanded #sidebarAccountActions { display:flex !important; }
+  #sidebarNav.sp-nav-mobile-expanded #sidebarFooter { display:block !important; }
   #sidebarBackdrop { z-index: 10000 !important; }
 }
 @media print {
