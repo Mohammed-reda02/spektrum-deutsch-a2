@@ -952,9 +952,12 @@
             showToast("فشل الحفظ على GitHub: " + e.message);
             if (
               String(e.message).includes("401") ||
-              String(e.message).includes("Bad credentials")
+              String(e.message).includes("403") ||
+              String(e.message).includes("Bad credentials") ||
+              String(e.message).includes("Resource not accessible")
             ) {
               ensureModal();
+              document.getElementById("ghTokenInput").value = "";
               document.getElementById("ghTokenModal").classList.remove("hidden");
             }
             return false;
@@ -983,6 +986,12 @@
             this.closeModal();
             const ok = await pushChanges();
             if (resolve) resolve(ok === true);
+          },
+          openTokenModal: function () {
+            ensureModal();
+            const input = document.getElementById("ghTokenInput");
+            if (input) input.value = "";
+            document.getElementById("ghTokenModal").classList.remove("hidden");
           },
           clearToken: function () {
             sessionToken = "";
