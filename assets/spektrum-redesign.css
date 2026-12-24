@@ -233,7 +233,7 @@ body.redesign-sidebar-collapsed #sidebarNav {
 .dark .border-brand-700 { border-color:var(--sp-dark-border) !important; }
 
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:1ms !important; animation-duration:1ms !important; }
 }
 
 
@@ -842,7 +842,7 @@ header.no-print {
 @media (prefers-reduced-motion:reduce) {
   #contentViewport.sp-page-enter > :first-child,
   .redesign-section-submenu:not([hidden]) { animation:none !important; }
-  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:1ms !important; }
 }
 
 /* Search results use the same restrained palette and a very short entrance. */
@@ -6289,8 +6289,8 @@ html:is(.dark,[data-theme="dark"]) #singleChapterPrintRoot .grammar-rule-card .d
 @media (prefers-reduced-motion:reduce) {
   #sidebarNav,.redesign-nav-btn,.redesign-nav-btn > i,.redesign-nav-btn > span,
   .sp-nav-tool-label,.sp-nav-state-toggle > span {
-    transition-duration:.01ms !important;
-    animation-duration:.01ms !important;
+    transition-duration:1ms !important;
+    animation-duration:1ms !important;
   }
 }
 
