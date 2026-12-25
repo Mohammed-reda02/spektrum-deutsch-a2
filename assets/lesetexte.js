@@ -79,6 +79,12 @@ const normTitle=value=>String(value||"").toLocaleLowerCase().replace(/ä/g,"ae")
     shell('<p class="p-8 text-center">جاري تحميل الفهرس...</p>');
     try{
       const [catalog,index]=await Promise.all([getCatalog(),getIndex()]);
+      // Empty content means the section is available but its texts are not published yet.
+      // The Admin Center remains the authority for whether the view is visible, soon, or hidden.
+      if(!index.topics.length){
+        shell('<div class="min-h-[55vh] flex items-center justify-center px-2 py-8"><section class="w-full max-w-2xl rounded-[2rem] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl px-6 py-10 sm:px-10 sm:py-12 text-center space-y-5"><div class="text-5xl" aria-hidden="true">🚧</div><h1 class="text-3xl sm:text-4xl font-black text-emerald-900 dark:text-emerald-300" lang="de" dir="ltr">Bald verfügbar</h1><p class="text-base sm:text-lg text-slate-500 dark:text-slate-300" lang="de" dir="ltr">Die Lesetexte kommen demnächst.</p></section></div>');
+        return;
+      }
       const groups=(catalog.mainTopics||[]).map(main=>{
         const entries=(main.subtopics||[]).map(sub=>{
           const meta=topicMetaForSubtopic(main,sub,index),active=isTopicAvailable(meta);
